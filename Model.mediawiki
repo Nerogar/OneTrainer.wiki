@@ -7,7 +7,7 @@ Data Type: 3 options are available at the moment, float16, bfloat16 and float32.
 {| class="wikitable"
 |+ Data Type Usage and values
 |-
-! Function !! Fine Tune !! LoRA || Embedding || Fine Tune VAE || Possible Values
+! DType for !! Fine Tune !! LoRA || Embedding || Fine Tune VAE || Possible Values
 |-
 | Output || X || X || X || X || All
 |-
