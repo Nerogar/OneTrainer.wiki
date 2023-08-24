@@ -1,6 +1,37 @@
-There I'm lost.
-I think we need a screen shot to show the main blocks and their parameters.
-When training text encoder and unet are required.
-Optimizer explanation.
-Scheduler explanation.
-Epoch, Batch and accumulation steps: impact on iterations and training time
+Sections
+![Image3](https://github.com/Nerogar/OneTrainer/assets/129741936/c348608b-ddd2-46c6-aac5-4e47e2400efb)
+
+## Train Text Encoder (1)
+Not used for embedding.
+
+## Train UNet (2)
+Not used for embedding.
+
+## Masked Training (3)
+Only used with masked images.
+
+## Main settings
+### Optimizer
+Describe Optimizers
+* ADAMW:
+* PRODIGY:
+* ...
+
+### Learning Rate Scheduler
+The scheduler method will caluculate the learning progression based on the initial learning rate value (set in the Learning Rate filed)
+* Constant: fixed learning rate.
+* Linear
+* Cosine
+* REX: reverse exponential learning rate decay starting from the initial learning rate and ending at 0. Don't set any learning rate warmup step when using it.
+<img width="233" alt="REX" src="https://github.com/Nerogar/OneTrainer/assets/129741936/6c6d1ed9-4983-4dd4-aaea-44ae64a279ff">
+
+### Other parameters
+
+* Epochs: an epoch is a cycle where all your images are trained. Depending on the batch size and Accumulation Steps it can use one or more iterations.
+* Batch size: number of images sent to the GPU for processing.
+* Accumulation steps: multiplier of the batch size
+
+
+
+## Footer
+Display the progression of the training, epochs and steps used by epoch.
