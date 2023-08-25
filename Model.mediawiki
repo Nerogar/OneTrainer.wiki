@@ -9,7 +9,7 @@ Here you define the base model you use for training and the output model you wan
 |-
 ! DType for !! Fine Tune !! LoRA || Embedding || Fine Tune VAE || Comment
 |-
-| Output || All || All || All || All6 || Comment
+| Output || All || All || All || All || Comment
 |-
 | Weight || All || All || All || All || Comment
 |-
