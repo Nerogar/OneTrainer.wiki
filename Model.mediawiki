@@ -2,22 +2,22 @@ Here you define the base model you use for training and the output model you wan
 
 *Base Model: either provide the path of a saved base model or provide a link to it. Set the Model type (SD1.5 to SDXL1.0) as well.
 *Model Output destination: set any local folder with its name and type (ex C:/OneTrainer/Output/xxx.safetensors)
-*Data Type: 3 options are available at the moment, float16, bfloat16 and float32. They all have different precision and will consume more or less memory. 
+*Data Type: 3 options are available from the less precise to the more precise, float16, bfloat16 and float32. The more precise will consume more memory.
 
 {| class="wikitable"
-|+ Data Type Usage and values
+|+ Recommended Values for DType usage
 |-
-! DType for !! Fine Tune !! LoRA || Embedding || Fine Tune VAE || Possible Values
+! DType for !! Fine Tune !! LoRA || Embedding || Fine Tune VAE || Comment
 |-
-| Output || X || X || X || X || All
+| Output || All || All || All || All6 || Comment
 |-
-| Weight || X || X || X || X || All
+| Weight || All || All || All || All || Comment
 |-
-| Override Text Encoder || X || X || - || ? || All
+| Override Text Encoder || float32 || All || Not relevant || Not relevant || Comment
 |-
-| Override Unet || X || X || - || ? || All
+| Override Unet || All || All || Not relevant || Not relevant || Comment
 |-
-| Override VAE || ? || ? || - || X || All
+| Override VAE || float32, bfloat16 || float32, bfloat16 || float32, bfloat16 || float32, bfloat16 || Comment
 |}
 
 If all samples are black, try to set the VAE data type to float32 or bfloat16.
