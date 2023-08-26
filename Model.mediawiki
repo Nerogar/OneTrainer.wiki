@@ -5,7 +5,7 @@ Here you define the base model you use for training and the output model you wan
 *Data Type: 3 options are available from the less precise to the more precise, float16, bfloat16 and float32. The more precise will consume more memory.
 
 {| class="wikitable"
-|+ Recommended Values for DType usage
+|+ Recommended Values for DType usage (To be checked, work in progress)
 |-
 ! DType for !! Fine Tune !! LoRA || Embedding || Fine Tune VAE || Comment
 |-
