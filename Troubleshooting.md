@@ -1,0 +1,2 @@
+* If your sample images are black, set Override VAE Data type to bloat16 or float32 (Model tab).
+* For embeddings, if your samples image are always the same, you either forget to put `<embedding>` in the sample prompt or in the captions for your concept.
