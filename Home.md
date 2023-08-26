@@ -10,3 +10,5 @@ Welcome to the OneTrainer wiki!
 > * [Sampling and Backup](https://github.com/Nerogar/OneTrainer/wiki/Sampling-and-Backup)
 > * [Tools](https://github.com/Nerogar/OneTrainer/wiki/Tools)
 > * [Embedding](https://github.com/Nerogar/OneTrainer/wiki/Embedding)
+
+* [Troubleshooting](https://github.com/Nerogar/OneTrainer/wiki/Troubleshooting)
