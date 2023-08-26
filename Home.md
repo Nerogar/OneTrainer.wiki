@@ -1,5 +1,7 @@
 Welcome to the OneTrainer wiki!
 
+* [Quick Start Guide](https://github.com/Nerogar/OneTrainer/blob/master/docs/QuickStartGuide.md)
+
 * [Tab Description](https://github.com/Nerogar/OneTrainer/wiki/Tab-Description)
 
 > * [General](https://github.com/Nerogar/OneTrainer/wiki/General)
