@@ -13,4 +13,4 @@ Welcome to the OneTrainer wiki!
 > * [Tools](https://github.com/Nerogar/OneTrainer/wiki/Tools)
 > * [Embedding](https://github.com/Nerogar/OneTrainer/wiki/Embedding)
 
-* [Troubleshooting](https://github.com/Nerogar/OneTrainer/wiki/Troubleshooting)
+* [Troubleshooting / Lessons Learnt](https://github.com/Nerogar/OneTrainer/wiki/Troubleshooting)
