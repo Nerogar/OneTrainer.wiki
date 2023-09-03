@@ -14,7 +14,7 @@ Only used with masked images.
 ### Optimizer
 Describe Optimizers
 * ADAMW:
-* PRODIGY:
+* PRODIGY: Determines itself the appropriate LR. When using it set a Learnig Rate to 1 and use either Cosine or Constant scheduler.
 * ...
 
 ### Learning Rate Scheduler
