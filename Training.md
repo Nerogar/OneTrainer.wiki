@@ -33,6 +33,9 @@ The scheduler method will caluculate the learning progression based on the initi
 * REX: reverse exponential learning rate decay starting from the initial learning rate and ending at 0. Don't set any learning rate warmup step when using it.
 <img width="233" alt="REX" src="https://github.com/Nerogar/OneTrainer/assets/129741936/6c6d1ed9-4983-4dd4-aaea-44ae64a279ff">
 
+### Train Data Type
+Internally, this sets the mixed precision data type when doing the forward pass through the model. This setting trades precision for speed during training. Not all data types are supported on all GPUs. In practice, float16 only slightly reduces the quality, while providing a significant speed boost.
+
 ### Other parameters
 
 * Epochs: an epoch is a cycle where all your images are trained. Depending on the batch size and Accumulation Steps it can use one or more iterations.
