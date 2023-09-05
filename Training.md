@@ -8,7 +8,7 @@ Not used for embedding.
 Not used for embedding.
 
 ## Masked Training (3)
-Only used with masked images.
+With masked training, you can instruct the model to only learn from some parts of your training images. For example, if you want to train a subject, but not the background, this setting will help. To enable masked training, you need to add a mask for every training image. This mask is a black and white image file, where white regions define what should be included, and black regions are excluded. The files need the same name as the images, with an added "-masklabel.png" extension.
 
 ## Main settings
 ### Optimizer
