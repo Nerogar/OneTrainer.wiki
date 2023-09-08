@@ -29,14 +29,25 @@ Now navigate to the Concepts Tab, and add a concept, click on it and provide the
 With augmentation, you can ask OneTrainer to make random variations on your images, if you use it deactivate the latent caching in the Data tab.
 
 ### Training
-Check this page for more information or keep the default values a beguinning.
+Check this [page](https://github.com/Nerogar/OneTrainer/wiki/Training) for more information or keep the default values as a beguinning.
 
 ### Samples and backup
 Optionnal but usefull.
-Check this page for more information
+
+Check this [page](https://github.com/Nerogar/OneTrainer/wiki/Sampling-and-Backup) for more information.
 
 ### Lora or Embedding tab
 
+The place to add some settings for your Lora or embedding.
+
+Lora rank: default value is 16 for SD1.5, it's good to start, the more it is the more your LoRA will be stong.
+
+Token count for embedding: it's the number of token the embedding will use in a prompt. You can have good results with just 2 tokens but don't think the more it is, the better the embedding will be. I never use more than 8 personally.
+
+Initial embedding text: it will help your embedding to train. `*` can be fine but a few words are better, don't use a sentence that uses more tokens than the token count. Ususally "Man", "Blonde woman" are perfectly fine.
+
+### Start !
+Hit the start training button, you can see the training progression bottom left and monitor it with the tensorboard.
 
 
 
