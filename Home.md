@@ -1,5 +1,4 @@
-Welcome to the OneTrainer wiki!
-* This page is in work in progress, feel free to make sugestions in the dedicated Discord discussion [Wiki-discussion](https://discord.com/channels/1102003518203756564/1144311654385983538)
+Welcome to the OneTrainer wiki! Feel free to make suggestions in the dedicated Discord discussion [Wiki-discussion](https://discord.com/channels/1102003518203756564/1144311654385983538).
 
 * [Quick Start Guide](https://github.com/Nerogar/OneTrainer/blob/master/docs/QuickStartGuide.md)
 
