@@ -1,6 +1,6 @@
 Welcome to the OneTrainer wiki! Feel free to make suggestions in the dedicated Discord discussion [Wiki-discussion](https://discord.com/channels/1102003518203756564/1144311654385983538).
 
-* [Quick Start Guide](https://github.com/Nerogar/OneTrainer/blob/master/docs/QuickStartGuide.md)
+* [Original Quick Start Guide by Nerogar](https://github.com/Nerogar/OneTrainer/blob/master/docs/QuickStartGuide.md)
 
 * [Tab Description](https://github.com/Nerogar/OneTrainer/wiki/Tab-Description)
 
