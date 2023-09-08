@@ -2,6 +2,8 @@ Welcome to the OneTrainer wiki! Feel free to make suggestions in the dedicated D
 
 * [Original Quick Start Guide by Nerogar](https://github.com/Nerogar/OneTrainer/blob/master/docs/QuickStartGuide.md)
 
+* [Onboarding Guide for Newcomers](https://github.com/Nerogar/OneTrainer/wiki/Onboarding-Guide-for-Newcomers)
+
 * [Tab Description](https://github.com/Nerogar/OneTrainer/wiki/Tab-Description)
 
 > * [General](https://github.com/Nerogar/OneTrainer/wiki/General)
