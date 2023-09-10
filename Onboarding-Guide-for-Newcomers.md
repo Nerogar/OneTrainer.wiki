@@ -1,4 +1,4 @@
-OneTrainer is an all in one solution to train almost anything for Stable Diffusion. At first sight the UI looks simple but always the same questions raise up, the interface not always intuitive at the beguinning but you'll get used to it very fast. If coming from A1111 for embedding training you'll find many more parameters, if coming from Kohya you'll find it less messy and easier to use.
+OneTrainer is an all in one solution to train almost anything for Stable Diffusion. At first sight the UI looks simple but always the same questions raise up, the interface is not always intuitive at the beguinning but you'll get used to it very fast. If coming from A1111 for embedding training you'll find many more parameters, if coming from Kohya you'll find it less messy and easier to use.
 
 As I'm more used to embedding and LoRA, I'll stick to it for this onboarding guide.
 
