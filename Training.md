@@ -11,10 +11,13 @@ Not used for embedding.
 With masked training, you can instruct the model to only learn from some parts of your training images. For example, if you want to train a subject, but not the background, this setting will help. To enable masked training, you need to add a mask for every training image. This mask is a black and white image file, where white regions define what should be included, and black regions are excluded. The files need the same name as the images, with an added "-masklabel.png" extension.
 
 ## Main settings
+The most important settings are the Learning Rate, Scheduler and Optimizer.
+Then come the epochs, batch size and accumulation steps.
+
 ### Optimizer
-Describe Optimizers
-* ADAMW:
-* PRODIGY: Determines itself the appropriate LR. When using it set a Learnig Rate to 1 and use either Cosine or Constant scheduler.
+An optimizer will slightly adapt the learning rate at runtime.
+* ADAMW: One of the most used.
+* PRODIGY: A special one taht determines itself the appropriate LR. When using it set a Learnig Rate to 1 everywhere and use either Cosine or Constant scheduler.
 * ...
 
 ### Learning Rate Scheduler
@@ -34,13 +37,13 @@ The scheduler method will caluculate the learning progression based on the initi
 <img width="233" alt="REX" src="https://github.com/Nerogar/OneTrainer/assets/129741936/6c6d1ed9-4983-4dd4-aaea-44ae64a279ff">
 
 ### Train Data Type
-Internally, this sets the mixed precision data type when doing the forward pass through the model. This setting trades precision for speed during training. Not all data types are supported on all GPUs. In practice, float16 only slightly reduces the quality, while providing a significant speed boost.
+Internally, this sets the mixed precision data type when doing the forward pass through the model. This setting trades precision for speed during training. Not all data types are supported on all GPUs. In practice, float16 only slightly reduces the quality, while providing a significant speed boost. But for best quality use float32 (reduce speed).
 
 ### Other parameters
 
 * Epochs: an epoch is a cycle where all your images are trained. Depending on the batch size and Accumulation Steps it can use one or more iterations.
 * Batch size: number of images sent to the GPU for processing.
-* Accumulation steps: multiplier of the batch size
+* Accumulation steps: multiplier of the batch size. Ex: if you want a batch of 16 but are limited to batch 4, set the accumulation step to 4.
 
 
 
