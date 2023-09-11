@@ -7,7 +7,7 @@
 > LoRA: photo of man `<lora:tomcruise>`
 > Embedding: photo of a `<embedding>`
 
-* How shall I use `<embedding>` when training ambeddings ?
+* How shall I use `<embedding>` when training embeddings ?
 > If trigger word is TomCruise:
 
 > Do you add `<TomCruise>` to captions or `<embedding>` ? Answer: **`<embedding>`**
