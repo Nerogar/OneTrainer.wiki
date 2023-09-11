@@ -8,7 +8,7 @@
 > Embedding: photo of a `<embedding>`
 
 * How shall I use `<embedding>` when training embeddings ?
-> If trigger word is TomCruise:
+> For embeddings, the trigger word is the embedding name, if it is TomCruise:
 
 > Do you add `<TomCruise>` to captions or `<embedding>` ? Answer: **`<embedding>`**
 
