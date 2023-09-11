@@ -6,3 +6,14 @@
 > For your sample use a prompt calling the LoRA name or `<embedding>` that acts as a placeholder.
 > LoRA: photo of man `<lora:tomcruise>`
 > Embedding: photo of a `<embedding>`
+
+* How shall I use `<embedding>` ?
+> If trigger word is TomCruise:
+
+> Do you add `<TomCruise>` to captions or `<embedding>` ? Answer: **`<embedding>`**
+
+> Do you add `<TomCruise>` or TomCruise to embedding-tab -> Initial embedding text? Answer: a brief description of your subject to help your embedding to train faster, so just "*" or "man" or "short man" ... 
+
+> Do you add `<TomCruise>` or TomCruise or `<embedding>` to sampling-tab? Answer: **`<embedding>`**
+
+> Note: TomCruise is only set as the output model name: TomCruise.safetensors.
