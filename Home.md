@@ -17,4 +17,4 @@ Welcome to the OneTrainer wiki! Feel free to make suggestions in the dedicated D
 
 * [Frequently Asked Questions](https://github.com/Nerogar/OneTrainer/wiki/F.A.Q.)
 
-* [Troubleshooting / Lessons Learnt](https://github.com/Nerogar/OneTrainer/wiki/Troubleshooting)
+* [Troubleshooting / Lessons Learnt](https://github.com/Nerogar/OneTrainer/wiki/Troubleshooting-&-Lessons-Learnt)
