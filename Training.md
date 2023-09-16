@@ -17,7 +17,9 @@ Then come the epochs, batch size and accumulation steps.
 ### Optimizer
 An optimizer will slightly adapt the learning rate at runtime.
 * ADAMW: One of the most used.
-* PRODIGY: A special one taht determines itself the appropriate LR. When using it set a Learnig Rate to 1 everywhere and use either Cosine or Constant scheduler.
+* PRODIGY: A special one that determines itself the appropriate LR. When using it set a Learning Rate to 1 everywhere and use either Cosine or Constant scheduler.
+
+Use a small batch size with it (around 4), works good with large dataset (>30 pics or even more).
 * ...
 
 ### Learning Rate Scheduler
@@ -27,6 +29,9 @@ The scheduler method will caluculate the learning progression based on the initi
 <img width="227" alt="linear" src="https://github.com/Nerogar/OneTrainer/assets/129741936/95237662-3f87-4383-b7f7-850a4da54e76">
 
 * Cosine
+
+This scheduler decay very fast, better to use with large dataset and small batch or increase the epochs.
+
 <img width="233" alt="cosine" src="https://github.com/Nerogar/OneTrainer/assets/129741936/1dbcd622-5964-4421-b9e8-4270554d8ed6">
 
 * Cosine with restarts
@@ -34,6 +39,11 @@ The scheduler method will caluculate the learning progression based on the initi
 * Cosine with hard restarts
 
 * REX: reverse exponential learning rate decay starting from the initial learning rate and ending at 0. Don't set any learning rate warmup step when using it.
+
+Use a learning rate around 0.004 with it, increase or lower it by 0.0001 to find the best match with your concept. Also use the highest batch size as possible and adjust the accumulation steps to batch*AS =< #pics.
+
+This scheduler works great with minimalistic dataset (even just 4 pics).
+
 <img width="233" alt="REX" src="https://github.com/Nerogar/OneTrainer/assets/129741936/6c6d1ed9-4983-4dd4-aaea-44ae64a279ff">
 
 ### Train Data Type
