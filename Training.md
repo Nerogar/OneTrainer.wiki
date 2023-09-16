@@ -20,6 +20,8 @@ An optimizer will slightly adapt the learning rate at runtime.
 * PRODIGY: A special one that determines itself the appropriate LR. When using it set a Learning Rate to 1 everywhere and use either Cosine or Constant scheduler.
 
 Use a small batch size with it (around 4), works good with large dataset (>30 pics or even more).
+
+Note also that the samples will change after 40-80 epochs, not before, so stay patient.
 * ...
 
 ### Learning Rate Scheduler
