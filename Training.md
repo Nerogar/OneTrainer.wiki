@@ -1,4 +1,6 @@
-Sections
+### Sections
+Note a tooltip is available for each parameter.
+
 ![Image3](https://github.com/Nerogar/OneTrainer/assets/129741936/c348608b-ddd2-46c6-aac5-4e47e2400efb)
 
 ## Train Text Encoder (1)
