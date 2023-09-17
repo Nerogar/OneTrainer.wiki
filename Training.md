@@ -51,13 +51,17 @@ This scheduler works great with minimalistic dataset (even just 4 pics).
 ### Train Data Type
 Internally, this sets the mixed precision data type when doing the forward pass through the model. This setting trades precision for speed during training. Not all data types are supported on all GPUs. In practice, float16 only slightly reduces the quality, while providing a significant speed boost. But for best quality use float32 (reduce speed).
 
-### Other parameters
+### Epochs / batch / accumulation steps
 
-* Epochs: an epoch is a cycle where all your images are trained. Depending on the batch size and Accumulation Steps it can use one or more iterations.
+* Epochs: an epoch is a cycle where all your images are trained. Depending on the batch size and dataset it can use one or more iterations.
 * Batch size: number of images sent to the GPU for processing.
 * Accumulation steps: multiplier of the batch size. Ex: if you want a batch of 16 but are limited to batch 4, set the accumulation step to 4.
 
+### EMA (Exponential Moving Average)
+A moving average is a statistical tool to determine the direction of a trend. Exponential Moving Average is a type of Moving Average, which applies more weight to the most recent data points than those which happened in past.
 
+Only useful for bigger datasets with multiple concepts as EMA will reduce diversity, more EMA is less diversity.
+If your dataset isn't too complex with wide variation, then leave it OFF. If you can't get good results with EMA OFF then try to enable it. For datasets of hundreds or thousands of images, set EMA Decay to 0.9999. For smaller datasets, set it to 0.999 or even 0.998.
 
 ## Footer
 Display the progression of the training, epochs and steps used by epoch.
