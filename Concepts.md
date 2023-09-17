@@ -5,3 +5,5 @@ When working on multiple runs and subject to train, you can create a configurati
 
 Note for embedding you need to include `<embedding>` in the prompt, not the embedding name but just `<embedding>` that acts as a placeholder. Either in the image caption or in the single text file.
 
+On the augmentation tab, you can define how OneTrainer should modify your images before training on them. These modifications can increase the diversity of your training data. Use the Update Preview button to see the changes.
+
