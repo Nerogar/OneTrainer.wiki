@@ -46,7 +46,7 @@ This scheduler decay very fast, better to use with large dataset and small batch
 
 Use a learning rate around 0.004 with it, increase or lower it by 0.0001 to find the best match with your concept. Also use the highest batch size as possible and adjust the accumulation steps to batch*AS =< #pics.
 
-This scheduler works great with minimalistic dataset (even just 4 pics).
+This scheduler works great with small (around 20 pics) or even minimalistic dataset (even just 4 pics).
 
 <img width="233" alt="REX" src="https://github.com/Nerogar/OneTrainer/assets/129741936/6c6d1ed9-4983-4dd4-aaea-44ae64a279ff">
 
