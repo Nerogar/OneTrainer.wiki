@@ -26,7 +26,7 @@ Important:  for embedding, you need to include `<embedding>` in your caption, it
 
 Now navigate to the Concepts Tab, and add a concept, click on it and provide the path of your dataset. In the prompt source indicate how you captionned your images. If using "from single text file" (only relevant for embedding), it means you didn't maintained any caption and need to provide a template, an example in given in the embedding_templates folder.
 
-With augmentation, you can ask OneTrainer to make random variations on your images, if you use it deactivate the latent caching in the Data tab.
+With augmentation, you can ask OneTrainer to make random variations on your images, if you use it either deactivate the latent caching in the Data tab or increase the "Latent Caching Epochs", otherwise only a single augmentation version will be cached.
 
 ### Training
 Check this [page](https://github.com/Nerogar/OneTrainer/wiki/Training) for more information or keep the default values as a beguinning.
