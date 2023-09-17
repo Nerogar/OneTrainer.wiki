@@ -2,4 +2,4 @@
 
 Aspect Ratio Bucketing makes it possible to train the model on images with different aspect ratios at the same time. All images are resized to roughly match the same total pixel count.
 
-Latent caching will speed up the training by saving intermediate data. If this setting is enabled, some data will be calculated based on your training images and saved to disc. If you enable data augmentation, either disable this setting or increase the "Latent Caching Epochs", otherwise only a single augmentation version will be cached.
+Latent caching will speed up the training by saving intermediate data. If this setting is enabled, some data will be calculated based on your training images and saved to disc. If you enable data augmentation on the concepts, either disable this setting or increase the "Latent Caching Epochs", otherwise only a single augmentation version will be cached.
