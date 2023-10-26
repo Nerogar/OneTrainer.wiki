@@ -17,14 +17,18 @@ The most important settings are the Learning Rate, Scheduler and Optimizer.
 Then come the epochs, batch size and accumulation steps.
 
 ### Optimizer
-An optimizer will slightly adapt the learning rate at runtime.
+This section is in work in progress, you can make any suggestions to improve it in the [Discord discussion](https://discord.com/channels/1102003518203756564/1144311654385983538).
+An optimizer will slightly adapt the learning rate at runtime. They come with their default settings, by clicking on the 3 dots on the right you can adjust them.
 * ADAMW: One of the most used.
 * PRODIGY: A special one that determines itself the appropriate LR. When using it set a Learning Rate to 1 everywhere and use either Cosine or Constant scheduler.
 
 Use a small batch size with it (around 4), works good with large dataset (>30 pics or even more).
 
 Note also that the samples will change after 40-80 epochs, not before, so stay patient.
-* ...
+* ADAFACTOR: A developer suggested this settings but you can try your own.
+![3e -5constant](https://github.com/Nerogar/OneTrainer/assets/129741936/e5ac92f2-5dae-4697-a155-1a73331ab26d)
+
+With a constant scheduler, LR 3e-05, tested with batch 1 to 5, raising the accumulation steps didn't influence much.
 
 ### Learning Rate Scheduler
 The scheduler method will caluculate the learning progression based on the initial learning rate value (set in the Learning Rate filed)
