@@ -4,10 +4,10 @@ Note a tooltip is available for each parameter.
 ![Image3](https://github.com/Nerogar/OneTrainer/assets/129741936/c348608b-ddd2-46c6-aac5-4e47e2400efb)
 
 ## Train Text Encoder (1)
-Not used for embedding.
+The text encoder LR overrides the base LR if set.
 
 ## Train UNet (2)
-Not used for embedding.
+The unet encoder LR overrides the base LR if set.
 
 ## Masked Training (3)
 With masked training, you can instruct the model to only learn from some parts of your training images. For example, if you want to train a subject, but not the background, this setting will help. To enable masked training, you need to add a mask for every training image. This mask is a black and white image file, where white regions define what should be included, and black regions are excluded. The files need the same name as the images, with an added "-masklabel.png" extension.
