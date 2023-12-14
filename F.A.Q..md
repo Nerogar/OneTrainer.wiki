@@ -30,5 +30,6 @@
 * Are embeddings comparable to LoRAs in terms of quality/flexibility?
 > Embedding (Textual Inversion) works backward to find the tokens that matche your images, so it can only learn things that the base model already knows. For that reason they can be very flexible. They are good for persons because the model has seen a lot of different people already. But it can't learn something completely new.
 Their size is just a few KB and don't require many images, 15-30 images are plenty enough, even a minimalistic dataset (~ 6 images) can work.
+Also note that they can be used with LoRAs.
 
 > LoRA add a set of weights to the model. Their size is between 50Mb and ~200Mb+ and are usually used for persons, style, poses and image composition. Depending on what you're training you can make them more flexible by adding images with different poses/compositions ... They can be trained with a small dataset like 20 images but for flexibility you'll need more.
