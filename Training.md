@@ -1,20 +1,22 @@
 ### Sections
 Note a tooltip is available for each parameter.
 
-![Image3](https://github.com/Nerogar/OneTrainer/assets/129741936/c348608b-ddd2-46c6-aac5-4e47e2400efb)
+<img width="1272" alt="training" src="https://github.com/Nerogar/OneTrainer/assets/129741936/972e8598-38f5-4eb4-b6e4-ffac0cfd03ae">
 
-## Train Text Encoder (1)
+## Train Text Encoder 1 and 2 
 The text encoder LR overrides the base LR if set.
 
-## Train UNet (2)
+## Train UNet 
 The unet encoder LR overrides the base LR if set.
 
-## Masked Training (3)
+## Masked Training 
 With masked training, you can instruct the model to only learn from some parts of your training images. For example, if you want to train a subject, but not the background, this setting will help. To enable masked training, you need to add a mask for every training image. This mask is a black and white image file, where white regions define what should be included, and black regions are excluded. The files need the same name as the images, with an added "-masklabel.png" extension.
 
 ## Main settings
-The most important settings are the Learning Rate, Scheduler and Optimizer.
+The most important settings are the Learning Rate, Scheduler Optimizer.
 Then come the epochs, batch size and accumulation steps.
+
+Finaly the training resolution set by defaut depending on the based model. You can train multiple resolutions at the same time by specifying a comma separated list of numbers in the resolution field. Each step will train on a randomly selected resolution from the list.
 
 ### Optimizer
 This section is in work in progress, you can make any suggestions to improve it in the [Discord discussion](https://discord.com/channels/1102003518203756564/1144311654385983538).
