@@ -1,9 +1,34 @@
-That's the place to put your data set.
+**That's the place to put your data set.**
 
 For a single run you can simply add concepts and edit them with a link to your dataset (with or without captions) then select the prompt source (single text file if you don't use any caption, from text file per sample if you set text files for the caption or from image name it you put the caption in the image name).
 When working on multiple runs and subject to train, you can create a configuration (config) and add concept(s) to it. You'll be able to call it again later.
 
 Note for embedding you need to include `<embedding>` in the prompt, not the embedding name but just `<embedding>` that acts as a placeholder. Either in the image caption or in the single text file.
 
-On the augmentation tab, you can define how OneTrainer should modify your images before training on them. These modifications can increase the diversity of your training data. Use the Update Preview button to see the changes.  If you use augmentation either deactivate the latent caching in the Data tab or increase the "Latent Caching Epochs", otherwise only a single augmentation version will be cached.
+**Concept options.**
+
+You can use the default settings or enable image variations to enhance the training quality.
+
+Each concept has three options:
+
+* Image variations: Specifies the number of differently cached image versions of a concept.
+* Text variations: The same for the text. This only applies if the text encoder is not trained.
+* Repeats: With this value you can adjust the number of images of a concept that are included in each epoch.
+
+Here is an example:
+
+* Concept A: 10 images, 10 image variations, 5.0 repeats
+* Concept B: 100 images, 2 image variations, 1.0 repeats
+* Concept C: 5000 images, 1 image variations, 0.1 repeats
+
+Concept A will be cached 10 times, concept B twice, and concept C only once. This is similar to the latent caching epochs, but adjustable for each concept. The latent caching epochs have been removed.
+Each epoch is trained on 50 images from concept A, 100 images from concept B, and 500 images from concept C.
+
+
+Some additional remarks:
+* Resolution override for each concept. You can set the resolution individually for each concept.
+* Fixed image augmentations: instead of using random numbers, you can specify fixed values for image augmentations.
+* Enabling or disabling of concepts. Each concept can be disabled individually.
+* You can now add single concepts to the training run without caching the entire dataset again. Only the new concept will be cached.
+* Loss weight for each concept. This can be useful for things like regularization images that should not be trained as regular training images.
 
