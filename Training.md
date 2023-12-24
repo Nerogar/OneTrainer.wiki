@@ -18,6 +18,9 @@ Then come the epochs, batch size and accumulation steps.
 
 Finaly the training resolution set by defaut depending on the based model. You can train multiple resolutions at the same time by specifying a comma separated list of numbers in the resolution field. Each step will train on a randomly selected resolution from the list.
 
+### Gradient Checkpointing 
+Reduce the memory usage but increase the training time.
+
 ### Optimizer
 This section is in work in progress, you can make any suggestions to improve it in the [Discord discussion](https://discord.com/channels/1102003518203756564/1144311654385983538).
 An optimizer will slightly adapt the learning rate at runtime. They come with their default settings, by clicking on the 3 dots on the right you can adjust them.
