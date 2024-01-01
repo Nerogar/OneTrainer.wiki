@@ -33,3 +33,6 @@ Their size is just a few KB and don't require many images, 15-30 images are plen
 Also note that they can be used with LoRAs.
 
 > LoRA add a set of weights to the model. Their size is between 50Mb and ~200Mb+ and are usually used for persons, style, poses and image composition. Depending on what you're training you can make them more flexible by adding images with different poses/compositions ... They can be trained with a small dataset like 20 images but for flexibility you'll need more.
+
+* How much VRAM do I need for training ?
+> It depends on what you're training and the parameters. SD1.5 LoRA or embedding with 512 resolution can be trained with just 6Gb. But for most things you'll need 10-12 Gb. For SDXL fine tuning, 24Gb is not really enough.
