@@ -16,11 +16,11 @@ With masked training, you can instruct the model to only learn from some parts o
 The most important settings are the Learning Rate, Scheduler Optimizer.
 Then come the epochs, batch size and accumulation steps.
 
-Finaly the training resolution set by defaut depending on the based model. You can train multiple resolutions at the same time by specifying a comma separated list of numbers in the resolution field. Each step will train on a randomly selected resolution from the list. It has been noticed that multi resolution training can greatly improve the model quality. Note also that each additional resolution will add a training step per epoch, so divide your epochs number by the number of resolutions.
+Finaly the training resolution set by defaut depending on the based model. You can train multiple resolutions at the same time by specifying a comma separated list of numbers in the resolution field. Each step will train on a randomly selected resolution from the list. It has been noticed that multi resolution training can greatly improve the model quality.
 
 Ex of multi resolution values:
-* SD1.5: 384,448,512,576,640 and divide by 5 your epoch number.
-* SDXL: 896,960,1024,1088,1152 and divide by 5 your epoch number.
+* SD1.5: 384,448,512,576,640 
+* SDXL: 896,960,1024,1088,1152 
 
 ### Gradient Checkpointing 
 Reduce the memory usage but increase the training time.
