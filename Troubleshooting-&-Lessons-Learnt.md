@@ -26,7 +26,9 @@ This can be remedied by taking into account how OneTrainer reads your data. In O
 * from image file name 
 
 From Text Files Per Sample: this will read the data from a .txt file that shares the same name as your image, such as image1.png, image1.txt. This lets you have a longer description and more tags associated with your image than by using the image file name, which (at least in Windows) has a set cap on the length of the image title.
+
 From Single Text File: this will read a single text file and apply it to all of the images, similar (I believe) to the process of a textural inversion embedding
+
 From Image File Name: this will read data from the image file name, which can be a useful work-saving measure, but note that image file names are often capped at a certain length. If you go over, it could corrupt your file (it did mine).
 
 ![Ai Functioning Well](https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/363a2504-4e10-4315-9d0e-68cb56347fea/dgplm9d-dd97e45e-60dd-4799-ab6f-9268e5d3da16.png/v1/fit/w_828,h_506,q_70,strp/onetrainer_troubleshooting__ai_functioning_well_by_onepawproductions_dgplm9d-414w-2x.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NzgxIiwicGF0aCI6IlwvZlwvMzYzYTI1MDQtNGUxMC00MzE1LTlkMGUtNjhjYjU2MzQ3ZmVhXC9kZ3BsbTlkLWRkOTdlNDVlLTYwZGQtNDc5OS1hYjZmLTkyNjhlNWQzZGExNi5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.Ry2ChFSalxtZwRRp62OA5tNIqUkIemoDVNrGE_yGdNY)
