@@ -5,7 +5,7 @@
 
 
 ***
-Image Results Differential Diagostics, from Alaiya @ OnePawProductions:
+* Image Results Differential Diagostics, from Alaiya @ OnePawProductions:
 ![Ai Error Types](https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/363a2504-4e10-4315-9d0e-68cb56347fea/dgplseb-00038eba-6c9e-4c19-9c7f-1bb2e57de060.png/v1/fit/w_828,h_496,q_70,strp/ai_errors_in_sdxl_lora_training__using_onetrainer_by_onepawproductions_dgplseb-414w-2x.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NzY4IiwicGF0aCI6IlwvZlwvMzYzYTI1MDQtNGUxMC00MzE1LTlkMGUtNjhjYjU2MzQ3ZmVhXC9kZ3Bsc2ViLTAwMDM4ZWJhLTZjOWUtNGMxOS05YzdmLTFiYjJlNTdkZTA2MC5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.4CnHWHT_nOnNVbr8AlreAl3koI-fzGOYMo_nNNPIuZg)
 
 Here we see three different examples of noisy images generated during the sampling process.
