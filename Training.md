@@ -34,9 +34,7 @@ An optimizer will slightly adapt the learning rate at runtime. They come with th
 Use a small batch size with it (around 4), works good with large dataset (>30 pics or even more).
 
 Note also that the samples will change after 40-80 epochs, not before, so stay patient.
-* ADAFACTOR: A developer suggested this settings but you can try your own.
-![3e -5constant](https://github.com/Nerogar/OneTrainer/assets/129741936/e5ac92f2-5dae-4697-a155-1a73331ab26d)
-
+* ADAFACTOR: paper: [Adaptive Learning Rates with Sublinear Memory Cost](https://arxiv.org/abs/1804.04235). This optimizer internally adjusts the learning rate depending on the scale_parameter, relative_step and warmup_init options
 With a constant scheduler, LR 3e-05, tested with batch 1 to 5, raising the accumulation steps didn't influence much.
 
 ### Learning Rate Scheduler
