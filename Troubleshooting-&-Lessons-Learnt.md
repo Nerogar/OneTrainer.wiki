@@ -49,7 +49,7 @@ Positive: more differentiation in the dataset between related concepts, ie, I'm 
 Negatives: If you reference, in your prompts, tags that derive from several images but using a LORA trained with a GA of 1, you might end up with crazy things like double-headed twins (as far as I can tell, an unfortunate result of using the "flip copy" data diversification tactic. I think the flip copy is useful, however, especially in cases where bilateral symmetry doesn't matter). It can also make it hard to create a cohesive "look", ie, full facial fidelity is a mite bit harder to achieve. By using a higher GA, you reference several images for each output, which can help resolve the facial fidelity into a more cohesive whole.
 
 ### LoRA Training suggestions with Prodigy by Malessar
-* Use the same value for the Lora Rank and alpha. 8/8 seems good for a person, 16/16 can be better but less flexible unless with a very good image captioning.
+* Use the same value for the Lora Rank and alpha. 8/8 seems good for a person, 16/16 can be better but less flexible unless with a very good image captioning. Note alpha needs to be equal or lower than rank.
 * Use Prodigy optimizer with bias correction on and a weight decay of 0.01 (default is 0.1 and also can work).
 * Scheduler Cosine
 * Use a learning Rate of 1 for TE and Unet, Note: the TE is optional and hard to train for SDXL, most people don't use it but you can try either TE 1 or 2 as they work differently.
