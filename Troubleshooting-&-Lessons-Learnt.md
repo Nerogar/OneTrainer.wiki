@@ -54,4 +54,4 @@ Negatives: If you reference, in your prompts, tags that derive from several imag
 * Scheduler Cosine
 * Use a learning Rate of 1 for TE and Unet, Note: the TE is optional and hard to train for SDXL, most people don't use it but you can try either TE 1 or 2 as they work differently.
 * Batch size: whatever your vram can hold, multiples of 2 are look more efficient.
-* Data type set to float 32 everywhere (training and model tabs) if your VRAM can handle it.
+* Data type set to float 32 everywhere (training and model tabs) if your VRAM can handle it. But default values coming with the preset works fine.
