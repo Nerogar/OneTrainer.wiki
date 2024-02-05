@@ -1,11 +1,13 @@
+### Samples Issues
 * If your sample images are black, set Override VAE Data type to bfloat16 or float32 (Model tab).
 * For embeddings, if your samples image are always the same, you either forget to put `<embedding>` in the sample prompt or in the captions for your concept.
-* Randomizing captions : You can add multiple captions. One per line in the txt file. And it will randomly choose one for each epoch.
-* Multi resolution training: it's a new feature that can increase your training quality. Tested with a LoRA for SDXL and a small dataset (30 images). Example: Set the training resolution to 896,960,1024,1088,1152 and add 5 identiqual concepts ready for at least 1152 resolution with resolution override set respictively to 896,960,1024,1088,1152, divide your required epochs by 5 as it will use 5x more steps.
+### Randomizing captions
+* You can add multiple captions. One per line in the txt file. And it will randomly choose one for each epoch.
+### Multi resolution training
+* It's a new feature that can increase your training quality. Tested with a LoRA for SDXL and a small dataset (30 images). Example: Set the training resolution to 896,960,1024,1088,1152 and add 5 identiqual concepts ready for at least 1152 resolution with resolution override set respictively to 896,960,1024,1088,1152, divide your required epochs by 5 as it will use 5x more steps.
 
 
-***
-* Image Results Differential Diagostics, from Alaiya @ OnePawProductions:
+###  Image Results Differential Diagostics, from Alaiya @ OnePawProductions:
 ![Ai Error Types](https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/363a2504-4e10-4315-9d0e-68cb56347fea/dgplseb-00038eba-6c9e-4c19-9c7f-1bb2e57de060.png/v1/fit/w_828,h_496,q_70,strp/ai_errors_in_sdxl_lora_training__using_onetrainer_by_onepawproductions_dgplseb-414w-2x.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NzY4IiwicGF0aCI6IlwvZlwvMzYzYTI1MDQtNGUxMC00MzE1LTlkMGUtNjhjYjU2MzQ3ZmVhXC9kZ3Bsc2ViLTAwMDM4ZWJhLTZjOWUtNGMxOS05YzdmLTFiYjJlNTdkZTA2MC5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.4CnHWHT_nOnNVbr8AlreAl3koI-fzGOYMo_nNNPIuZg)
 
 Here we see three different examples of noisy images generated during the sampling process.
@@ -35,8 +37,8 @@ From Image File Name: this will read data from the image file name, which can be
 
 Here we see what one can expect when the process goes right. My sampling text "Muse jumping" at first was rendered by the Ai in early epochs (less than 10) as the rock band Muse, jumping. At mid stages of the epochs (10-50 epochs) we see the figures begin to develop animal characteristics, as the dataset is comprised of shots of Muse, the Pink Calico Mascot. By later epochs, we see convergence has happened, and the Ai now recognises the tag "Muse" (or, myMuse) as belonging to the images in the dataset. We see the dropshadow, grey background, style, and characteristics that were tagged in the dataset.
 
-***
-* Notes on Gradient Accumulation and Batch Size, by Alaiya @ OnePawProductions
+
+###  Notes on Gradient Accumulation and Batch Size, by Alaiya @ OnePawProductions
 
 Gradient Accumulation and Batch Size (ie, how many images are referenced during training, and then during use of the LORA) can have a nice impact on the output from the LORA, both in a positive and negative way. You can see this pattern through the use of your LORA over time when, due to the gradient accumulation of 1 (image that is referenced is one single image, not many images), some of the images are very highly obviously spawned off of one particular image or another.
 
@@ -45,3 +47,11 @@ Gradient Accumulation and Batch Size of "1" has positives and negatives:
 Positive: more differentiation in the dataset between related concepts, ie, I'm making a LORA for Taylor Hebert...but which Taylor? Beautiful!Taylor? Canon!Taylor? Tinker Taylor, or the variant from one specific fanfic? With a gradient accumulation of 1, each time I run a gen session (using the Combinatorial Prompt Extension, which I highly recommend using for dataset diversification) I get a plethora of different images spawned, each, off of a single image. These go into different folders, for each of the different variants, so that my LORA for Taylor can dial in the flexibility. It's a big part of how I'm designing all-Ai in put datasets for LORA. Hopefully avoiding model collapse. So images spawned using a GA of 1 might produce variations on the Beautiful variant, Canon/Perfect variant, Tinker variant, or Skitter variant, and by using the Combinatorial Dynamic Prompting Extension, these variants can be made to do a variety of different things, wearing different clothes, in different backgrounds, with different facial and body expressions.
 
 Negatives: If you reference, in your prompts, tags that derive from several images but using a LORA trained with a GA of 1, you might end up with crazy things like double-headed twins (as far as I can tell, an unfortunate result of using the "flip copy" data diversification tactic. I think the flip copy is useful, however, especially in cases where bilateral symmetry doesn't matter). It can also make it hard to create a cohesive "look", ie, full facial fidelity is a mite bit harder to achieve. By using a higher GA, you reference several images for each output, which can help resolve the facial fidelity into a more cohesive whole.
+
+### LoRA Training suggestions with Prodigy by Malessar
+* Use the same value for the Lora Rank and alpha. 8/8 seems good for a person, 16/16 can be better but less flexible unless with a very good image captioning.
+* Use Prodigy optimizer with bias correction on and a weight decay of 0.01 (default is 0.1 and also can work).
+* Scheduler Cosine
+* Use a learning Rate of 1 for TE and Unet, Note: the TE is optional and hard to train for SDXL, most people don't use it but you can try either TE 1 or 2 as they work differently.
+* Batch size: whatever your vram can hold, multiples of 2 are look more efficient.
+* Data type set to float 32 everywhere (training and model tabs) if your VRAM can handle it.
