@@ -52,6 +52,6 @@ Negatives: If you reference, in your prompts, tags that derive from several imag
 * Use the same value for the Lora Rank and alpha. 8/8 seems good for a person, 16/16 can be better but less flexible unless with a very good image captioning. Note alpha needs to be equal or lower than rank.
 * Use Prodigy optimizer with bias correction on and a weight decay of 0.01 (default is 0.1 and also can work).
 * Scheduler Cosine
-* Use a learning Rate of 1 for TE and Unet, Note: the TE is optional and hard to train for SDXL, most people don't use it but you can try either TE 1 or 2 as they work differently.
+* Use a learning Rate of 1 for TE and Unet, Note: the TE is optional and hard to train for SDXL, up to you to use it or not, you can try either TE 1 or 2 as they work differently.
 * Batch size: whatever your vram can hold, multiples of 2 are look more efficient.
 * Data type set to float 32 everywhere (training and model tabs) if your VRAM can handle it. But default values coming with the preset works fine.
