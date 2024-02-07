@@ -57,7 +57,7 @@ Negatives: If you reference, in your prompts, tags that derive from several imag
 * Data type set to float 32 everywhere (training and model tabs) if your VRAM can handle it. But default values coming with the preset works fine.
 
 ### REX scheduler usage by Hypopo
-* This scheduler will decay the LR from its initial value (set in the Learning Rate field) to 0 following a reverse exponential curve. Its hability is to train very fast when used wisely. I've tested with embedding and LoRA but should work for FT, it also can work with a small dataset (6-20).
+* This scheduler will decay the LR from its initial value (set in the Learning Rate field) to 0 following a reverse exponential curve. Its hability is to train very fast when used wisely. I've tested it combined with the ADAMW optimizer for embedding and LoRA but should work for FT, it also can work with a small dataset (6-20).
 <img width="233" alt="REX" src="https://github.com/Nerogar/OneTrainer/assets/129741936/6c6d1ed9-4983-4dd4-aaea-44ae64a279ff">
 
 * Don't use any warmup with it.
