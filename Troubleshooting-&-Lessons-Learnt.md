@@ -55,3 +55,13 @@ Negatives: If you reference, in your prompts, tags that derive from several imag
 * Use a learning Rate of 1 for TE and Unet, Note: the TE is optional and hard to train for SDXL, up to you to use it or not, you can try either TE 1 or 2 as they work differently.
 * Batch size: whatever your vram can hold, multiples of 2 are look more efficient.
 * Data type set to float 32 everywhere (training and model tabs) if your VRAM can handle it. But default values coming with the preset works fine.
+
+### REX scheduler usage by Hypopo (tested with embedding and LoRA but should work for FT)
+* This scheduler will decay the LR from its initial value (set in the Learning Rate field) to 0 following a reverse exponential curve. Its hability is to train very fast when used wisely. I've tested with embedding and LoRA but should work for FT, it also can work with a small dataset (6-20).
+<img width="233" alt="REX" src="https://github.com/Nerogar/OneTrainer/assets/129741936/6c6d1ed9-4983-4dd4-aaea-44ae64a279ff">
+
+* Don't use any warmup with it.
+* Try to send (almost) all your images to each epoch with batch*AS =< `#`images. Note that if all your images are not on the same ratio batch*AS = `#`images will fail so set it a bit lower. 
+* Trick is to find the good initial LR, I usually start with 0.0038 then move it up and down by 0.0001 to find the magic one (usually between 0.004 and 0.0035 for me but you may try other values).
+* No need of many epochs as it trains fast, for embedding having too many epochs won't have a big influence, for a LoRa it will get overtrained.
+* I usually try to find the good batch*AS combo then the good LR and finally reduce the epoch to only what's required.
