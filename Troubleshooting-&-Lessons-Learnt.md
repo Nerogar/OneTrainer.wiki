@@ -64,4 +64,5 @@ Negatives: If you reference, in your prompts, tags that derive from several imag
 * Try to send (almost) all your images to each epoch with batch*AS =< `#`images. Note that if all your images are not on the same ratio batch*AS = `#`images will fail so set it a bit lower. 
 * Trick is to find the good initial LR, I usually start with 0.0038 then move it up and down by 0.0001 to find the magic one (usually between 0.004 and 0.0035 for me but you may try other values).
 * No need of many epochs as it trains fast, for embedding having too many epochs won't have a big influence, for a LoRa it will get overtrained.
+* Let the training go to its end as it needs to follow the full curve to be efficient. It also may not support to be continued from a last backup (not tested).
 * I usually try to find first the good batch*AS combo then the good LR and finally reduce the epoch to only what's required.
