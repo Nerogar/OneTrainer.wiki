@@ -6,8 +6,12 @@ Note a tooltip is available for each parameter.
 ## Train Text Encoder 1 and 2 
 The text encoder LR overrides the base LR if set.
 
+The text encoder 2 is only available for SDXL.
+
 ## Train UNet 
 The unet encoder LR overrides the base LR if set.
+
+[Text and Unet encoders](https://rentry.org/59xed3#text-encoder-learning-rate)
 
 ## Masked Training 
 With masked training, you can instruct the model to only learn from some parts of your training images. For example, if you want to train a subject, but not the background, this setting will help. To enable masked training, you need to add a mask for every training image. This mask is a black and white image file, where white regions define what should be included, and black regions are excluded. The files need the same name as the images, with an added "-masklabel.png" extension. Masks must be in the png format. These masks can be created in the tools section, both automatically or using a painting function. When doing masked training, OneTrainer will see nothing where the mask is.  
