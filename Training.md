@@ -76,5 +76,13 @@ A moving average is a statistical tool to determine the direction of a trend. Ex
 Only useful for bigger datasets with multiple concepts as EMA will reduce diversity, more EMA is less diversity.
 If your dataset isn't too complex with wide variation, then leave it OFF. If you can't get good results with EMA OFF then try to enable it. For datasets of hundreds or thousands of images, set EMA Decay to 0.9999. For smaller datasets, set it to 0.999 or even 0.998.
 
+### Masked Training
+Masked training allows the use of photos with *masklabel.png (must be png) to be used as a mask during training. These masks can be created in the tools section, both automatically or using a painting function.  
+When doing masked training, OneTrainer will see nothing where the mask is.  
+The options available for mask training are:  
+Unmasked probability: the number of steps that will be run without the mask. Should be thought of as a percentage. Value: 0 to 1. Default: .1
+Unmasked Weight: The weighted value during unmasked training of the area where the mask is. Should be thought of as a percentage. Value: 0 to 1. Default: .1
+Normalize Masked Area Loss: a toggle (on/off), should be used when the masked area is very large (example: jewelry). For smaller size masks, this will double the smooth loss, which is likely unwanted. For example, runs with this on have made the smooth loss go from .06 to .12 with masks that are less than 50% of the image.
+
 ## Footer
 Display the progression of the training, epochs and steps used by epoch.
