@@ -10,7 +10,7 @@ With ClipSeg, you can use prompts such as "a woman" or "face of a woman" or "fac
 
 With the manual paint features, you can mask an area off and then use the fill option to fill in the remainder instead of trying to use a brush.
 
-_**Do not forget to press enter after you are done manually editing your mask!**_
+_**Do not forget to press enter after you are done manually editing your mask! Changes will not be saved unless you press enter**_
 
 ### Convert Model Tools
 
