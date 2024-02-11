@@ -1,5 +1,6 @@
 
-![image](https://github.com/Nerogar/OneTrainer/assets/132208482/96f6028a-a5be-4eff-87eb-c8a9e1ff3a3a)
+![image](https://github.com/Nerogar/OneTrainer/assets/132208482/471bd355-2198-4bab-842f-34396f2cfabd)
+
 
 Here you define the base model you use for training and the output model you want to achieve.
 
