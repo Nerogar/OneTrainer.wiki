@@ -1,4 +1,4 @@
-#LoRA Options Tab
+# LoRA Options Tab
 This tab is only visible if you are making a LoRA
 
 There are a few options on this tab.
