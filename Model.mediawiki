@@ -1,5 +1,6 @@
 
 Here you define the base model you use for training and the output model you want to achieve.
+
 ![image](https://github.com/Nerogar/OneTrainer/assets/132208482/471bd355-2198-4bab-842f-34396f2cfabd)
 
 *Base Model (default: hugging face link to base): either provide the path of a saved base model or provide a link to it in the huggingface format (example: stabilityai/stable-diffusion-xl-base-1.0). 
