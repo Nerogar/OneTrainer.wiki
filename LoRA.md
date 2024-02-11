@@ -8,6 +8,9 @@ LoRA base model (default: Blank): This allows you to load a LoRA to continue wor
 
 LoRA rank (default: 16): This is the value that determines the number of layers your LoRA will have.  The more layers, the more VRAM you will need but the more data that can be stored.
 
-LoRA alpha (default: 1.0): A tunable hyperparamater.  The alpha value divided by the rank will be multiplied by your learning rate. For example the defaults will provide a .0625 multiplier (1/16) to your learning rate.  
+LoRA alpha (default: 1.0): A tunable hyperparamater.  The alpha value divided by the rank will be multiplied by your learning rate. For example the defaults will provide a .0625 multiplier (1/16) to your learning rate.  Adaptive optimizers (dAdapt, Prodigy) will, as the name suggests, adapt to your alpha value.  
 
 LoRA weight data type (default: float32): What precision is used when loading the LoRA into memory that is listed in the LoRA base model option.
+
+Lora Alpha values and Ranks have created many conversations on the Discord, and the Discord is a good place to get more info and also search for info not in the wiki!.
+[If you are interested in reading more about LoRA, here is a link you can follow to a guide on Civit.](https://civitai.com/articles/3105/essential-to-advanced-guide-to-training-a-lora)
