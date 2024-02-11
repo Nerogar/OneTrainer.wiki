@@ -10,4 +10,4 @@ LoRA rank (default: 16): This is the value that determines the number of layers 
 
 LoRA alpha (default: 1.0): A tunable hyperparamater for most (read AdamW) schedulers.  The alpha value divided by the rank will be multiplied by your learning rate.  Prodigy expects the alpha to equal the rank.  Dadapt may adjust, but normally the alpha is equal to the rank for these optimizers as well.
 
-LoRA weight data type (default: float32): What precision is used when loading the LoRA into memory.
+LoRA weight data type (default: float32): What precision is used when loading the LoRA into memory that is listed in the LoRA base model option.
