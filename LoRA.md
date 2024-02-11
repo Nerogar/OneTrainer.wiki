@@ -12,6 +12,6 @@ LoRA alpha (default: 1.0): A tunable hyperparamater.  The alpha value divided by
 
 LoRA weight data type (default: float32): What precision is used when loading the LoRA into memory that is listed in the LoRA base model option.
 
-Lora Alpha values and Ranks have created many conversations on the Discord, and the Discord is a good place to get more info and also search for info not in the wiki!.
+Lora Alpha values and Ranks have created many conversations on the Discord, and the Discord is a good place to get more info and also search for info not in the wiki!
 
 [If you are interested in reading more about LoRA, here is a link you can follow to a guide on Civit.](https://civitai.com/articles/3105/essential-to-advanced-guide-to-training-a-lora)
