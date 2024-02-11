@@ -1,9 +1,6 @@
 
 Here you define the base model you use for training and the output model you want to achieve.
 
-![image](https://github.com/Nerogar/OneTrainer/assets/132208482/b909ebab-798f-4fe5-85e9-477b914504e1)
-
-
 *Base Model (default: hugging face link to base): either provide the path of a saved base model or provide a link to it in the huggingface format (example: stabilityai/stable-diffusion-xl-base-1.0). 
 *Vae (default:blank): If you want to use a custom VAE, it must be a huggingface link (example: madebyollin/sdxl-vae-fp16-fix)
 *Model Output destination: set any local folder with its name and type (ex C:/OneTrainer/Output/xxx.safetensors) Note - models that produce diffusor outputs expect a directory, not a safetensor file.  This currently includes Pixart Alpha.
