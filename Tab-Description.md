@@ -6,3 +6,4 @@
 * [Sampling and Backup](https://github.com/Nerogar/OneTrainer/wiki/Sampling-and-Backup)
 * [Tools](https://github.com/Nerogar/OneTrainer/wiki/Tools)
 * [Embedding](https://github.com/Nerogar/OneTrainer/wiki/Embedding)
+* [LoRA](https://github.com/Nerogar/OneTrainer/wiki/LoRA)
