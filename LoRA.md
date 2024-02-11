@@ -14,4 +14,4 @@ LoRA weight data type (default: float32): What precision is used when loading th
 
 Lora Alpha values and Ranks have created many conversations on the Discord, and the Discord is a good place to get more info and also search for info not in the wiki!
 
-[If you are interested in reading more about LoRA, here is a link you can follow to a guide on Civit.](https://civitai.com/articles/3105/essential-to-advanced-guide-to-training-a-lora)
+[If you are interested in reading more about LoRA, here is a link you can follow to a guide on CivitAI.](https://civitai.com/articles/3105/essential-to-advanced-guide-to-training-a-lora)
