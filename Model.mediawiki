@@ -6,7 +6,7 @@ Here you define the base model you use for training and the output model you wan
 *Vae (default:blank): If you want to use a custom VAE, it must be a huggingface link (example: madebyollin/sdxl-vae-fp16-fix)
 *Model Output destination: set any local folder with its name and type (ex C:/OneTrainer/Output/xxx.safetensors) Note - models that produce diffusor outputs expect a directory, not a safetensor file.  This currently includes Pixart Alpha.
 *Output Format (default:safetensors): Here you can choose between the default safetensors and the optional checkpoint format.
-*Data Type: 4 options are available. From the least to most precise they are: float8, bfloat16, bloat16 and float32. The more precision you use, the more VRAM you will require to load the weights.
+*Data Type: 4 options are available. From the least to most precise they are: float8, bfloat16, float16 and float32. The more precision you use, the more VRAM you will require to load the weights.
 
 {| class="wikitable"
 |+ Recommended Values for DType usage (To be checked, work in progress)
