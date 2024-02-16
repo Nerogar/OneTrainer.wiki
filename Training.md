@@ -3,10 +3,11 @@ Note a tooltip is available for each parameter.
 
 <img width="1272" alt="training" src="https://github.com/Nerogar/OneTrainer/assets/129741936/972e8598-38f5-4eb4-b6e4-ffac0cfd03ae">
 
-## Train Text Encoder 1 and 2 
+## Train Text Encoder (1 and 2) 
 The text encoder LR overrides the base LR if set.
 
-The text encoder 2 is only available for SDXL.
+Having 2 text encoders is an SDXL specificity. TE1 works better with tags, TE2 works better with natural language.
+
 
 ## Train UNet 
 The unet encoder LR overrides the base LR if set.
