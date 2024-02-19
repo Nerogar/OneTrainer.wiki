@@ -24,7 +24,7 @@ You also can first go in the Tools tab, open your dataset and generate captions 
 
 Important:  for embedding, you need to include `<embedding>` in your caption, it acts as a placeholder. Lora dosen't need the trigger word in the caption.
 
-Now navigate to the Concepts Tab, and add a concept, click on it and provide the path of your dataset. In the prompt source indicate how you captionned your images. If using "from single text file" (only relevant for embedding), it means you didn't maintained any caption and need to provide a template, an example in given in the embedding_templates folder.
+Now navigate to the Concepts Tab, and add a concept, click on it and provide the path of your dataset. In the prompt source indicate how you captioned your images. If using "from single text file" (only relevant for embedding), it means you didn't maintained any caption and need to provide a template, an example in given in the embedding_templates folder.
 
 With augmentation, you can ask OneTrainer to make random variations on your images, if you use it either deactivate the latent caching in the Data tab or increase the "Latent Caching Epochs", otherwise only a single augmentation version will be cached.
 
