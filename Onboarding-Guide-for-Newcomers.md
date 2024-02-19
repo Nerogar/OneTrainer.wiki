@@ -29,10 +29,10 @@ Now navigate to the Concepts Tab, and add a concept, click on it and provide the
 With augmentation, you can ask OneTrainer to make random variations on your images, if you use it either deactivate the latent caching in the Data tab or increase the "Latent Caching Epochs", otherwise only a single augmentation version will be cached.
 
 ### Training
-Check this [page](https://github.com/Nerogar/OneTrainer/wiki/Training) for more information or keep the default values as a beguinning.
+Check this [page](https://github.com/Nerogar/OneTrainer/wiki/Training) for more information or keep the default values as a beginning.
 
 ### Samples and backup
-Optionnal but usefull.
+Optional but useful.
 
 Check this [page](https://github.com/Nerogar/OneTrainer/wiki/Sampling-and-Backup) for more information.
 
