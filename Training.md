@@ -47,7 +47,7 @@ Use a small batch size with it (around 4), works good with large dataset (>30 pi
 
 Note also that the samples will change after 40-80 epochs, not before, so stay patient.
 * ADAFACTOR: paper: [Adaptive Learning Rates with Sublinear Memory Cost](https://arxiv.org/abs/1804.04235). This optimizer internally adjusts the learning rate depending on the scale_parameter, relative_step and warmup_init options
-With a constant scheduler, LR 3e-05, tested with batch 1 to 5, raising the accumulation steps didn't influence much.
+With a constant scheduler, LR 1e-4, 1e-5, 3e-05... tested with batch 1 to 5, raising the accumulation steps didn't influence much.
 
 ### Learning Rate Scheduler
 The scheduler method will caluculate the learning progression based on the initial learning rate value (set in the Learning Rate filed)
