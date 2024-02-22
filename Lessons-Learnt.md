@@ -59,12 +59,15 @@ Negatives: If you reference, in your prompts, tags that derive from several imag
 * Data type set to float 32 everywhere (training and model tabs) if your VRAM can handle it. But default values coming with the preset works fine.
 
 ### REX scheduler usage by Hypopo
-* This scheduler will decay the LR from its initial value (set in the Learning Rate field) to 0 following a reverse exponential curve. Its hability is to train very fast when used wisely. I've tested it combined with the ADAMW optimizer for embedding and LoRA but should work for FT, it also can work with a small dataset (6-20).
+* This scheduler will decay the LR from its initial value (set in the Learning Rate field) to 0 following a reverse exponential curve. Its hability is to train very fast when used wisely. I've tested it combined with the ADAMW optimizer for **mostly** embedding and some LoRA, it also works good with a small dataset (6-20) for **embedding** again. Lora likes more images in general even 20 can be sufficient for a person.
+
+Training an embedding with it on SD1.5 with 100 epochs and 15-20 images takes me (16GB VRAM) less than 5 minutes, 20 minutes on SDXL  to give an idea.
+
 <img width="233" alt="REX" src="https://github.com/Nerogar/OneTrainer/assets/129741936/6c6d1ed9-4983-4dd4-aaea-44ae64a279ff">
 
 * Don't use any warmup with it.
-* Try to send (almost) all your images to each epoch with batch*AS =< `#`images. Note that if all your images are not on the same ratio batch*AS = `#`images will fail so set it a bit lower. 
-* Trick is to find the good initial LR, I usually start with 0.0038 then move it up and down by 0.0001 to find the magic one (usually between 0.004 and 0.0035 for me but you may try other values).
-* No need of many epochs as it trains fast, for embedding having too many epochs won't have a big influence, for a LoRa it will get overtrained.
-* Let the training go to its end as it needs to follow the full curve to be efficient. It also may not support to be continued from a last backup (not tested).
+* Try to send (almost) all your images to each epoch with batch*AS =< `#`images. Note that if all your images are not on the same ratio batch*AS = `#`images will fail so set it a bit lower. Idea is to use your full dataset for each epoch and optimize the training time, a lower value may require more epochs.
+* Trick is to find the good initial LR, I usually start with 0.0038 to get a first idea then move it up and down by 0.0001 to find the magic one, usually between 0.004 and 0.0032 from my experience, feel free to try others.
+* No need of many epochs as it trains very fast, for embedding having too many epochs won't have a big influence, I had good results with 100 epochs, sometimes a bit more, for a LoRa it will get overtrained.
+* Let the training go to its end as it needs to follow the full curve to be efficient. It also may not support to be continued from a last backup (not tested myself but some users were able to do it).
 * I usually try to find first the good batch*AS combo then the good LR and finally reduce the epoch to only what's required.
