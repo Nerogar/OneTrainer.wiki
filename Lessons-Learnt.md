@@ -59,7 +59,7 @@ Negatives: If you reference, in your prompts, tags that derive from several imag
 * Data type set to float 32 everywhere (training and model tabs) if your VRAM can handle it. But default values coming with the preset works fine.
 
 ### REX scheduler usage by Hypopo
-* This scheduler will decay the LR from its initial value (set in the Learning Rate field) to 0 following a reverse exponential curve. Its hability is to train very fast when used wisely. I've tested it combined with the ADAMW optimizer for **mostly** embedding and some LoRA, it also works good with a small dataset (6-20) for **embedding** again. Lora likes more images in general even 20 can be sufficient for a person.
+* This scheduler will decay the LR from its initial value (set in the Learning Rate field) to 0 following a reverse exponential curve. Its hability is to train very fast when used wisely. I've tested it combined with the ADAMW optimizer for **mostly embedding** and some LoRA, it also works good with a small dataset (6-20) for **embedding** again. Lora likes more images in general even 20 can be sufficient for a person.
 
 Training an embedding with it on SD1.5 with 100 epochs and 15-20 images takes me (16GB VRAM) less than 5 minutes, 20 minutes on SDXL  to give an idea.
 
