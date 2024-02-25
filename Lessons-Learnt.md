@@ -6,7 +6,8 @@ This section contains various information collected from the Discord server. Tho
 ### Randomizing captions
 * You can add multiple captions. One per line in the txt file. And it will randomly choose one for each epoch.
 ### Multi resolution training
-* It's a new feature that can increase your training quality. Tested with a LoRA for SDXL and a small dataset (30 images). Example: Set the training resolution to 896,960,1024,1088,1152 (up and down by 64px) and add 5 identiqual concepts ready for at least 1152 resolution with resolution override set respictively to 896,960,1024,1088,1152, divide your required epochs by 5 as it will use 5x more steps.
+* It's a new feature that can increase your training quality. Tested with a LoRA for SDXL and a small dataset (30 images). You can train multiple resolutions at the same time by specifying a comma separated list of numbers in the resolution field. Each step will train on a randomly selected resolution from the list. It has been noticed that multi resolution training can greatly improve the model quality.
+* Example: Set the training resolution to 896,960,1024,1088,1152 (up and down by 64px) and add 5 identiqual concepts ready for at least 1152 resolution with resolution override set respictively to 896,960,1024,1088,1152, divide your required epochs by 5 as it will use 5x more steps.
 
 
 ###  Image Results Differential Diagostics, from Alaiya @ OnePawProductions:
