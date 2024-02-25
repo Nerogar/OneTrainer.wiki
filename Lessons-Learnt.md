@@ -72,5 +72,7 @@ Training an embedding with it on SD1.5 with 100 epochs and 15-20 images takes me
 * Let the training go to its end as it needs to follow the full curve to be efficient. It also may not support to be continued from a last backup (not tested myself but some users were able to do it).
 * I usually try to find first the good batch*AS combo then the good LR and finally reduce the epoch to only what's required.
 
-### Stable Cascade LORA training by Drift Johnson (Video tutorial)
-[Stable Cascade LORA training](https://www.youtube.com/watch?v=dmSZ5TWEWTQ)
+### Stable Cascade LORA training by Drift Johnson
+[Stable Cascade LORA training (Youtube)](https://www.youtube.com/watch?v=dmSZ5TWEWTQ)
+
+[Stable Cascade LORA training with Onetrainer (Civitai)](https://civitai.com/articles/4253/stable-cascade-lora-training-with-onetrainer)
