@@ -37,5 +37,5 @@ Also note that they can be used with LoRAs.
 * How much VRAM do I need for training ?
 > It depends on what you're training and the parameters. SD1.5 LoRA or embedding with 512 resolution can be trained with just 6Gb. But for most things you'll need 10-12 Gb. For SDXL fine tuning, 24Gb is not really enough.
 
-*  I really like to use class pics for my trained loras like in Kohya.
+*  I really like to use class pics / regularization images for my trained loras like in Kohya.
 > Class images are kind of a made up concept. They are just regular images that are trained without complicated captions, and usually at a lower weight. You can easily do this in OneTrainer by adding them as a new concept, settings the repeats lower, and maybe reducing the loss weight a bit. For the captions, select "from single file", and put your class prompt in that file
