@@ -9,11 +9,12 @@ Note for embedding you need to include `<embedding>` in the prompt, not the embe
 
 You can use the default settings or enable image variations to enhance the training quality.
 
-Each concept has three options:
+Each concept has four options:
 
 * Image variations: Specifies the number of differently cached image versions of a concept.
 * Text variations: The same for the text. This only applies if the text encoder is not trained.
-* Repeats: With this value you can adjust the number of images of a concept that are included in each epoch.
+* Repeats: With this value you can adjust the number of images of a concept that are included in each epoch. Note: repeats can be less than 1
+* Loss Weight: This is a multiplier for the loss for this concept.
 
 Here is an example:
 
@@ -31,4 +32,5 @@ Some additional remarks:
 * Enabling or disabling of concepts. Each concept can be disabled individually.
 * You can now add single concepts to the training run without caching the entire dataset again. Only the new concept will be cached.
 * Loss weight for each concept. This can be useful for things like regularization images that should not be trained as regular training images.
+* Text Variations can be either tag shuffle (see option) or multi-line caption files. As noted, this is required when not training the text encoder.
 
