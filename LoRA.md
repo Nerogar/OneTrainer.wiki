@@ -9,7 +9,7 @@ There are a few options on this tab.
 * LoRA base model (default: Blank): This allows you to load a LoRA to continue working in it. Alternatively, a backup folder can be used, but be warned that when loading a backup folder you are more limited in what can be done.
 * LoRA rank (default: 16): This is the value that determines the number of layers your LoRA will have.  The more layers, the more VRAM you will need but the more data that can be stored.
 * LoRA alpha (default: 1.0): A tunable hyperparamater.  The alpha value divided by the rank will be multiplied by your learning rate. For example the defaults will provide a .0625 multiplier (1/16) to your learning rate.  Adaptive optimizers (dAdapt, Prodigy) will, as the name suggests, adapt to your alpha value.  
-* Dropout probability (default - 0.0): A technique to help with overfitting by randomly ignoring a percentage of the training nodes at each training step.  One online recommendation is a value between .1 and .3 (10% to 30%).
+* Dropout probability (default - 0.0): A technique to help with overfitting by randomly ignoring a percentage of the training nodes at each training step.  One online recommendation is to use a value between .1 and .3 (10% to 30%).
 * LoRA weight data type (default: float32): What precision is used when loading the LoRA into memory.
 
 ## Lora Alpha Values
