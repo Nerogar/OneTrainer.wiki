@@ -11,6 +11,7 @@ Welcome to the OneTrainer wiki! Feel free to make suggestions in the dedicated D
 > * [Data](https://github.com/Nerogar/OneTrainer/wiki/Data)
 > * [Concepts](https://github.com/Nerogar/OneTrainer/wiki/Concepts)
 > * [Training](https://github.com/Nerogar/OneTrainer/wiki/Training)
+>> * [Optimizers](https://github.com/Nerogar/OneTrainer/wiki/Optimizers)
 > * [Sampling and Backup](https://github.com/Nerogar/OneTrainer/wiki/Sampling-and-Backup)
 > * [Tools](https://github.com/Nerogar/OneTrainer/wiki/Tools)
 > * [Embedding](https://github.com/Nerogar/OneTrainer/wiki/Embedding)
