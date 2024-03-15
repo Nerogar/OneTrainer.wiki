@@ -1,5 +1,5 @@
 WIP
-# OPTIMIZERS
+# First Things First
 
 ![image](https://github.com/Nerogar/OneTrainer/assets/132208482/0b40c78e-7ad3-4c9c-988a-0efee36f30da)
 
