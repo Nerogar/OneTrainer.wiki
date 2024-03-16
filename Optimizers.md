@@ -31,7 +31,7 @@ These optimizers are adaptive versions of standard optimizers
 * DADATP_SGD
 
 ### The Unique Adaptive Optimizer
-* Prodigy - A special optimizer. While pure ADAM or ADAMW can provide better results, Prodigy is a good starting point if you have no idea what learning rate to use or number of steps are needed.  Prodigy is VRAM intensive and is likely only valid for LoRA training unless you have massive amounts of VRAM. Prodigy is ADAMW under the hood.  Prodigy can be used with Tensorboard to see what learning rate Prodigy stabilizes at for use in AdamW.
+* Prodigy - A special optimizer and a favorite. While pure ADAM or ADAMW can provide better results, Prodigy is a good starting point if you have no idea what learning rate to use or number of steps are needed.  Prodigy is VRAM intensive (especially for 1024x models) and is likely only able to be used for LoRA or Embeddings training unless you have massive amounts of VRAM. Prodigy is ADAMW under the hood.  Tensorboard can be used to see what learning rate Prodigy stabilizes at for use in AdamW or AdamW 8bit.
 
 ### The Special 
 * Adafactor - Adafactor can be used as a low memory ADAMW with a constant (or other) scheduler or as an adaptive optimizer with the Adafactor scheduler. 
