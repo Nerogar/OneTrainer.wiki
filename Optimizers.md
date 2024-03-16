@@ -5,9 +5,9 @@ WIP
 
 There are two important notes about the optimizers.
 * You can press the three dots (...) to open the settings for that optimizer.
-* The default settings are the optimizer defaults, and are likely not the best for training diffusor models.
+* The default settings are the optimizer defaults, and are likely not the best for training diffusion models.
 
-### The "standard" optimizers:
+### The standard optimizers:
 * Adagrad (8 bit version available) - Adaptive Gradient Algorithm
 * ADAM (8 bit version available) - Adaptive Moment Estimation
 * ADAMW (8 bit version available) - Adaptive Moment Estimation with weight decay
@@ -29,7 +29,7 @@ These optimizers are adaptive versions of standard optimizers
 * DADATP_SGD
 
 ### The Unique Adaptive Optimizer
-* Prodigy - A special optimizer. While other optimizers can provide better results, Prodigy is a good starting point if you have no idea what learning rate to use or number of steps needed.  Prodigy is VRAM intensive and is likely only valid for LoRA training unless you have massive amounts of VRAM.
+* Prodigy - A special optimizer. While pure ADAM or ADAMW can provide better results, Prodigy is a good starting point if you have no idea what learning rate to use or number of steps are needed.  Prodigy is VRAM intensive and is likely only valid for LoRA training unless you have massive amounts of VRAM. Prodigy is ADAMW under the hood.  Prodigy can be used with Tensorboard to see what learning rate Prodigy stabilizes at for use in AdamW.
 
 ### The Special 
 * Adafactor - Adafactor can be used as a low memory ADAMW with a constant (or other) scheduler or as an adaptive optimizer with the Adafactor scheduler. 
