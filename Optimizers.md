@@ -33,3 +33,9 @@ These optimizers are adaptive versions of standard optimizers
 
 ### The Special 
 * Adafactor - Adafactor can be used as a low memory ADAMW with a constant (or other) scheduler or as an adaptive optimizer with the Adafactor scheduler. 
+
+### The Options
+| Optimizer | LR Decay | Weight Decay | Initial Accumulator Value | EPS | Optim Bits | Min 8 bit size | Percentile Clipping | Block Wise |
+| ------------- | ------------- | ------------- | ------------- |------------- |------------- |------------- |------------- |------------- |
+| Adagrad | Content Cell  |
+| Adagrad 8bit | Content Cell  |
