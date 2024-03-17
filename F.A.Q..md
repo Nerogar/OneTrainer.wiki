@@ -1,6 +1,10 @@
 * Where can I put training photo dataset ?
 > In the concepts tab. First add a config then add a concept to this config. When you click on the concept it open a window where you specify the path to your dataset. You can define several concepts for a config.
 
+* What image types are supported ?
+>  The full list of supported extensions: 
+['.bmp', '.jpg', '.jpeg', '.png', '.tif', '.tiff', '.webp']
+
 * Where can I put the trigger word ?
 > The trigger word for embeddings is simply `<embedding>`. For LoRA, trigger words don't exist. The LoRA will learn from your captions.
 > For your sample use a prompt similar to the training captions. For embeddings, use `<embedding>` as a placeholder.
