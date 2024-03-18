@@ -3,6 +3,9 @@ Note a tooltip is available for each parameter.
 
 <img width="1272" alt="training" src="https://github.com/Nerogar/OneTrainer/assets/129741936/972e8598-38f5-4eb4-b6e4-ffac0cfd03ae">
 
+## Optimzer Info
+Additional info can be found for optimizers [here](https://github.com/Nerogar/OneTrainer/wiki/Optimizers)
+
 ## Train Text Encoder (1 and 2) 
 The text encoder LR overrides the base LR if set.
 
