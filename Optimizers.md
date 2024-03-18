@@ -76,21 +76,21 @@ These optimizers are adaptive versions of standard optimizers
 * Growth Rate: Limit for D estimate growth rate. type: float
 * Initial Accumulator Value: Initial value for Adagrad optimizer. type: float
 * Is Paged: Whether the optimizer's internal state should be paged to CPU. type: bool
-            'log_every': {'title': 'Log Every', 'tooltip': 'Intervals at which logging should occur.', 'type': 'int'},
-            'lr_decay': {'title': 'LR Decay', 'tooltip': 'Rate at which learning rate decreases.', 'type': 'float'},
-            'max_unorm': {'title': 'Max Unorm', 'tooltip': 'Maximum value for gradient clipping by norms.', 'type': 'float'},
-            'maximize': {'title': 'Maximize', 'tooltip': 'Whether to optimizer_maximize the optimization function.', 'type': 'bool'},
-            'min_8bit_size': {'title': 'Min 8bit Size', 'tooltip': 'Minimum tensor size for 8-bit quantization.', 'type': 'int'},
-            'momentum': {'title': 'optimizer_momentum', 'tooltip': 'Factor to accelerate SGD in relevant direction.', 'type': 'float'},
-            'nesterov': {'title': 'Nesterov', 'tooltip': 'Whether to enable Nesterov optimizer_momentum.', 'type': 'bool'},
-            'no_prox': {'title': 'No Prox', 'tooltip': 'Whether to use proximity updates or not.', 'type': 'bool'},
-            'optim_bits': {'title': 'Optim Bits', 'tooltip': 'Number of bits used for optimization.', 'type': 'int'},
-            'percentile_clipping': {'title': 'Percentile Clipping', 'tooltip': 'Gradient clipping based on percentile values.', 'type': 'float'},
-            'relative_step': {'title': 'Relative Step', 'tooltip': 'Whether to use a relative step size.', 'type': 'bool'},
-            'safeguard_warmup': {'title': 'Safeguard Warmup', 'tooltip': 'Avoid issues during warm-up stage.', 'type': 'bool'},
-            'scale_parameter': {'title': 'Scale Parameter', 'tooltip': 'Whether to scale the parameter or not.', 'type': 'bool'},
-            'stochastic_rounding': {'title': 'Stochastic Rounding', 'tooltip': 'Stochastic rounding for weight updates. Improves quality when using bfloat16 weights.', 'type': 'bool'},
-            'use_bias_correction': {'title': 'Bias Correction', 'tooltip': 'Turn on Adam\'s bias correction.', 'type': 'bool'},
-            'use_triton': {'title': 'Use Triton', 'tooltip': 'Whether Triton optimization should be used.', 'type': 'bool'},
-            'warmup_init': {'title': 'Warmup Initialization', 'tooltip': 'Whether to warm-up the optimizer initialization.', 'type': 'bool'},
-            'weight_decay': {'title': 'Weight Decay', 'tooltip': 'Regularization to prevent overfitting.', 'type': 'float'},
+* Log Every: Intervals at which logging should occur. type: int
+* LR Decay: Rate at which learning rate decreases. type: float}
+* Max Unorm: Maximum value for gradient clipping by norms. type: float
+* Maximize: Whether to optimizer_maximize the optimization function. type: bool
+* Min 8bit Size: Minimum tensor size for 8-bit quantization. type: int
+* Optimizer Momentum: Factor to accelerate SGD in relevant direction. type: float
+* Nesterov: Whether to enable Nesterov optimizer_momentum. type: bool
+* No Prox: Whether to use proximity updates or not. type: bool
+* Optim Bits: Number of bits used for optimization. type: int
+* Percentile Clipping: Gradient clipping based on percentile values. type: float
+* Relative Step: Whether to use a relative step size. type: bool
+* Safeguard Warmup: Avoid issues during warm-up stage. type: bool
+* Scale Parameter: Whether to scale the parameter or not. type: bool
+* Stochastic Rounding: Stochastic rounding for weight updates. Improves quality when using bfloat16 weights. type: bool
+* Bias Correction: Turn on Adam's bias correction. type: bool
+* Use Triton: Whether Triton optimization should be used. type: bool
+* Warmup Initialization: Whether to warm-up the optimizer initialization. type: bool
+* Weight Decay: Regularization to prevent overfitting. type: float
