@@ -41,10 +41,45 @@ These optimizers are adaptive versions of standard optimizers
 
 ***
 
-
 ### Prodigy Specific Settings Details
+|  | |
+|-----------------------------------------------------------|---------------------------------------------------------|
+| Beta1: Default 0.9                 | Beta2: Default 0.999, ****Recommended 0.99 to 0.999**** |
+| Beta3: Default 0                                          | EPS: Default 1e-08                                      |
+| Weight Decay: Default 0.0 _**Recommended 0.001 to 0.01**_ | Decouple: Default True                                  |
+| Bias Correction: Default False **_Recommended True_**     | Safeguard Warmup: Default False                         |
+| Initial D: Default 1e-06     | D coefficient: Default 1.0 _**Recommended See Note**_                       |
+| Growth Rate: inf   | FSDP in use: Default False                      |
 
-### Adafactor Specific Settings Details
+Prodigy Notes: Learning Rate should be 1. To adjust Prodigy you should use D coefficient instead. Using a D coefficient of 0.5 will slow Prodigy while a D coefficient of 2 will speed it up. Using a COSINE function can help force Prodigy to learn details at the end of a training run as Prodigy will never decrease the learning rate on it's own. Using a Beta 2 of 0.99 has been shown to help Prodigy converge better. Using weight decay can help Prodigy not overtrain. Other techniques include dropout for LoRAs (found on the LoRA tab). Enabling Bias correction helps Prodigy act more like ADAM.
+
+***
+
+### Adafactor Specific Settings Details (Adaptive)
+|  | |
+|-----------------------------------------------------------|---------------------------------------------------------|
+| EPS: Default 1e-30                    | EPS2: Default .001                |
+| Clip Threshold: Default 1.0           | Decay Rate: Default -0.8          |
+| Beta 1: Default Blank                 | Weight Decay: Default 0.0        |
+| Scale Parameter: Default True         | Relative Step: Default True       |
+| Warmup Initialization: Default False  | Stochastic Rounding: Default True |
+
+Adafactor in adaptive mode notes: Adafactor with relative step and scale parameter sets a learning rate too high for a Fine Tune. If you want to use adafactor for Fine Tunes, see the next setting. Use the Adafactor scheduler along with these settings for adaptive learning. Adafactor in relative step is slower as it needs to do more calculations to determine it's next move.
+
+***
+
+### Adafactor Specific Settings Details (Low Memory ADAMW)
+|  | |
+|-----------------------------------------------------------|---------------------------------------------------------|
+| EPS: Default 1e-30                    | EPS2: Default .001                |
+| Clip Threshold: Default 1.0           | Decay Rate: Default -0.8          |
+| Beta 1: Default Blank                 | Weight Decay: Default 0.0 _**Recommended 0.0 to 0.01**_      |
+| Scale Parameter: Default True _**Required to be FALSE**_        | Relative Step: Default True  _**Required to be FALSE**_     |
+| Warmup Initialization: Default False  | Stochastic Rounding: Default True |
+
+Adafactor in constant mode notes: A standard scheduler (constant, cosine, etc.) must be used with adafactor in this mode. Use a similar learning rate to AdamW or the default for your training task.  Adafactor in this mode uses less VRAM than ADAMW but more than ADAMW 8bit without the 8bit quantization loss in quality.
+
+***
 
 ### ADAM(W) Specific Settings Details
 
@@ -54,9 +89,9 @@ These optimizers are adaptive versions of standard optimizers
 * adam_w_mode: Whether to use weight decay correction for Adam optimizer. type: boolean
 * alpha: Smoothing parameter for RMSprop and others. type: float
 * amsgrad: Whether to use the AMSGrad variant for Adam. type: bool
-* beta1: optimizer_momentum term. type: float
-* beta2: Coefficients for computing running averages of gradient. type: float
-* beta3: Coefficient for computing the Prodigy stepsize. type: float
+* Beta1: optimizer_momentum term. type: float
+* Beta2: Coefficients for computing running averages of gradient. type: float
+* Beta3: Coefficient for computing the Prodigy stepsize. type: float
 * bias_correction: Whether to use bias correction in optimization algorithms like Adam. type: bool
 * block_wise: Whether to perform block-wise model update. type: bool
 * capturable: Whether some property of the optimizer can be captured. type: bool
