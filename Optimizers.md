@@ -42,7 +42,8 @@ These optimizers are adaptive versions of standard optimizers
 ***
 
 ### Prodigy Specific Settings Details
-| Default Values Listed | Recommended Values Listed After Default, if applicable |
+Default Values Listed. Recommended Values Listed After Default, if applicable
+| |  |
 |-----------------------------------------------------------|---------------------------------------------------------|
 | Beta1: 0.9                 | Beta2: 0.999, ****Recommended 0.99 to 0.999**** |
 | Beta3: 0                                          | EPS: 1e-08                                      |
