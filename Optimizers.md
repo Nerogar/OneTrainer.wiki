@@ -57,26 +57,28 @@ Prodigy Notes: Learning Rate should be 1 and must be the same for both text enco
 ***
 
 ### Adafactor Specific Settings Details (Adaptive)
+Default Values Listed. Recommended Values Listed After Default, if applicable
 |  | |
 |-----------------------------------------------------------|---------------------------------------------------------|
-| EPS: Default 1e-30                    | EPS2: Default .001                |
-| Clip Threshold: Default 1.0           | Decay Rate: Default -0.8          |
-| Beta 1: Default Blank                 | Weight Decay: Default 0.0        |
-| Scale Parameter: Default True         | Relative Step: Default True       |
-| Warmup Initialization: Default False  | Stochastic Rounding: Default True |
+| EPS: 1e-30                    | EPS2: .001                |
+| Clip Threshold: 1.0           | Decay Rate: -0.8          |
+| Beta 1: Blank                 | Weight Decay: 0.0        |
+| Scale Parameter: True         | Relative Step: True       |
+| Warmup Initialization: False  | Stochastic Rounding: True |
 
 Adafactor in adaptive mode notes: Adafactor with relative step and scale parameter sets a learning rate too high for a Fine Tune. If you want to use adafactor for Fine Tunes, see the next setting. Use the Adafactor scheduler along with these settings for adaptive learning. Adafactor in relative step is slower as it needs to do more calculations to determine it's next move.
 
 ***
 
 ### Adafactor Specific Settings Details (Low Memory ADAMW)
+Default Values Listed. Recommended Values Listed After Default, if applicable
 |  | |
 |-----------------------------------------------------------|---------------------------------------------------------|
-| EPS: Default 1e-30                    | EPS2: Default .001                |
-| Clip Threshold: Default 1.0           | Decay Rate: Default -0.8          |
-| Beta 1: Default Blank                 | Weight Decay: Default 0.0 _**Recommended 0.0 to 0.01**_      |
-| Scale Parameter: Default True _**Required to be FALSE**_        | Relative Step: Default True  _**Required to be FALSE**_     |
-| Warmup Initialization: Default False  | Stochastic Rounding: Default True |
+| EPS: 1e-30                    | EPS2: .001                |
+| Clip Threshold: 1.0           | Decay Rate: -0.8          |
+| Beta 1: Blank                 | Weight Decay: 0.0 _**Recommended 0.0 to 0.01**_      |
+| Scale Parameter: True _**Required to be FALSE**_        | Relative Step: True  _**Required to be FALSE**_     |
+| Warmup Initialization: False  | Stochastic Rounding: True |
 
 Adafactor in constant mode notes: A standard scheduler (constant, cosine, etc.) must be used with adafactor in this mode. Use a similar learning rate to AdamW or the default for your training task.  Adafactor in this mode uses less VRAM than ADAMW but more than ADAMW 8bit without the 8bit quantization loss in quality.
 
