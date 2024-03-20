@@ -17,7 +17,7 @@ As models evolve larger and more complex and larger consumer GPUs become availab
 * Save after X Y. This will create a save after X Epochs/Steps/Second/Minute/Hour/Never/Always. Note that Never and Always are special and will ignore your integer.
 * Save Filename Prefix. A requested feature to help better sort saves. This will add a prefix to the standard OneTrainer save format.
 
-***
-* Note: Changes to this tab will be reflected in a running training.  For example if you are on epoch 9, and want to save at 10, if you make the changes to save ever 10 epochs OneTrainer will save when Epoch 9 is complete.
+## Notes and Comments
+* Changes to this tab will be reflected in a running training.  For example if you are on epoch 9, and want to save at 10, if you make the changes to save ever 10 epochs OneTrainer will save when Epoch 9 is complete.
 * Backups can be very large and can take up a lot of space very quickly.
 * Saves for FineTunes (especially Stable Cascade or Pixart Alpha) require a lot of RAM (24 GB or more).  This can cause the swap file to be used which will cause a decrease in performance and can cause saves to be very slow.
