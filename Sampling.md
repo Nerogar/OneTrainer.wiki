@@ -4,7 +4,6 @@ The sampling tab is where you can control what samples you want to create and wh
 
 On the main tab you can do the following:
 
-***
 ## Top Items
 * Sample after X Y. In this, x is an integer and y can be any of the following Epoch/Step/Second/Minute/Hour/Never/Always. Note that Never and Always are special and ignore the integer input.
 * Choose the Picture format. The default is JPG. Also available is PNG
@@ -25,9 +24,7 @@ On the main tab you can do the following:
 * You can use the buttons in front of the sample to easily delete or duplicate the sample.
 * The toggle in the front of a sample controls if the sample is enabled or not. Note: It is not possible to edit using the ... button samples that are not enabled.
 
-***
-
-# Sample Prompt Config Window
+## Sample Prompt Config Window
 ![image](https://github.com/Nerogar/OneTrainer/assets/132208482/44558955-2003-46c1-86f2-bb6c9630b146)
 
 In this window you see after pressing the ... button, you can make changes to all of the items related to a sample prompt. This includes:
@@ -40,14 +37,15 @@ In this window you see after pressing the ... button, you can make changes to al
 * Sampler - The sampler you want to use for your sample prompt. Default is DDIM. Options include Euler/Euler A/UniPC/Euler Karras/DPM++ Karras/DPM++ SDE Karras
 * Steps - The number of steps you want to use for a sample. Default is 20.
 
-# Manual Sample Window
+## Manual Sample Window
 ![image](https://github.com/Nerogar/OneTrainer/assets/132208482/f951a76a-7c07-45c6-b862-9a92bce6932e)
 This window that opens when you press manual sample will allow you to generate a custom manual sample when you want. This is great for FineTunes and other long training runs with multiple concepts.
 The settings for this are the same as the Sample Prompt Config Window, but are for one time use. Pressing sample will cause OneTrainer to sample when possible.
 
-***
 
-* Note - This tab can be updated during training and will update your samples and frequency when you make changes. This can lead to unattended consequences if you start to setup your next runs samples, and your current training starts a sample generation run.
+## Notes and Comments
+* This tab can be updated during training and will update your samples and frequency when you make changes. This can lead to unattended consequences if you start to setup your next runs samples, and your current training starts a sample generation run.
+* Samples for embeddings must use the `<embedding>` placeholder to function.
 * Samples are put into the sample folder of your workspace directory when created.
 * Samples are put into subfolders, based upon the sample order (0,1,2) followed by first part of your prompt.  Note: Changing the beginning of your prompt will change the folder samples will go into after that step.
 * Manual samples go into their own subfolder.
