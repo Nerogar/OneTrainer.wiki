@@ -1,4 +1,4 @@
-# Sampling
+# The Sampling Tab
 The sampling tab is where you can control what samples you want to create and when.
 ![image](https://github.com/Nerogar/OneTrainer/assets/132208482/3056963c-3a00-4b95-97b7-feb496083033)
 
@@ -40,6 +40,14 @@ In this window you see after pressing the ... button, you can make changes to al
 * Sampler - The sampler you want to use for your sample prompt. Default is DDIM. Options include Euler/Euler A/UniPC/Euler Karras/DPM++ Karras/DPM++ SDE Karras
 * Steps - The number of steps you want to use for a sample. Default is 20.
 
+# Manual Sample Window
+![image](https://github.com/Nerogar/OneTrainer/assets/132208482/f951a76a-7c07-45c6-b862-9a92bce6932e)
+This window that opens when you press manual sample will allow you to generate a custom manual sample when you want. This is great for FineTunes and other long training runs with multiple concepts.
+The settings for this are the same as the Sample Prompt Config Window, but are for one time use. Pressing sample will cause OneTrainer to sample when possible.
+
 ***
 
 * Note - This tab can be updated during training and will update your samples and frequency when you make changes. This can lead to unattended consequences if you start to setup your next runs samples, and your current training starts a sample generation run.
+* Samples are put into the sample folder of your workspace directory when created.
+* Samples are put into subfolders, based upon the sample order (0,1,2) followed by first part of your prompt.  Note: Changing the beginning of your prompt will change the folder samples will go into after that step.
+* Manual samples go into their own subfolder.
