@@ -23,6 +23,7 @@ On the main tab you can do the following:
 * In this area, the sample prompt(s) will appear and you can do some high level modification of them here.
 * To see all options, you must press the ... button to the right of the sample.
 * You can use the buttons in front of the sample to easily delete or duplicate the sample.
+* The toggle in the front of a sample controls if the sample is enabled or not. Note: It is not possible to edit using the ... button samples that are not enabled.
 
 ***
 
