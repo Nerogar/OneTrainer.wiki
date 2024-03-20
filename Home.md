@@ -1,6 +1,8 @@
 Welcome to the OneTrainer wiki! Feel free to make suggestions in the dedicated Discord discussion [Wiki-discussion](https://discord.com/channels/1102003518203756564/1144311654385983538).
+
 ![OneTrainerGUIResize](https://github.com/Nerogar/OneTrainer/assets/132208482/f9d1ea09-c247-405a-abb3-72da3dcfc9b3)
 
+The best place to find support for OneTrainer is on the Discord server, found [here](https://discord.com/channels/1102003518203756564/1102013112124706827) 
 
 
 * [Original Quick Start Guide by Nerogar](https://github.com/Nerogar/OneTrainer/blob/master/docs/QuickStartGuide.md)
