@@ -13,7 +13,7 @@ Welcome to the OneTrainer wiki! Feel free to make suggestions in the dedicated D
 > * [Training](https://github.com/Nerogar/OneTrainer/wiki/Training)
 >> * [Optimizers (WIP)](https://github.com/Nerogar/OneTrainer/wiki/Optimizers)
 > * [Sampling](https://github.com/Nerogar/OneTrainer/wiki/Sampling)
-> * [Sampling and Backup](https://github.com/Nerogar/OneTrainer/wiki/Sampling-and-Backup)
+> * [Backup and Saving](https://github.com/Nerogar/OneTrainer/wiki/Backup-and-Save)
 > * [Tools](https://github.com/Nerogar/OneTrainer/wiki/Tools)
 > * [Embedding](https://github.com/Nerogar/OneTrainer/wiki/Embedding)
 > * [LoRA](https://github.com/Nerogar/OneTrainer/wiki/LoRA)
