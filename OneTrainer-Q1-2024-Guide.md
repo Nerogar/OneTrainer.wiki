@@ -7,9 +7,9 @@ This guide does not cover
 * Setting up a runpod or other remote install
 * How to utilize the CLI (command line interface). It is best (almost required) to use the GUI to make the settings for running OneTrainer with the CLI.
 
-This area is continuously updating and changing, so this guide may be old before it even hits the web.
-This guide also assumes Nvidia hardware and Windows or Linux install, which is all that I have familiarity with.
-AMD/Intel/Apple hardware can be a challenge to use and experience is still minimal to making this work without deep knowledge and the desire to tinker and tweak with settings.
+This area (diffusion models) is continuously updating and changing, so this guide may be old before it even hits the web.
+This guide also assumes Nvidia hardware and Windows, WSL or Linux install, which is all that I have familiarity with.
+AMD/Intel/Apple hardware can be a challenge to use and experience is still minimal to learn from, making this work without deep knowledge and the desire to tinker and tweak with settings may not be possible.
 
 # The Models
 OneTrainer currently works with the following models
@@ -36,3 +36,8 @@ There are currently 4, soon to be 5 training types done in OneTrainer
 * InPaint Training. Same as Finetune, but intended for an impainting workflow. I do not have any experience with this, so I am unable to share much details.
 * Work in Progress - UNDER DEVELOPMENT - Universal Embedding (also known as pivotal tuning). A technique to embed special tokens that are attached to a LoRA. In essence, it tried to take the strengths of an embedding (unique tokens) and LoRA (addition of new information not known to the model) and overcome the weaknesses of each (difficulty of an embedding in finding tokens for concepts not known to the model and how a LoRA affects layers it should not).
 
+# General OneTrainer Workflow
+When setting up a training run in OneTrainer, or for your first run, it is best to do the following.
+* Use the left drop down to set your model and workflow. Note, it is best to do this first as it will overwrite all of the settings stored in this file. This can be very frustrating if you set everything up and then have to redo it.
+* Once you set your model and workflow now we can go through and get things in order for our run.
+1. General Tab - Setup your workspace directory, where you want your project files (tensorboard, samples, save, backup) to be saved.
