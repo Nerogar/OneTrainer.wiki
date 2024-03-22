@@ -37,7 +37,18 @@ There are currently 4, soon to be 5 training types done in OneTrainer
 * Work in Progress - UNDER DEVELOPMENT - Universal Embedding. A technique to embed special tokens. Under development and more details to follow.
 
 # General OneTrainer Workflow
-When setting up a training run in OneTrainer, or for your first run, it is best to do the following.
-* Use the left drop down to set your model and workflow. Note, it is best to do this first as it will overwrite all of the settings stored in this file. This can be very frustrating if you set everything up and then have to redo it.
-* Once you set your model and workflow now we can go through and get things in order for our run.
-1. General Tab - Setup your workspace directory, where you want your project files (tensorboard, samples, save, backup) to be saved.
+It can be good to think of setting up your run in the following order.
+
+## Prep Tasks
+1. Determine the model and training you want to do and load the template
+2. Determine the model to use (base from huggingface or different checkpoint?)
+3. Setup your work environment (folders)
+
+## Training Prep
+1. Setup your concepts
+2. Setup your samples
+3. Setup your save and backup frequency, if desired
+4. Setup your final model save location
+
+## Training Specifics
+1. Determine how you will load your model into memory, model weights.
