@@ -22,6 +22,8 @@ OneTrainer currently works with the following models
 
 In my experience, most people focus their efforts on SD 1.5 and SDXL. People attempt to train SD2.x occasionally.  Stable Cascade is looked at by people with research interests as it has certain advantages for finetunes in this regard.
 
+Derivative models should be able to be trained with settings from the base. For example, SDXL Lightning and Pony should be able to be trained using the SDXL configuration. This is not to say that a LoRA intended for Pony will work when trained from the base, but that the SDXL settings with the base model being Pony should be a working solution.
+
 ## Notes
 * Stable Cascade currently has inherent challenges as a research only model.  This means distribution and generation is difficult. This may make relegate it to custom ComfyUI work flows. Note, the standard StableSwarm package for SC differs from the original distribution.
 * Pixart Alpha had high hopes at release, but the use of T5 makes this a unet only trainable model for consumer GPUs
@@ -33,22 +35,52 @@ There are currently 4, soon to be 5 training types done in OneTrainer
 * Textual Embedding (shortened to just Embedding). The entire model is loaded (VRAM requirement), but the calculations are fast as the program tries to find the tokens that will make your training concept. Embeddings are small files, as they are just tokens.
 * LoRA (Low Rank Adaption of Large Language Models). Parts or the entire model can be loaded (Variable VRAM Requirement), to create layers that will sit on top of your base diffusion model. LoRAs can train unet, text encoders or both.  As LoRAs sit on top of the diffusion model, it is almost impossible to not have LoRA to bleed over to other parts of the base model that were not intended.
 * FineTune. Parts or the entire model can be loaded (Variable VRAM Requirement) and directly affected by training.  To prevent destroying the base model it is important to minimize the gradients updates as much as possible. This requires large batch or virtual batch sizes and therefore FineTunes require the best hardware available to do a meaningful finetune in a time that does not stretch to weeks or months.
-* InPaint Training. Same as Finetune, but intended for an impainting workflow. I do not have any experience with this, so I am unable to share much details.
+* InPaint Training. Same as Finetune, but intended for an inpainting workflow. I do not have any experience with this, so I am unable to share much details.
 * Work in Progress - UNDER DEVELOPMENT - Universal Embedding. A technique to embed special tokens. Under development and more details to follow.
+
+## Summarzing the Trainings
+* Embedding - Finding the tokens that solve the solution to your concept(s). Tiny files, fast calcs, but can be difficult to find the right solution depending on your concept.
+* LoRA - Building a new model on top of an existing model. Usually the best option for distribution. Variable size, depending on network rank. LoRAs can be merged into checkpoints. 
+* Finetuning - Tweaking or expanding an existing model directly. Usually a very slow process to do not destroy the existing model. Building the dataset for a versatile and powerful finetune can take a person a long time, but once built this dataset can then be used for training future models as the technology changes. What larger players can do with quantity and commercial hardware can be done with a better, high quality focused work.
 
 # General OneTrainer Workflow
 It can be good to think of setting up your run in the following order.
 
-## Prep Tasks
+## Prepare your environment
 1. Determine the model and training you want to do and load the template
 2. Determine the model to use (base from huggingface or different checkpoint?)
 3. Setup your work environment (folders)
 
-## Training Prep
-1. Setup your concepts
-2. Setup your samples
+## Prepare your training 
+1. Setup your concept(s)
+2. Setup your sample(s)
 3. Setup your save and backup frequency, if desired
 4. Setup your final model save location
 
-## Training Specifics
-1. Determine how you will load your model into memory, model weights.
+## Decide your model and training specifics
+1. Determine your model weights, based upon your VRAM budget and hardware support.
+2. Determine your training data type, based upon your VRAM budget and hardware support.
+3. Determine your training resolution, ideally based upon the model you are working with. (i.e. 1024 for SDXL, 512 for SD1.5)
+4. Determine your batch size, based upon number of concepts and VRAM budget and hardware support
+* Your batch should be evenly divisible by your images used in an epoch. This is not a hard requirement, but at the same time you do not know which images will be dropped if it does not. 
+* You should have enough images in an aspect ratio bucket to fill a batch. If you do not, that bucket will never be trained. OneTrainer does not currently display this information, and the only feedback you will get on this is if the steps x batch does not equal your concept images.
+
+
+### Notes
+* GTX 1000 and older cards do not support BF16 weights or calcs.
+* RTX 3000 and newer cards are needed to do TF32 calcs.  Note: Check TF32 vs FP32 performance.
+* RTX 4000 and (assumed) newer cards support FP8. Older cards may benefit from the memory savings but not the speed increase.
+
+### FP32 Model Weights - Approx.
+* Stable Diffusion v1.5
+* Stable Diffusion v2
+
+## Decide your optimizer and training specifics
+1. Choose your optimizer
+2. Choose your learning scheduler, based upon your optimizer and training type
+3. LoRA - Go to the LoRA tab and determine your network rank, alpha and dropout
+4. Embedding - Go to the Embedding tab and determine your token(s)
+5. Finetune - No special tab or setting is required.
+
+## Decide your learning rate(s), Epochs, Warmup
+
