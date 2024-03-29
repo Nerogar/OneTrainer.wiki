@@ -72,15 +72,30 @@ It can be good to think of setting up your run in the following order.
 * RTX 4000 and (assumed) newer cards support FP8. Older cards may benefit from the memory savings but not the speed increase.
 
 ### FP32 Model Weights - Approx.
-* Stable Diffusion v1.5
-* Stable Diffusion v2
+* Stable Diffusion v1.5 (512px) - Unet: 3.44GB, TENC: .48GB, VAE: .32GB, Total: 4.27GB
+* Stable Diffusion v2 (512px) - Unet: 3.46GB, TENC: 1.36GB, VAE: .32GB, Total: 5.21GB
+* Stable Diffusion v2 (768px) - Unet: 3.46GB, TENC: 1.36GB, VAE: .32GB, Total: 5.24GB
+* Stable Diffusion XL (1024px) - Unet: 10.3GB, TENC1: .48GB, TENC2: 2.78GB, VAE: .32GB, Total: 13.88GB. Note: SDXL is almost always distributed in 6.94GB fp16 model weights. Even Huggingface only has fp16 combined safetensors.
+* Stable Cascade (1024px, Stage C - 3.6 billion parameter) - Stage C: 14.4GB, TENC: 1.39GB, Total: 15.69GB
+* Stable Cascade (1024px, Stage C - 1 billion parameter, denoted as 'lite') - Stage C: 4.2GB, TENC: 1.39GB, Total: 5.59GB
+* Note, Stable Cascade TENC appears to be in BF16 weight already.
+* fp16 or bf16 will cut the weights needed in VRAM by half. fp8 will cut the file size to one quarter original.
 
 ## Decide your optimizer and training specifics
-1. Choose your optimizer
+1. Choose your optimizer, based upon your training type and VRAM budget
 2. Choose your learning scheduler, based upon your optimizer and training type
 3. LoRA - Go to the LoRA tab and determine your network rank, alpha and dropout
 4. Embedding - Go to the Embedding tab and determine your token(s)
 5. Finetune - No special tab or setting is required.
 
+## Check your optimizer settings
+1. Click the ... next to your optimizer and check the settings enabled or entered.
+2. Check here for more info on these settings.
+
 ## Decide your learning rate(s), Epochs, Warmup
+1. Enter your main learning rate for the training, based upon your training type and optimizer
+2. Choose the number of epochs, based upon your optimizer, training type and scheduler
+3. Decide on the number of warmup steps, based upon your optimizer and training type
+4. Decide if you want to train the Text Encoder(s), how long for, and the learning rate(s)
+5. Decide if you want to train the Unet (or prior for SC), how long for, and the learning rate for it.
 
