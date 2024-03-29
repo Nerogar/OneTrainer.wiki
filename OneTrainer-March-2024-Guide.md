@@ -11,6 +11,8 @@ This area (diffusion models) is continuously updating and changing, so this guid
 This guide also assumes Nvidia hardware and Windows, WSL or Linux install, which is all that I have familiarity with.
 AMD/Intel/Apple hardware can be a challenge to use and experience is still minimal to learn from, making this work without deep knowledge and the desire to tinker and tweak with settings may not be possible.
 
+This guide is more of a checklist, with an attempt to try and give guidance as best as possible. If you have any specific questions, please drop in the Discord server. The server will never be able to answer everyone's questions, but there are knowledgeable people in it who may be able to help if around.
+
 # The Models
 OneTrainer currently works with the following models
 * Stable Diffusion 1.5
