@@ -4,7 +4,7 @@ This page is a work in progress
 This guide will try to help you understand the basics of the OneTrainer program.  How to setup your run using the GUI, in a semi logical method (also known as "what I do").
 
 This guide does not cover
-* Setting up a runpod or other remote install
+* Setting up a runpod or other remote install. As these services are not free, the expectation of support when trying to make things work on them is nothing anybody would like to deal with as a volunteer.
 * How to utilize the CLI (command line interface). It is best (almost required) to use the GUI to make the settings for running OneTrainer with the CLI.
 
 This area (diffusion models) is continuously updating and changing, so this guide may be old before it even hits the web.
