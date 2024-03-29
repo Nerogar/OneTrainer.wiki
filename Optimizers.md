@@ -65,8 +65,9 @@ Default Values Listed. Recommended Values Listed After Default, if applicable
 | Beta 1: Blank (Leave Blank unless you really know what this does)                | Weight Decay: 0.0        |
 | Scale Parameter: True         | Relative Step: True       |
 | Warmup Initialization: False  | Stochastic Rounding: True |
+| Fuse Back Pass: False  |  |
 
-Adafactor in adaptive mode notes: Adafactor with relative step and scale parameter sets a learning rate too high for a Fine Tune. If you want to use adafactor for Fine Tunes, see the next setting. Use the Adafactor scheduler along with these settings for adaptive learning. Adafactor in relative step is slower as it needs to do more calculations to determine it's next move. Entering a value for Beta 1 for adafactor will significantly increase VRAM usage due to an EMA type function being enabled.
+Adafactor in adaptive mode notes: Adafactor with relative step and scale parameter sets a learning rate too high for a Fine Tune. If you want to use adafactor for Fine Tunes, see the next setting. Use the Adafactor scheduler along with these settings for adaptive learning. Adafactor in relative step is slower as it needs to do more calculations to determine it's next move. Entering a value for Beta 1 for adafactor will significantly increase VRAM usage due to an EMA type function being enabled. Enabling "Fused Back Pass" can significantly reduce VRAM usage without any loss in quality but this option is not compatible with gradient accumulation.
 
 ***
 
@@ -79,8 +80,9 @@ Default Values Listed. Recommended Values Listed After Default, if applicable
 | Beta 1: Blank (Leave Blank unless you really know what this does)                    | Weight Decay: 0.0 _**Recommended 0.0 to 0.01**_      |
 | Scale Parameter: True _**Required to be FALSE**_        | Relative Step: True  _**Required to be FALSE**_     |
 | Warmup Initialization: False  | Stochastic Rounding: True |
+| Fuse Back Pass: False  |  |
 
-Adafactor in constant mode notes: A standard scheduler (constant, cosine, etc.) must be used with adafactor in this mode. Use a similar learning rate to AdamW or the default for your training task.  Adafactor in this mode uses less VRAM than ADAMW but more than ADAMW 8bit without the 8bit quantization loss in quality. Entering a value for Beta 1 for adafactor will significantly increase VRAM usage due to an EMA type function being enabled.
+Adafactor in constant mode notes: A standard scheduler (constant, cosine, etc.) must be used with adafactor in this mode. Use a similar learning rate to AdamW or the default for your training task.  Adafactor in this mode uses less VRAM than ADAMW but more than ADAMW 8bit without the 8bit quantization loss in quality. Entering a value for Beta 1 for adafactor will significantly increase VRAM usage due to an EMA type function being enabled. Enabling "Fused Back Pass" can significantly reduce VRAM usage without any loss in quality but this option is not compatible with gradient accumulation.
 
 ***
 
