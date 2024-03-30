@@ -21,6 +21,8 @@ There are two important notes about the optimizers.
 
 All standard optimizers are also available in 8bit.
 
+If aren't put off by complex mathematical formulas, a good introductory technical video that discusses some of these optimizers is [here](https://www.youtube.com/watch?v=NE88eqLngkg)
+
 _**Note: The 8 bit versions save VRAM by using 8-bit quantization. There is a quality trade off for doing this.**_
 ***
 ### The DAdapt Family of Optimizers 
