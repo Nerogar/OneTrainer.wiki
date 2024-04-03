@@ -77,3 +77,6 @@ Training an embedding with it on SD1.5 with 100 epochs and 15-20 images takes me
 [Stable Cascade LORA training (Youtube)](https://www.youtube.com/watch?v=dmSZ5TWEWTQ)
 
 [Stable Cascade LORA training with Onetrainer (Civitai)](https://civitai.com/articles/4253/stable-cascade-lora-training-with-onetrainer)
+
+### Weird issue with ZLUDA by Heasterian
+* If you're getting weird noisy samples every x epoch when using ZLUDA, check if loss is not lower on those epochs. If that's the case, turn of Autocast Cache. Looks like it's causing this issue.
