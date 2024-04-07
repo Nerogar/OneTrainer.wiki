@@ -8,6 +8,10 @@ The best place to find support for OneTrainer is on the Discord server, found [h
 * [Original Quick Start Guide by Nerogar](https://github.com/Nerogar/OneTrainer/blob/master/docs/QuickStartGuide.md)
 
 * [Onboarding Guide for Newcomers](https://github.com/Nerogar/OneTrainer/wiki/Onboarding-Guide-for-Newcomers)
+A simple walkthrough to understand the UI main features.
+
+* [OneTrainer March 2024 Guide (WIP)](https://github.com/Nerogar/OneTrainer/wiki/OneTrainer-March-2024-Guide)
+A more exhaustive guide on OneTrainer built as a checklist.
 
 * [Tab Description](https://github.com/Nerogar/OneTrainer/wiki/Tab-Description)
 
