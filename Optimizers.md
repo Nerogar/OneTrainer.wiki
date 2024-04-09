@@ -5,7 +5,7 @@ WIP
 
 There are two important notes about the optimizers.
 * You can press the three dots (...) to open the settings for that optimizer.
-* Note that OneTrainer store the last settings you set for each optimizer, the can recall the default setting by pressing "Load Defaults".
+* Note that OneTrainer store the last settings you set for each optimizer, you can recall them by pressing "Load Defaults".
 * The default settings are the optimizer defaults, and are likely not the best for training diffusion models.
 
 ***
