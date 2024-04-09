@@ -91,8 +91,8 @@ It can be good to think of setting up your run in the following order.
 5. Finetune - No special tab or setting is required.
 
 ## Check your optimizer settings
-1. Click the ... next to your optimizer and check the settings enabled or entered.
-2. Check here for more info on these settings.
+1. Click the ... next to your optimizer and check the settings enabled or entered, keep in mind that the last settings used for each optimizer will come by default.
+2. Check [here](https://github.com/Nerogar/OneTrainer/wiki/Optimizers) for more info on these settings.
 
 ## Decide your learning rate(s), Epochs, Warmup
 1. Enter your main learning rate for the training, based upon your training type and optimizer
