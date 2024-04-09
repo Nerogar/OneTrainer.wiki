@@ -3,10 +3,10 @@ WIP
 
 ![image](https://github.com/Nerogar/OneTrainer/assets/132208482/0b40c78e-7ad3-4c9c-988a-0efee36f30da)
 
-There are two important notes about the optimizers.
+There are three important notes about the optimizers.
 * You can press the three dots (...) to open the settings for that optimizer.
-* Note that OneTrainer store the last settings you set for each optimizer, you can recall them by pressing "Load Defaults".
-* The default settings are the optimizer defaults, and are likely not the best for training diffusion models.
+* The default settings are the optimizer defaults, and are likely not the best for training diffusion models. 
+* OneTrainer store the last settings you set for each optimizer, you can recall them by pressing "Load Defaults".
 
 ***
 
