@@ -24,6 +24,7 @@ A more exhaustive guide on OneTrainer built as a checklist.
 > * [Sampling](https://github.com/Nerogar/OneTrainer/wiki/Sampling)
 > * [Backup and Saving](https://github.com/Nerogar/OneTrainer/wiki/Backup-and-Save)
 > * [Tools](https://github.com/Nerogar/OneTrainer/wiki/Tools)
+> * [Additional Embeddings](https://github.com/Nerogar/OneTrainer/wiki/Additional-Embeddings)
 > * [Embedding](https://github.com/Nerogar/OneTrainer/wiki/Embedding)
 > * [LoRA](https://github.com/Nerogar/OneTrainer/wiki/LoRA)
 
