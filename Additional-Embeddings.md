@@ -27,7 +27,7 @@ To use with generation, you need to include the LoRA and the embedding, or the f
 * stop training after (default:blank - NEVER) - Two fields that you can use to tell OneTrainer how long you want to train this embedding for. Specifying NEVER will allow the training run the entire length.
 * initial embedding text (default: * ) - The word or words or letters you want to use for your embedding. Specifying less tokens than the token count will cause OneTrainer to use * as additional tokens.  Using a text longer than your token count will cause OneTrainer to truncate your text to the token count.
 
-## More Info 
+# More Info 
 Pivotal tuning is a similar concept, and here is some additional information to understand more.
 * https://github.com/danielroich/PTI
 * https://huggingface.co/blog/sdxl_lora_advanced_script
