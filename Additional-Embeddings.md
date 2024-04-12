@@ -9,7 +9,7 @@ A technique for adding text embeddings into ANY training. This is not limited to
 One use case for this type of training is to combine training of a LoRA unet with a text embedding. This allows you to embed a concept, style or person into a checkpoint while barely touching the text encoders while using the unet trained with the LoRA to provide graphical information for the embedding.
 
 # Usage
-Currently, when an additional embedding is made, a subfolder is created that will have the embedding inside it where your finished safetensor file is stored. This also applies in incremental saves, subfolders will be created for each incremental save. 
+Currently, when an additional embedding is made, a subfolder is created that will have the embedding inside it. This subfolder will be in the location where your finished safetensor file is stored. This also applies for incremental saves during training, subfolders will be created for each incremental save with the embedding inside it.
 
 To use with generation, you need to include the LoRA and the embedding, or the finetune and the embedding, into your generation program of choice to get the combined results. 
 
