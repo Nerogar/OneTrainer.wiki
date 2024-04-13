@@ -21,7 +21,7 @@ To use with generation, you need to include the LoRA and the embedding, or the f
 * Red X - Pressing this button will delete this additional embedding
 * Green plus - Pressing this button will duplicate your additional embedding
 * base embedding (default:blank) - Use this field to specify if you want to load an existing embedding for further training
-* placeholder (default:<embedding>) - the placeholder for your embedding. It will be used as the filename and can be the trigger word you want to use in your captions.
+* placeholder (default:`<embedding>`) - the placeholder for your embedding. It will be used as the filename and can be the trigger word you want to use in your captions.
 * token count (default:1) - the number of tokens you want to use for your embedding
 * train (default:on) - a toggle that specifies if your next training run will train this additional embedding
 * stop training after (default:blank - NEVER) - Two fields that you can use to tell OneTrainer how long you want to train this embedding for. Specifying NEVER will allow the training run the entire length.
