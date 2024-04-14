@@ -31,3 +31,5 @@ A more exhaustive guide on OneTrainer built as a checklist.
 * [Frequently Asked Questions](https://github.com/Nerogar/OneTrainer/wiki/F.A.Q.)
 
 * [Lessons Learnt](https://github.com/Nerogar/OneTrainer/wiki/Lessons-Learnt)
+
+* [133 Min Full Video Tutorial](https://github.com/Nerogar/OneTrainer/wiki/Full-Stable-Diffusion-SD-&-XL-Fine-Tuning-Tutorial-With-OneTrainer-On-Windows-&-Cloud-%E2%80%90-Zero-To-Hero)
