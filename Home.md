@@ -30,6 +30,6 @@ A more exhaustive guide on OneTrainer built as a checklist.
 
 * [Frequently Asked Questions](https://github.com/Nerogar/OneTrainer/wiki/F.A.Q.)
 
-* [Lessons Learnt and tutorials](https://github.com/Nerogar/OneTrainer/wiki/Lessons-Learnt)
+* [Lessons Learnt and Tutorials](https://github.com/Nerogar/OneTrainer/wiki/Lessons-Learnt-and-Tutorials)
 
 
