@@ -8,6 +8,8 @@ A technique for adding text embeddings into ANY training. This is not limited to
 
 One use case for this type of training is to combine training of a LoRA unet with a text embedding. This allows you to embed a concept, style or person into a checkpoint while barely touching the text encoders while using the unet trained with the LoRA to provide graphical information for the embedding.
 
+The additional embeddings tab will always be available, no matter what type of training you are doing. This is how you can combine additional embeddings with LoRA training or a FineTune.
+
 # Usage
 Currently, when an additional embedding is made, a subfolder is created that will have the embedding inside it. This subfolder will be in the location where your finished safetensor file is stored. This also applies for incremental saves during training, subfolders will be created for each incremental save with the embedding inside it.
 
@@ -26,6 +28,13 @@ To use with generation, you need to include the LoRA and the embedding, or the f
 * train (default:on) - a toggle that specifies if your next training run will train this additional embedding
 * stop training after (default:blank - NEVER) - Two fields that you can use to tell OneTrainer how long you want to train this embedding for. Specifying NEVER will allow the training run the entire length.
 * initial embedding text (default: * ) - The word or words or letters you want to use for your embedding. Specifying less tokens than the token count will cause OneTrainer to use * as additional tokens.  Using a text longer than your token count will cause OneTrainer to truncate your text to the token count.
+
+### Notes
+* Use a tool like automatic1111 or stable swarm to determine how many tokens your initial text is that you want to use. This can help set the number of tokens you want to use in the embedding.
+* Using an additional embedding with LoRA training with both unet and text encoders will result in very fast learning in the case of subject training
+* As additional embeddings are currently separate files, trying to train a very large number of embeddings is not easy to manage or create.
+* There are likely many more ideas of what can be done with this technique. Try them out and share them on the Discord!
+* Using your caption trigger word as the placeholder for the embedding will make things much easier. You no longer have to use `<embedding>` and have separate captions for embedding runs and LoRA/FineTune/Additional Embedding runs.
 
 # More Info 
 Pivotal tuning is a similar concept, and here is some additional information to understand more.
