@@ -80,3 +80,6 @@ Training an embedding with it on SD1.5 with 100 epochs and 15-20 images takes me
 
 ### Weird issue with ZLUDA by Heasterian
 * If you're getting weird noisy non-ema samples every x epoch when using ZLUDA, check if loss is not lower on those epochs. If that's the case, turn of Autocast Cache. Looks like it's causing this issue.
+
+### Video Tutorial for finetuning with low VRAM by SECourses
+* [133 Min Full Video Tutorial](https://github.com/Nerogar/OneTrainer/wiki/Full-Stable-Diffusion-SD-&-XL-Fine-Tuning-Tutorial-With-OneTrainer-On-Windows-&-Cloud-%E2%80%90-Zero-To-Hero)
