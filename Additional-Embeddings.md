@@ -35,6 +35,7 @@ To use with generation, you need to include the LoRA and the embedding, or the f
 * As additional embeddings are currently separate files, trying to train a very large number of embeddings is not easy to manage or create.
 * There are likely many more ideas of what can be done with this technique. Try them out and share them on the Discord!
 * Using your caption trigger word as the placeholder for the embedding will make things much easier. You no longer have to use `<embedding>` and have separate captions for embedding runs and LoRA/FineTune/Additional Embedding runs.
+* Prodigy struggles if you only train the unet and an additional embedding (and do not train the Text Encoder(s)). Limiting the growth to 2, and using BF16 weights and calcs has been shown to work, at least in SDXL. If you try Prodigy with FP16 and get it to work, please share your settings.
 
 # More Info 
 Pivotal tuning is a similar concept, and here is some additional information to understand more.
