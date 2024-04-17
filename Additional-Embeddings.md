@@ -1,4 +1,4 @@
-WIP
+WIP - As this is a new feature, information will be added as it is found.
 
 This tab allows you to add additional embeddings to your training.
 
@@ -23,11 +23,11 @@ To use with generation, you need to include the LoRA and the embedding, or the f
 * Red X - Pressing this button will delete this additional embedding
 * Green plus - Pressing this button will duplicate your additional embedding
 * base embedding (default:blank) - Use this field to specify if you want to load an existing embedding for further training
-* placeholder (default:`<embedding>`) - the placeholder for your embedding. It will be used as the filename and can be the trigger word you want to use in your captions.
+* placeholder (default:`<embedding>`) - the placeholder for your embedding. It will be used as the filename and can be the trigger word you want to use in your captions. This will also be the placeholder you use in your prompt, for example in Automatic1111.
 * token count (default:1) - the number of tokens you want to use for your embedding
 * train (default:on) - a toggle that specifies if your next training run will train this additional embedding
 * stop training after (default:blank - NEVER) - Two fields that you can use to tell OneTrainer how long you want to train this embedding for. Specifying NEVER will allow the training run the entire length.
-* initial embedding text (default: * ) - The word or words or letters you want to use for your embedding. Specifying less tokens than the token count will cause OneTrainer to use * as additional tokens.  Using a text longer than your token count will cause OneTrainer to truncate your text to the token count.
+* initial embedding text (default: * ) - The word or words or letters you want to use for your embedding. Specifying less tokens than the token count will cause OneTrainer to use * as additional tokens.  Using a text longer than your token count will cause OneTrainer to truncate your text to the token count. Try to make this text useful (or unique) and match the token count.
 
 ### Notes
 * Use a tool like automatic1111 or stable swarm to determine how many tokens your initial text is that you want to use. This can help set the number of tokens you want to use in the embedding.
