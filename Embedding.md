@@ -1,7 +1,6 @@
 This tab appears only for training Embeddings.
 
-![image](https://github.com/Nerogar/OneTrainer/assets/132208482/e8d9250e-0bcb-4c3c-bb5a-f5cc6a0f10e1)
-
+<img width="824" alt="Capture d'écran 2024-04-19 120113" src="https://github.com/Nerogar/OneTrainer/assets/129741936/a57bed6f-b73e-493c-9e23-a9c756c19a54">
 
 * Base embedding (default - blank): fill it only if you want to train more to an existing embedding, leave it empty for a new embedding.
 * Token Count (default - 1): The number of tokens to use for your embedding. The size of a token changes per model. 2 can be ok for simple embeddings like a face, more tokens can help to learn more like body features and will be stronger in more complex prompts (6 to 10 for example).
