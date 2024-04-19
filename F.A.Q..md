@@ -6,7 +6,7 @@
 ['.bmp', '.jpg', '.jpeg', '.png', '.tif', '.tiff', '.webp']
 
 * Where can I put the trigger word ?
-> The trigger word used in prompts for embeddings is simply the filename, none exist for LoRA
+> The trigger word used in prompts for embeddings is simply the filename, none exist for LoRA.
 > For embeddings and additional embeddings the captions must contain the placeholder or the images won't be trained.
 
 * [Embedding] How shall I use the placeholder `<embedding>` when training embeddings and additional embeddings ?
