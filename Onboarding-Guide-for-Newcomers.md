@@ -1,4 +1,4 @@
-OneTrainer is an all in one solution to train almost anything for Stable Diffusion. At first sight the UI looks simple but always the same questions raise up when starting to use it, this guide is built as a simple walkthrough to understand the UI and where to set your training settings. It is not exhaustive and not a training guide in general.
+OneTrainer is an all in one solution to train almost anything for Stable Diffusion. At first sight the UI looks simple but always the same questions raise up when starting to use it, this guide is built as a very simple walkthrough to understand the UI and where to set your training settings. It is not exhaustive and not a training guide in general. Also it can be outdated with OT frequent improvements, so take it as it is, for more detailled information check the other sections of the Wiki.
 
 As I'm more used to embedding and LoRA, I'll stick to it for this onboarding guide.
 
@@ -22,7 +22,7 @@ Prepare your dataset as usual with images with caption text as seperated text fi
 
 You also can first go in the Tools tab, open your dataset and generate captions from there. It offers also more options I won't describe there.
 
-Important:  for embedding, you need to include `<embedding>` in your caption, it acts as a placeholder. Lora dosen't need the trigger word in the caption.
+Important:  for embedding, you need to include the embedding placeholder in your caption, it acts as a placeholder. Lora dosen't need the trigger word in the caption.
 
 Now navigate to the Concepts Tab, and add a concept, click on it and provide the path of your dataset. In the prompt source indicate how you captioned your images. If using "from single text file" (only relevant for embedding), it means you didn't maintained any caption and need to provide a template, an example in given in the embedding_templates folder.
 
