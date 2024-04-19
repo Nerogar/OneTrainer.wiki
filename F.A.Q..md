@@ -6,21 +6,11 @@
 ['.bmp', '.jpg', '.jpeg', '.png', '.tif', '.tiff', '.webp']
 
 * Where can I put the trigger word ?
-> The trigger word for embeddings is simply `<embedding>`. For LoRA, trigger words don't exist. The LoRA will learn from your captions.
-> For your sample use a prompt similar to the training captions. For embeddings, use `<embedding>` as a placeholder.
-> LoRA: photo of tom cruise
-> Embedding: photo of a `<embedding>`
+> The trigger word used in prompts for embeddings is simply the filename, none exist for LoRA
+> For embeddings and additional embeddings the captions must contain the placeholder or the images won't be trained.
 
-* [Embedding] How shall I use `<embedding>` when training embeddings ?
-> For embeddings, the trigger word is the embedding name, if it is TomCruise:
-
-> Do you add `<TomCruise>` to captions or `<embedding>` ? Answer: **`<embedding>`**
-
-> Do you add `<TomCruise>` or TomCruise to embedding-tab -> Initial embedding text? Answer: a brief description of your subject to help your embedding to train faster, so just "*" or "man" or "short man" ... 
-
-> Do you add `<TomCruise>` or TomCruise or `<embedding>` to sampling-tab? Answer: **`<embedding>`**
-
-> Note: TomCruise is only set as the output model name: TomCruise.safetensors.
+* [Embedding] How shall I use the placeholder `<embedding>` when training embeddings and additional embeddings ?
+> It's just a placeholder, you can use any word, before the additional embeddings option, it had to be strictly `<embedding>` but now you can use any word you want, it just need to match the trigger word set in your captions.
 
 * [Embedding] How to set the initial embedding text ?
 > In short, the initial embedding text should describe your subject but should not exceed in tokens the embedding token count.
