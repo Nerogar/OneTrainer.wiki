@@ -67,8 +67,8 @@ Training an embedding with it on SD1.5 with 100 epochs and 15-20 images takes me
 <img width="233" alt="REX" src="https://github.com/Nerogar/OneTrainer/assets/129741936/6c6d1ed9-4983-4dd4-aaea-44ae64a279ff">
 
 * Don't use any warmup with it.
-* Try to use a high batch x AS combo (=< `#`images). Reduce it when your dataset is versatile. Note that if all your images are not on the same ratio batch x AS = `#`images will fail and some images will get dropped. Idea is to optimize the training time, a lower value may require more epochs.
-* Trick is to find the good initial LR, for **embeddings** I start with 0.0038 to get a first idea then move it up and down by 0.0001 to find the magic one, usually between 0.004 and 0.002 from my experience, feel free to try others.
+* Try to use a high batch x AS combo (=< `#`images) with small dataset. Reduce it when your dataset is versatile. Note that if all your images are not on the same ratio batch x AS = `#`images will fail and some images will get dropped. Idea is to optimize the training time, a lower value will require more epochs.
+* Trick is to find the good initial LR, for **embeddings** I start with 0.0038 to get a first idea then move it down to find the magic one, usually between 0.004 and 0.002 from my experience, feel free to try others. For LoRA you'll need a lower LR. The good LR depends on the dataset, number images and their consistency, when the model is overtrained, you can try to reduce it or the epochs.
 * No need of many epochs as it trains very fast, for embedding having too many epochs won't have a big influence, I had good results with 100 epochs, sometimes a bit more, for a LoRa you'll need a lower LR and more epochs.
 * Let the training go to its end as it needs to follow the full curve to be efficient. It also may not support to be continued from a last backup (not tested myself but some users were able to do it).
 * I usually try to find first the good batch*AS combo then the good LR and finally reduce the epoch to only what's required.
