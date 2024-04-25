@@ -36,6 +36,7 @@ To use with generation, you need to include the LoRA and the embedding, or the f
 * There are likely many more ideas of what can be done with this technique. Try them out and share them on the Discord!
 * Using your caption trigger word as the placeholder for the embedding will make things much easier. You no longer have to use `<embedding>` and have separate captions for embedding runs and LoRA/FineTune/Additional Embedding runs.
 * Prodigy struggles if you only train the unet and an additional embedding (and do not train the Text Encoder(s)). Limiting the growth to 2, and using BF16 weights and calcs has been shown to work, at least in SDXL. If you try Prodigy with FP16 and get it to work, please share your settings.
+* On the training tab under the embeddings learning rate there is an option "Preserve Embedding Norm", it's for rescaling the trained embeddings to the average norm of all other embeddings (between 0.35 and 0.45).
 
 # More Info 
 Pivotal tuning is a similar concept, and here is some additional information to understand more.
