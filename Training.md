@@ -53,7 +53,10 @@ Note also that the samples will change after 40-80 epochs, not before, so stay p
 With a constant scheduler, LR 1e-4, 1e-5, 3e-05... tested with batch 1 to 5, raising the accumulation steps didn't influence much.
 
 ### Learning Rate Scheduler
-The scheduler method will caluculate the learning progression based on the initial learning rate value (set in the Learning Rate filed)
+The scheduler method will caluculate the learning progression based on the initial learning rate value (set in the Learning Rate field).
+
+Note: their are several learning rate fields in addition to the base learning rate (simply called Learning Rate). These are for the text encoder(s), Unet and embeddings (for additional embeddings),if they are empty they will use the base LR, if set they will overwrite the base LR value.
+
 * Constant: fixed learning rate.
 * Linear: linear learning rate decay from the initial learning rate to 0.
 <img width="227" alt="linear" src="https://github.com/Nerogar/OneTrainer/assets/129741936/95237662-3f87-4383-b7f7-850a4da54e76">
@@ -70,11 +73,9 @@ This scheduler decay very fast, better to use with large dataset and small batch
 
 * REX: reverse exponential learning rate decay starting from the initial learning rate and ending at 0. Don't set any learning rate warmup step when using it.
 
-Use a learning rate around 0.004 with it, increase or lower it by 0.0001 to find the best match with your concept. Also use the highest batch size as possible and adjust the accumulation steps to batch*AS =< #pics.
-
-This scheduler works great with small (around 20 pics) or even minimalistic dataset (even just 4 pics).
-
 <img width="233" alt="REX" src="https://github.com/Nerogar/OneTrainer/assets/129741936/6c6d1ed9-4983-4dd4-aaea-44ae64a279ff">
+
+[Rex usage sample](https://github.com/Nerogar/OneTrainer/wiki/Lessons-Learnt-and-Tutorials#rex-scheduler-usage-by-hypopo) This sample give some tips to use REX for fast training but you can use this sceduler like any other decaying scheduler (linear or cosine).
 
 ### Train Data Type
 Internally, this sets the mixed precision data type when doing the forward pass through the model. This setting trades precision for speed during training. Not all data types are supported on all GPUs. In practice, float16 only slightly reduces the quality, while providing a significant speed boost. But for best quality use float32 (reduce speed).
