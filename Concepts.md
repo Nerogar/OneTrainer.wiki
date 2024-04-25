@@ -13,7 +13,7 @@ Each concept has four options:
 
 * Image variations: Specifies the number of differently cached image versions of a concept.
 * Text variations: The same for the text. This only applies if the text encoder is not trained.
-* Repeats: With this value you can adjust the number of images of a concept that are included in each epoch. Note: repeats can be less than 1
+* Balancing: With this option you can adjust the number of images of a concept that are included in each epoch. Either use Repeats as a multiplier of the concept (it can be less than 1) or Samples to specify the exact number of images used per epoch.
 * Loss Weight: This is a multiplier for the loss for this concept.
 
 Here is an example:
