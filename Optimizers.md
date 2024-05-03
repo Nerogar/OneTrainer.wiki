@@ -51,7 +51,7 @@ Default Values Listed. Recommended Values Listed After Default, if applicable
 | Beta1: 0.9                 | Beta2: 0.999, ****Recommended 0.99 to 0.999**** |
 | Beta3: 0                                          | EPS: 1e-08                                      |
 | Weight Decay: 0.0 _**Recommended 0.001 to 0.01**_ | Decouple: True                                  |
-| Bias Correction: False **_Recommended True_**     | Safeguard Warmup: False                         |
+| Bias Correction: False **_Recommended True_**  (unless constant scheduler/sdxl?)| Safeguard Warmup: False                         |
 | Initial D: 1e-06     | D coefficient: 1.0 _**Recommended See Note**_                       |
 | Growth Rate: inf   | FSDP in use: False                      |
 | Learning rate: 1   |                       |
