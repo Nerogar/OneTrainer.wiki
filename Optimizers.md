@@ -61,7 +61,7 @@ OneTrainer Default Values Listed. Recommended Values Listed After Default, if ap
 
 Prodigy Notes: **Learning Rate should be 1** and must be the same for both text encoders and unet. Otherwise, the lora will do nothing.
 
-For Safeguard warmup, it might be better to set true for short training, but false for longer (epoch=100) training.
+For Safeguard warmup, it might be better to set true for short training, but can be either true/false for longer (epoch=100) training.
 
 To adjust Prodigy you should use D coefficient instead, it acts as a LR multiplier. Using a D coefficient of 0.5 will slow Prodigy while a D coefficient of 2 will speed it up. Using a COSINE function can help force Prodigy to learn details at the end of a training run as Prodigy will never decrease the learning rate on it's own. Using a Beta 2 of 0.99 has been shown to help Prodigy converge better. Using weight decay can help Prodigy not overtrain. Other techniques include dropout for LoRAs (found on the LoRA tab). Enabling Bias correction helps Prodigy act more like ADAM.
 
