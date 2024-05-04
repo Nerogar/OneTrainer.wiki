@@ -30,7 +30,7 @@ To use with generation, you need to include the LoRA and the embedding, or the f
 * initial embedding text (default: * ) - The word or words or letters you want to use for your embedding. Specifying less tokens than the token count will cause OneTrainer to use * as additional tokens.  Using a text longer than your token count will cause OneTrainer to truncate your text to the token count. Try to make this text useful (or unique) and match the token count.
 
 ### Notes
-* Use a tool like automatic1111 or stable swarm to determine how many tokens your initial text is that you want to use. This can help set the number of tokens you want to use in the embedding.
+* Use a tool like automatic1111 or stable swarm to determine how many tokens your initial text is that you want to use. This can help set the number of tokens you want to use in the embedding. You can also use this [link](https://novelai.net/tokenizer) to determine token information. Please ensure you use the CLIP Tokenizer from the dropdown list.
 * Using an additional embedding with LoRA training with both unet and text encoders will result in very fast learning in the case of subject training
 * As additional embeddings are currently separate files, trying to train a very large number of embeddings is not easy to manage or create.
 * There are likely many more ideas of what can be done with this technique. Try them out and share them on the Discord!
