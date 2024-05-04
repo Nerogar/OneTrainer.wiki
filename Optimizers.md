@@ -45,7 +45,10 @@ These optimizers are adaptive versions of standard optimizers
 ***
 
 ### Prodigy Specific Settings Details
-Default Values Listed. Recommended Values Listed After Default, if applicable
+First and formost, note that Prodigy comes from https://github.com/konstmish/prodigy 
+There are some excellent details of using it in the top level README there.
+
+OneTrainer Default Values Listed. Recommended Values Listed After Default, if applicable
 | |  |
 |-----------------------------------------------------------|---------------------------------------------------------|
 | Beta1: 0.9                 | Beta2: 0.999, ****Recommended 0.99 to 0.999**** |
