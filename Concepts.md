@@ -18,6 +18,8 @@ Pressing this button on a concept will delete it from the config
 Pressing this button will duplicate this concept, including all settings
 ### Enable concept (toggle, default: on)
 This sliding toggle will tell OneTrainer to train using this concept or not. The toggle is blue when enabled.
+### Edit concept
+Clicking on any part of the concept image, outside of the buttons and toggles, will open the concept settings window. This is a separate window where all the rest of the concept settings can be modified, and is the next part of this wiki section.
 
 # Concepts Settings - General
 ![image](https://github.com/Nerogar/OneTrainer/assets/132208482/b2853b89-2c82-4de5-8642-330302bee080)
