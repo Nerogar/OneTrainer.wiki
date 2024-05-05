@@ -5,54 +5,66 @@ The Concepts tab is where you tell OneTrainer where your inputs are. Concepts ca
 
 # Concepts Tab UI Overview
 ![image](https://github.com/Nerogar/OneTrainer/assets/132208482/2d02d53d-3937-444e-9b6a-9c8930924f57)
+
 The Concepts tab is made up of the following elements:
-### Dropdown menu (default: concepts)
+* Dropdown menu (default: concepts)
 You can setup multiple configs for your concepts, and the dropdown is how you select them. OneTrainer only trains from the current selected config.
-### Add config
+* Add config
 Pressing this button will bring up an UI element to ask for a name to create a new concepts config
-### Add concept
+* Add concept
 Pressing this button will create a new default blank concept in the current config
-### Delete concept (red X)
+* Delete concept (red X)
 Pressing this button on a concept will delete it from the config
-### Duplicate concept (green plus)
+* Duplicate concept (green plus)
 Pressing this button will duplicate this concept, including all settings
-### Enable concept (toggle, default: on)
+* Enable concept (toggle, default: on)
 This sliding toggle will tell OneTrainer to train using this concept or not. The toggle is blue when enabled.
-### Edit concept
+* Edit concept
 Clicking on any part of the concept image, outside of the buttons and toggles, will open the concept settings window. This is a separate window where all the rest of the concept settings can be modified, and is the next part of this wiki section.
 
 # Concepts Settings - General
 ![image](https://github.com/Nerogar/OneTrainer/assets/132208482/b2853b89-2c82-4de5-8642-330302bee080)
 
 The general tab of the Concept focuses on the basic info, balancing and caching settings.
-### Name (Default: Blank)
+* Name (Default: Blank)
 This field allows you to enter a name for your concept.  If you do not choose a name, it will default to the folder name you enter when you close the window.
-### Enabled (Default: True)
+* Enabled (Default: True)
 A toggle that will mirror the toggle on the tab itself. This toggle controls if OneTrainer will train on this data or not.
-### Path (Default: Blank)
+* Path (Default: Blank)
 This field will allow you to type or paste the path the location to your concept images. You can also the button next to the field (...) to browse for the folder instead.
-### Prompt Source (Default: from text file per sample)
+* Prompt Source (Default: from text file per sample)
 This dropdown has three options.
-* From text file per sample - 0001.jpg will use 0001.txt file as the prompt
-* From single text file - the text file in the field to the right of the dropdown will be used for all images
-* From image file name - tag1 tag2 tag3.jpg will use tag1 tag2 tag3 as the prompt
-### Include Subdirectories (Default: False)
+1. From text file per sample - `0001.jpg` will use `0001.txt` file as the prompt
+2. From single text file - the text file in the field to the right of the dropdown will be used for all images
+3. From image file name - `tag1 tag2 tag3.jpg` will use tag1 tag2 tag3 as the prompt
+
+* Include Subdirectories (Default: False)
 This toggle will allow you to use subdirectories for ease of your use, but have OneTrainer treat them as one concept for internal management
-### Image Variations (Default: 1)
+* Image Variations (Default: 1)
 This field controls how many images will be cached using the variables from the image augmentation tab.
-### Text Variations (Default: 1)
+* Text Variations (Default: 1)
 This field controls how many prompts will be cached for each image. Note: If you are training the text encoder, prompts are not cached and this setting does not need to be changed.
-### Balancing (Default: 1 Repeats)
+* Balancing (Default: 1 Repeats)
 These two fields control the balancing for the concept. Balancing allows you to, as the name suggests, balance out one concept amongst others. One use case for this is regularization images. If you have 100 source images, but have 10,000 reg images, you can use balancing to train only a fraction of the images every epoch. There are two ways to use this setting.
 * Repeats - Your source images times the value will be used every epoch. For example, if you have 10,000 images and use .01, 100 images will be used every epoch.
 * Sample - Explicitly tells OneTrainer how many images to use each epoch. For example. Using 100 samples will always use 100 images per epoch. This is true if you have 10,000 images or 20.
-### Loss Weight (Default: 1)
+* Loss Weight (Default: 1)
 Another technique to balance your inputs. One use case for this is using a value less than 1 for reg images if you find they are affecting the training run more than you would like.
 
 # Image Augmentation Tab
 ![image](https://github.com/Nerogar/OneTrainer/assets/132208482/66d59e79-39d1-4740-b1e4-862162636d4d)
 
-This tab focuses on image augmentation to help diversify your image set. This tends to become more important as your input size becomes smaller. 
+This tab focuses on image augmentation to help diversify your image set. This tends to become more important as your input size becomes smaller. Most image augmentation options have both an option to be random or fixed. Random will choose a value up to the number entered, fixed will use it. It is important to note, that using image augmentations either requires caching every epoch (turning latent caching off) or using image variations. For small datasets, this is not costly, but the more images you have the more time it will take to use image augmentations.
+* Update Preview - Pressing this button will give you an idea of what your augmentations are doing. When using random augmentations, pressing the button multiple times will help give a better idea of what will happen.
+* Crop Jitter (Default: On) - OneTrainer will try to pick the closest standard resolution bucket for your image, but if OneTrainer needs to crop your image, and this option is selected, it will perform a non center crop randomly to allow the image to be different.
+* Random Flip (Default: On) - The image will be flipped, mirrored about the vertical midpoint. Can be fixed (always) or random
+* Random Rotation (Default: Off - 0) - The image will be rotated. Randomly, it will rotate either direction up to the number specified in degrees. Fixed, it will always rotate to the number specified in degrees.
+* Random Brightness (Default: Off - 0) - The brightness of the image will be changed.  When using random, it will change up and down with the value specified being a cap. When using fixed, it will change by the number specified.  
+* Random Contrast (Default: Off - 0) - The contrast of the image will be changed. When using random, it will change up and down with the value specified being a cap. When using fixed, it will change by the number specified.  
+* Random Saturation (Default: Off - 0) - The saturation of the image will be changed. When using random, it will change up and down with the value specified being a cap. When using fixed, it will change by the number specified.  
+* Random Hue (Default: Off - 0) - The hue (color) of the image will be changed. When using random, it will change up and down with the value specified being a cap. When using fixed, it will change by the number specified.  
+* Resolution Override (Default: Off - 512) - This feature can be used to override the training resolution of the concept. This is a required option for multi-resolution training.
+
 
 
 # Original Concepts Wiki Data
