@@ -24,6 +24,37 @@ Clicking on any part of the concept image, outside of the buttons and toggles, w
 # Concepts Settings - General
 ![image](https://github.com/Nerogar/OneTrainer/assets/132208482/b2853b89-2c82-4de5-8642-330302bee080)
 
+The general tab of the Concept focuses on the basic info, balancing and caching settings.
+### Name (Default: Blank)
+This field allows you to enter a name for your concept.  If you do not choose a name, it will default to the folder name you enter when you close the window.
+### Enabled (Default: True)
+A toggle that will mirror the toggle on the tab itself. This toggle controls if OneTrainer will train on this data or not.
+### Path (Default: Blank)
+This field will allow you to type or paste the path the location to your concept images. You can also the button next to the field (...) to browse for the folder instead.
+### Prompt Source (Default: from text file per sample)
+This dropdown has three options.
+* From text file per sample - 0001.jpg will use 0001.txt file as the prompt
+* From single text file - the text file in the field to the right of the dropdown will be used for all images
+* From image file name - tag1 tag2 tag3.jpg will use tag1 tag2 tag3 as the prompt
+### Include Subdirectories (Default: False)
+This toggle will allow you to use subdirectories for ease of your use, but have OneTrainer treat them as one concept for internal management
+### Image Variations (Default: 1)
+This field controls how many images will be cached using the variables from the image augmentation tab.
+### Text Variations (Default: 1)
+This field controls how many prompts will be cached for each image. Note: If you are training the text encoder, prompts are not cached and this setting does not need to be changed.
+### Balancing (Default: 1 Repeats)
+These two fields control the balancing for the concept. Balancing allows you to, as the name suggests, balance out one concept amongst others. One use case for this is regularization images. If you have 100 source images, but have 10,000 reg images, you can use balancing to train only a fraction of the images every epoch. There are two ways to use this setting.
+* Repeats - Your source images times the value will be used every epoch. For example, if you have 10,000 images and use .01, 100 images will be used every epoch.
+* Sample - Explicitly tells OneTrainer how many images to use each epoch. For example. Using 100 samples will always use 100 images per epoch. This is true if you have 10,000 images or 20.
+### Loss Weight (Default: 1)
+Another technique to balance your inputs. One use case for this is using a value less than 1 for reg images if you find they are affecting the training run more than you would like.
+
+# Image Augmentation Tab
+![image](https://github.com/Nerogar/OneTrainer/assets/132208482/66d59e79-39d1-4740-b1e4-862162636d4d)
+
+This tab focuses on image augmentation to help diversify your image set. This tends to become more important as your input size becomes smaller. 
+
+
 # Original Concepts Wiki Data
 **That's the place to put your data set.**
 
