@@ -1,3 +1,28 @@
+Update WIP
+
+The Concepts tab is where you tell OneTrainer where your inputs are. Concepts can be your train data, regularization data or any other data you want to train on.
+
+
+# Concepts Tab UI Overview
+![image](https://github.com/Nerogar/OneTrainer/assets/132208482/2d02d53d-3937-444e-9b6a-9c8930924f57)
+The Concepts tab is made up of the following elements:
+### Dropdown menu (default: concepts)
+You can setup multiple configs for your concepts, and the dropdown is how you select them. OneTrainer only trains from the current selected config.
+### Add config
+Pressing this button will bring up an UI element to ask for a name to create a new concepts config
+### Add concept
+Pressing this button will create a new default blank concept in the current config
+### Delete concept (red X)
+Pressing this button on a concept will delete it from the config
+### Duplicate concept (green plus)
+Pressing this button will duplicate this concept, including all settings
+### Enable concept (toggle, default: on)
+This sliding toggle will tell OneTrainer to train using this concept or not. The toggle is blue when enabled.
+
+# Concepts Settings - General
+![image](https://github.com/Nerogar/OneTrainer/assets/132208482/b2853b89-2c82-4de5-8642-330302bee080)
+
+# Original Concepts Wiki Data
 **That's the place to put your data set.**
 
 For a single run you can simply add concepts and edit them with a link to your dataset (with or without captions) then select the prompt source (single text file if you don't use any caption, from text file per sample if you set text files for the caption or from image name it you put the caption in the image name).
