@@ -9,7 +9,7 @@ Additional info can be found for optimizers [here](https://github.com/Nerogar/On
 ## Train Text Encoder (1 and 2) 
 The text encoder LR overrides the base LR if set.
 
-SDXL Includes 2 text encoders (TENC1 - OpenCLIP-ViT/G and TENC2 - CLIP-ViT/L). It has been suggested that TENC1 works better with tags and TENC2 works better with natural language, but this is not proven and based more upon testing observation and feeling. Trying to determine the best way to make the text encoders act in concert to get the result you want is one of the biggest challenges with SDXL finetuning. Most success stories have had access to commercial grade hardware, and not consumer grade. [For reference, here is the hardware information for the original CLIP models.](https://github.com/Nerogar/OneTrainer/assets/132208482/8e5ecdc2-fc63-47ab-9c74-691902fe681b).
+SDXL Includes 2 text encoders (TENC1 - CLIP-ViT/L and TENC2 - OpenCLIP-ViT/G). It has been suggested that TENC1 works better with tags and TENC2 works better with natural language, but this is not proven and based more upon testing observation and feeling. Trying to determine the best way to make the text encoders act in concert to get the result you want is one of the biggest challenges with SDXL finetuning. Most success stories have had access to commercial grade hardware, and not consumer grade. [For reference, here is the hardware information for the original CLIP models.](https://github.com/Nerogar/OneTrainer/assets/132208482/8e5ecdc2-fc63-47ab-9c74-691902fe681b).
 
 
 ## Train UNet 
