@@ -65,7 +65,7 @@ This tab focuses on image augmentation to help diversify your image set. This te
 * Random Hue (Default: Off - 0) - The hue (color) of the image will be changed. When using random, it will change up and down with the value specified being a cap. When using fixed, it will change by the number specified.  
 * Resolution Override (Default: Off - 512) - This feature can be used to override the training resolution of the concept. When disabled, One Trainer rescale the images to your training resolution(s).
   * When activated, it can be used for two purposes:
-    * With multi resolution training (several training resolutions separated by a comma), it will use images from the concept of the same resolution.
+    * With [multi resolution training](https://github.com/Nerogar/OneTrainer/wiki/Lessons-Learnt-and-Tutorials#multi-resolution-training) (several training resolutions separated by a comma), it will use images from the concept of the same resolution.
     * To prevent image upscaling, you can train at 1024 (target resolution) with images of 512 or 256 that won't get upscaled. Training will be done at 512 or 256. It can help with low quality images.
 
 
