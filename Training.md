@@ -37,6 +37,8 @@ Ex of multi resolution values (idea is to step up and down by 64px):
 * SD1.5: 384,448,512,576,640 
 * SDXL: 896,960,1024,1088,1152 
 
+See also [Multi Resolution Training](https://github.com/Nerogar/OneTrainer/wiki/Lessons-Learnt-and-Tutorials#multi-resolution-training) for more information and optionaly use [resolution override](https://github.com/Nerogar/OneTrainer/wiki/Concepts#image-augmentation-tab) on the concepts.
+
 ### Gradient Checkpointing 
 Reduce the memory usage but increase the training time.
 
