@@ -11,7 +11,9 @@ One use case for this type of training is to combine training of a LoRA unet wit
 The additional embeddings tab will always be available, no matter what type of training you are doing. This is how you can combine additional embeddings with LoRA training or a FineTune.
 
 # Usage
-Currently, when an additional embedding is made, a subfolder is created that will have the embedding inside it. This subfolder will be in the location where your finished safetensor file is stored. This also applies for incremental saves during training, subfolders will be created for each incremental save with the embedding inside it. For a LoRA you have a new option (activated by default) to bundle the embeddings into the LoRA so the subfolder won't be created. 
+Currently, when an additional embedding is made, a subfolder is created that will have the embedding inside it. This subfolder will be in the location where your finished safetensor file is stored. This also applies for incremental saves during training, subfolders will be created for each incremental save with the embedding inside it. 
+
+For a LoRA you have a new option (activated by default) to bundle the embeddings into the LoRA so the subfolder won't be created. 
 
 To use with generation, you need to include the LoRA and the embedding, or the finetune and the embedding, into your generation program of choice to get the combined results. 
 
