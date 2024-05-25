@@ -84,3 +84,16 @@ Training an embedding with it on SD1.5 with 100 epochs and 15-20 images takes me
 
 ### Video Tutorial for finetuning with low VRAM by SECourses
 * [133 Min Full Video Tutorial](https://github.com/Nerogar/OneTrainer/wiki/Full-Stable-Diffusion-SD-&-XL-Fine-Tuning-Tutorial-With-OneTrainer-On-Windows-&-Cloud-%E2%80%90-Zero-To-Hero)
+
+### ZLUDA Notes
+Zluda is being developed to be able to allow AMD graphics cards to work with CUDA. Currently RoCm is only available on Linux, which limits the use of AMD cards on windows.
+The best fork for ZLUDA is here (as the original developer posted the work, but will not work on it) (https://github.com/lshqqytiger/ZLUDA)
+It is not necessary to use this ZLUDA package, OneTrainer will allow the option to install ZLUDA as part of the install.bat process and it will be installed to a subfolder in OneTrainer.
+The best information on getting working and notes about it is currently on the SD.next wiki (https://github.com/vladmandic/automatic/wiki/ZLUDA)
+Some notes about ZLUDA:
+- Check your device. (https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html) If your card does not have checkboxes in both columns, you will need to download the special libraries for Rocmlibs found on the SD.next wiki or build them yourself.
+- Ensure you have the AMD pro drivers (optional?) and HIP framework installed. Links are on the SD.next wiki.
+- Have patience. ZLUDA needs to compile at first use. No info is displayed that it is doing this, and it can take quite a long time. This compile is likely for every new CUDA function that occurs (the first time).
+- XFormers does not work, so use default or SDP when training.
+- ZLUDA is a CUDA wrapper, so use CUDA as the device.
+- Be aware of the standard ZLUDA limitations, especially with regards to integrated AMD graphics.
