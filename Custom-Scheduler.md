@@ -36,7 +36,7 @@ PyTorch includes custom schedulers not standardly include in OneTrainer. They ca
 
 Each scheduler listed here will list the name and parameters it is looking for.
 
-Some Example:
+Some Examples:
 * MultiStep Linear: https://pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.MultiStepLR.html#torch.optim.lr_scheduler.MultiStepLR
 * OneCycle: https://pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.OneCycleLR.html#torch.optim.lr_scheduler.OneCycleLR
 
