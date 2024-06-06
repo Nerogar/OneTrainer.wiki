@@ -21,6 +21,7 @@ A more exhaustive guide on OneTrainer built as a checklist.
 > * [Concepts](https://github.com/Nerogar/OneTrainer/wiki/Concepts)
 > * [Training](https://github.com/Nerogar/OneTrainer/wiki/Training)
 >> * [Optimizers (WIP)](https://github.com/Nerogar/OneTrainer/wiki/Optimizers)
+>> * [Custom Scheduler](https://github.com/Nerogar/OneTrainer/wiki/Custom-Scheduler)
 > * [Sampling](https://github.com/Nerogar/OneTrainer/wiki/Sampling)
 > * [Backup and Saving](https://github.com/Nerogar/OneTrainer/wiki/Backup-and-Save)
 > * [Tools](https://github.com/Nerogar/OneTrainer/wiki/Tools)
