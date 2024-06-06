@@ -79,6 +79,8 @@ This scheduler decay very fast, better to use with large dataset and small batch
 
 [Rex usage sample](https://github.com/Nerogar/OneTrainer/wiki/Lessons-Learnt-and-Tutorials#rex-scheduler-usage-by-hypopo) This sample give some tips to use REX for fast training but you can use this sceduler like any other decaying scheduler (linear or cosine).
 
+Custom Schedule Information can be found here: https://github.com/Nerogar/OneTrainer/wiki/Custom-Scheduler
+
 ### Train Data Type
 Internally, this sets the mixed precision data type when doing the forward pass through the model. This setting trades precision for speed during training. Not all data types are supported on all GPUs. In practice, float16 only slightly reduces the quality, while providing a significant speed boost. But for best quality use float32 (reduce speed).
 
