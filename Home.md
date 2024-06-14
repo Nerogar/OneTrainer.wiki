@@ -13,6 +13,8 @@ A simple walkthrough to understand the UI main features.
 * [OneTrainer March 2024 Guide (WIP)](https://github.com/Nerogar/OneTrainer/wiki/OneTrainer-March-2024-Guide)
 A more exhaustive guide on OneTrainer built as a checklist.
 
+* [Common Mistakes Coming From Kohya](https://github.com/Nerogar/OneTrainer/wiki/Common-Mistakes-Coming-From-Kohya) If you're failing to get similar results that you could get in Kohya.
+
 * [Tab Description](https://github.com/Nerogar/OneTrainer/wiki/Tab-Description)
 
 > * [General](https://github.com/Nerogar/OneTrainer/wiki/General)
