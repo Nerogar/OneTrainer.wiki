@@ -12,7 +12,7 @@ If you have something working in Kohya but not in Onetrainer, make absolutely ce
 
 == Scale Parameter ==
 
-If you're training a LoRA from scratch and using Adafactor, turn off scale parameter. It's got a very specific use case, and LoRA training from scratch is not one of those uses.
+If you're training a LoRA from scratch and using Adafactor, turn off scale parameter. It's got a very specific use case, and LoRA training from scratch is not one of those uses. You can train for a hundred epochs and get nowhere if you leave this turned on.
 
 == Help! I Still Have Problems! ==
 
