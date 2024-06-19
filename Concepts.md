@@ -34,7 +34,7 @@ A toggle that will mirror the toggle on the tab itself. This toggle controls if 
 This field will allow you to type or paste the path the location to your concept images. You can also the button next to the field (...) to browse for the folder instead.
 * Prompt Source (Default: from text file per sample)
 This dropdown has three options.
-1. From text file per sample - `0001.jpg` will use `0001.txt` file as the prompt
+1. From text file per sample - `0001.jpg` will use `0001.txt` file as the prompt. Note you can add multiple captions, one per line in the txt file, it will randomly choose one for each epoch.
 2. From single text file - the text file in the field to the right of the dropdown will be used for all images
 3. From image file name - `tag1 tag2 tag3.jpg` will use tag1 tag2 tag3 as the prompt
 
