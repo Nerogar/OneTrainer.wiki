@@ -127,3 +127,16 @@ With all above optimizations, the program maxed out around 2.8 GB while running.
 [Here's an example config file for training under 3 GB.](https://github.com/Nerogar/OneTrainer/files/15445637/lowvram-3GB.json) Settings related to learning rate and epochs may need to be altered depending on your data, but I was able to get a somewhat decent single-character LoRA using this.
 
 If you have 4 GB of VRAM available, the most beneficial settings to change would probably be changing the model weights to fp16, train data type to fp32, using a non 8-bit optimizer, and maybe increase training resolution to 640. That came just under 4 GB for me. With 6 GB, you can probably turn off gradient checkpointing for the speed boost, or you could try even higher resolutions and float precisions.
+
+
+### Images Containing Artifacts or Lower than Expected Quality
+
+If you have trained a LoRA on a certain concept with a good dataset, prompts and training parameters but still get results with subpar quality such as the following image, try applying a hi-res fix to the generation.
+
+![without hi-res fix](https://i.imgur.com/lXThuLS.png)
+
+In A111, this is as simple as enabling the hi-res section.
+
+In ComfyUI, take the latent from the first Ksampler's output, upscale the latent by at least 1.25 and use that latent as the input to an identical Ksampler with 0.5-0.7 denoising strength. Applying this technique to the above image yielded the following result:
+
+![Hi-res fix applied](https://i.imgur.com/ozoE2uJ.png)
