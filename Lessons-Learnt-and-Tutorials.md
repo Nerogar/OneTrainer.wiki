@@ -140,3 +140,12 @@ In A111, this is as simple as enabling the hi-res section.
 In ComfyUI, take the latent from the first Ksampler's output, upscale the latent by at least 1.25 and use that latent as the input to an identical Ksampler with 0.5-0.7 denoising strength. Applying this technique to the above image yielded the following result:
 
 ![Hi-res fix applied](https://i.imgur.com/ozoE2uJ.png)
+
+
+### Training with PixArt Sigma
+
+PixArt Sigma so far seems to be quite capable when it comes to training - however, Prodigy in some cases may massively underestimate the learning rate if used when training PixArt. If samples don't seem to be indicative of learning, or learning is slow, it might be beneficial to increase `d_coef` in the optimizer settings by even a **large** margin. Anecdotally, 1.0 has been too little and 8.0 has caused model collapse, with a `d_coef=4.0` hitting the sweet spot in terms of learning that roughly equates to similar learning speeds with SDXL when using cosine annealing (cosine with hard restarts with only one cycle). 
+
+Additionally, Prodigy can be almost useless for guessing learning rates when used to train an embedding (as of 2024-06-19). The chosen learning rate (it settled on 1e-5) was too small to even encourage changes in the sample images. Using ADAMW optimizer with a LR of **0.1** seemed to give results, though not enough testing has been done to determine an optimal ballpark rate.
+
+The most important takeaway here is that PixArt, Prodigy and possibly other adaptive optimizers may underestimate the learning rate and be the cause of slow learning. This may also be present in other DiT models such as Stable Diffusion 3, though time will tell.
