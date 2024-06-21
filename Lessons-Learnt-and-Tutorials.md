@@ -133,13 +133,13 @@ If you have 4 GB of VRAM available, the most beneficial settings to change would
 
 If you have trained a LoRA on a certain concept with a good dataset, prompts and training parameters but still get results with subpar quality such as the following image, try applying a hi-res fix to the generation.
 
-![without hi-res fix](https://i.imgur.com/lXThuLS.png)
+![without hi-res fix](https://i.imgur.com/H4Iz5Ah.png)
 
 In A111, this is as simple as enabling the hi-res section.
 
 In ComfyUI, take the latent from the first Ksampler's output, upscale the latent by at least 1.25 and use that latent as the input to an identical Ksampler with 0.5-0.7 denoising strength. Applying this technique to the above image yielded the following result:
 
-![Hi-res fix applied](https://i.imgur.com/ozoE2uJ.png)
+![Hi-res fix applied](https://i.imgur.com/cEmvo8F.png)
 
 
 ### Training with PixArt Sigma
