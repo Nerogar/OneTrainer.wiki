@@ -85,7 +85,7 @@ Training an embedding with it on SD1.5 with 100 epochs and 15-20 images takes me
 ### Video Tutorial for finetuning with low VRAM by SECourses
 * [133 Min Full Video Tutorial](https://github.com/Nerogar/OneTrainer/wiki/Full-Stable-Diffusion-SD-&-XL-Fine-Tuning-Tutorial-With-OneTrainer-On-Windows-&-Cloud-%E2%80%90-Zero-To-Hero)
 
-### ZLUDA Notes
+### ZLUDA Notes by ???
 Zluda is being developed to be able to allow AMD graphics cards to work with CUDA. Currently RoCm is only available on Linux, which limits the use of AMD cards on windows.
 The best fork for ZLUDA is here (as the original developer posted the work, but will not work on it) (https://github.com/lshqqytiger/ZLUDA)
 It is not necessary to use this ZLUDA package, OneTrainer will allow the option to install ZLUDA as part of the install.bat process and it will be installed to a subfolder in OneTrainer.
@@ -129,7 +129,7 @@ With all above optimizations, the program maxed out around 2.8 GB while running.
 If you have 4 GB of VRAM available, the most beneficial settings to change would probably be changing the model weights to fp16, train data type to fp32, using a non 8-bit optimizer, and maybe increase training resolution to 640. That came just under 4 GB for me. With 6 GB, you can probably turn off gradient checkpointing for the speed boost, or you could try even higher resolutions and float precisions.
 
 
-### Images Containing Artifacts or Lower than Expected Quality
+### Images Containing Artifacts or Lower than Expected Quality by ???
 
 If you have trained a LoRA on a certain concept with a good dataset, prompts and training parameters but still get results with subpar quality such as the following image, try applying a hi-res fix to the generation.
 
@@ -142,7 +142,7 @@ In ComfyUI, take the latent from the first Ksampler's output, upscale the latent
 ![Hi-res fix applied](https://i.imgur.com/cEmvo8F.png)
 
 
-### Training with PixArt Sigma
+### Training with PixArt Sigma by ???
 
 PixArt Sigma so far seems to be quite capable when it comes to training - however, Prodigy in some cases may massively underestimate the learning rate if used when training PixArt. If samples don't seem to be indicative of learning, or learning is slow, it might be beneficial to increase `d_coef` in the optimizer settings by even a **large** margin. Anecdotally, 1.0 has been too little and 8.0 has caused model collapse, with a `d_coef=4.0` hitting the sweet spot in terms of learning that roughly equates to similar learning speeds with SDXL when using cosine annealing (cosine with hard restarts with only one cycle). 
 
