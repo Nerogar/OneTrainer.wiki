@@ -129,7 +129,7 @@ With all above optimizations, the program maxed out around 2.8 GB while running.
 If you have 4 GB of VRAM available, the most beneficial settings to change would probably be changing the model weights to fp16, train data type to fp32, using a non 8-bit optimizer, and maybe increase training resolution to 640. That came just under 4 GB for me. With 6 GB, you can probably turn off gradient checkpointing for the speed boost, or you could try even higher resolutions and float precisions.
 
 
-### Images Containing Artifacts or Lower than Expected Quality by ???
+### Images Containing Artifacts or Lower than Expected Quality by Lim1tBreak
 
 If you have trained a LoRA on a certain concept with a good dataset, prompts and training parameters but still get results with subpar quality such as the following image, try applying a hi-res fix to the generation.
 
