@@ -142,10 +142,16 @@ In ComfyUI, take the latent from the first Ksampler's output, upscale the latent
 ![Hi-res fix applied](https://i.imgur.com/cEmvo8F.png)
 
 
-### Training with PixArt Sigma by ???
+### Training with PixArt Sigma by Ejektaflex
 
 PixArt Sigma so far seems to be quite capable when it comes to training - however, Prodigy in some cases may massively underestimate the learning rate if used when training PixArt. If samples don't seem to be indicative of learning, or learning is slow, it might be beneficial to increase `d_coef` in the optimizer settings by even a **large** margin. Anecdotally, 1.0 has been too little and 8.0 has caused model collapse, with a `d_coef=4.0` hitting the sweet spot in terms of learning that roughly equates to similar learning speeds with SDXL when using cosine annealing (cosine with hard restarts with only one cycle). 
 
+Another option is to increase "Initial-D" to combat the lower starting LR. The higher you place it, the less Prodigy needs to compensate. However, Prodigy will only ever *increase* the LR and will never decrease it, so too high of an Initial-D value will very likely be too high of a LR for your model and Prodigy will never lower itself to compensate!
+
 Additionally, Prodigy can be almost useless for guessing learning rates when used to train an embedding (as of 2024-06-19). The chosen learning rate (it settled on 1e-5) was too small to even encourage changes in the sample images. Using ADAMW optimizer with a LR of **0.1** seemed to give results, though not enough testing has been done to determine an optimal ballpark rate.
+
+As bad as Prodigy might seem, **it is still a useful tool** for finding an optimal LR, as long as you don't mind doing one sub-optimal training session. I generally let Prodigy find the LR on it's own for one training, and then look at the peak LR that it ever finds. Using that peak LR, I either:
+* Do another Prodigy training at d_coef=1.0 with an Initial-D equal to that peak LR
+* Do a training with ADAMW at an LR equal to that peak LR
 
 The most important takeaway here is that PixArt, Prodigy and possibly other adaptive optimizers may underestimate the learning rate and be the cause of slow learning. This may also be present in other DiT models such as Stable Diffusion 3, though time will tell.
