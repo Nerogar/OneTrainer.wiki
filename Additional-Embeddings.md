@@ -29,7 +29,7 @@ To use with generation, you need to include the LoRA and the embedding, or the f
 * token count (default:1) - the number of tokens you want to use for your embedding
 * train (default:on) - a toggle that specifies if your next training run will train this additional embedding
 * stop training after (default:blank - NEVER) - Two fields that you can use to tell OneTrainer how long you want to train this embedding for. Specifying NEVER will allow the training run the entire length.
-* initial embedding text (default: * ) - The word or words or letters you want to use for your embedding. Specifying less tokens than the token count will cause OneTrainer to use * as additional tokens.  Using a text longer than your token count will cause OneTrainer to truncate your text to the token count. Try to make this text useful (or unique) and match the token count.
+* initial embedding text (default: * ) - The word or words or phrase that your embedding will point to initially, before any training takes place. If you put too many tokens here it will be truncated to the token count, and if you specify too few it will be padded with *.
 
 # Notes
 * Use a tool like automatic1111 or stable swarm to determine how many tokens your initial text is that you want to use. This can help set the number of tokens you want to use in the embedding. You can also use this [link](https://novelai.net/tokenizer) to determine token information. Please ensure you use the CLIP Tokenizer from the dropdown list.
