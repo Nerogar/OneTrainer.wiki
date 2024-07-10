@@ -36,8 +36,7 @@ Once your dataset is ready, navigate to the `concepts` tab. Click on `add concep
 
 ![image](https://github.com/Nerogar/OneTrainer/assets/18110006/90e1bfec-2683-4f57-8bd3-129d8224790c)
 
-In `Path` provide the path to your dataset. In the `Prompt Source`, indicate how you captioned your images. As a beginner you should do img-txt file pairs.
-i.e `001.jpeg` & `001.txt`
+In `Path` provide the path to your dataset. In the `Prompt Source`, indicate how you captioned your images. As a beginner you should do img-txt file pairs, which is targeted by setting "From text file per sample" and creating the file pairs i.e `001.jpeg` & `001.txt`
 
 For more information on concept options, check the dedicated [Concept](https://github.com/Nerogar/OneTrainer/wiki/Concepts) page.
 
