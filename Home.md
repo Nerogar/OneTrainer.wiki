@@ -4,7 +4,7 @@ Welcome to the OneTrainer wiki! Feel free to make suggestions in the dedicated D
 
 The best place to find support for OneTrainer is on the Discord server, found [here](https://discord.gg/KNaM4R3C) 
 
-* Quick and dirty note: For SD3 training you need a read token from HuggingFace (In HF go in your [settings](https://huggingface.co/settings/tokens) and create a read token) and set it in as an environment variable named "HF_TOKEN". Other solutions exist like a [Command line instruction - Discord discussion](https://discord.com/channels/1102003518203756564/1102013112124706827/1264266275639525376) or using a [local copy - Discord discussion](https://discord.com/channels/1102003518203756564/1188183242747158630/1259788529320595558) of the HF folder.
+* Quick and dirty note: For SD3 training you need a read token from HuggingFace (In HF go in your [settings](https://huggingface.co/settings/tokens) and create a read token) and set it in as an environment variable named "HF_TOKEN". Other solutions exist like a [Command line instruction (Discord discussion)](https://discord.com/channels/1102003518203756564/1102013112124706827/1264266275639525376) or using a [local copy (Discord discussion)](https://discord.com/channels/1102003518203756564/1188183242747158630/1259788529320595558) of the HF folder.
 
 * [Original Quick Start Guide by Nerogar](https://github.com/Nerogar/OneTrainer/blob/master/docs/QuickStartGuide.md)
 
