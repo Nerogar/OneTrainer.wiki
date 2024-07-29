@@ -18,7 +18,7 @@ The unet encoder LR overrides the base LR if set.
 [Text and Unet encoders](https://rentry.org/59xed3#text-encoder-learning-rate)
 
 ## Masked Training 
-With masked training, you can instruct the model to only learn from some parts of your training images. For example, if you want to train a subject, but not the background, this setting will help. To enable masked training, you need to add a mask for every training image. This mask is a black and white image file, where white regions define what should be included, and black regions are excluded. The files need the same name as the images, with an added "-masklabel.png" extension. Masks must be in the png format. These masks can be created in the tools section, both automatically or using a painting function. When doing masked training, OneTrainer will see nothing where the mask is.  
+With masked training, you can instruct the model to focus on some parts of your training images. For example, if you want to train a subject, but less the background, this setting will help. To enable masked training, you need to add a mask for every training image. This mask is a black and white image file, where white regions define what should get the focus, and black regions less. The files need the same name as the images, with an added "-masklabel.png" extension. Masks must be in the png format. These masks can be created in the tools section, both automatically or using a painting function. When doing masked training, OneTrainer will see nothing where the mask is.  
 
 Note: have also a look at this [discussion](https://github.com/Nerogar/OneTrainer/discussions/347#discussioncomment-9807611) for masked training.
 
