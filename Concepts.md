@@ -41,9 +41,9 @@ This dropdown has three options.
 * Include Subdirectories (Default: False)
 This toggle will allow you to use subdirectories for ease of your use, but have OneTrainer treat them as one concept for internal management
 * Image Variations (Default: 1)
-This field controls how many images will be cached using the variables from the image augmentation tab.
+This field controls how many images will be cached using the variables from the image augmentation tab. It is required when using image augmentations and latent caching, there is no best number but keep in mind that it will multiply the images loaded or cached.
 * Text Variations (Default: 1)
-This field controls how many prompts will be cached for each image. Note: If you are training the text encoder, prompts are not cached and this setting does not need to be changed.
+This field controls how many prompts will be cached for each image. Note: If you are training the text encoder (or embeddings/additional embeddings), prompts are not cached and this setting does not need to be changed.
 * Balancing (Default: 1 Repeats)
 These two fields control the balancing for the concept. Balancing allows you to, as the name suggests, balance out one concept amongst others. One use case for this is regularization images. If you have 100 source images, but have 10,000 reg images, you can use balancing to train only a fraction of the images every epoch. There are two ways to use this setting.
   * Repeats - Your source images times the value will be used every epoch. For example, if you have 10,000 images and use .01, 100 images will be used every epoch.
@@ -67,6 +67,9 @@ This tab focuses on image augmentation to help diversify your image set. This te
   * When activated, it can be used for two purposes:
     * With [multi resolution training](https://github.com/Nerogar/OneTrainer/wiki/Lessons-Learnt-and-Tutorials#multi-resolution-training) (several training resolutions separated by a comma), it will use images from the concept of the same resolution.
     * To prevent image upscaling, you can train at 1024 (target resolution) with images of 512 or 256 that won't get upscaled. Training will be done at 512 or 256. It can help with low quality images.
+
+# Text Augmentation Tab
+
 
 
 # Original Concepts Wiki Data
