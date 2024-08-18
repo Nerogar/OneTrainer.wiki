@@ -41,7 +41,7 @@ This dropdown has three options.
 * Include Subdirectories (Default: False)
 This toggle will allow you to use subdirectories for ease of your use, but have OneTrainer treat them as one concept for internal management
 * Image Variations (Default: 1)
-This field controls how many images will be cached using the variables from the image augmentation tab. It is required when using image augmentations and latent caching, there is no best number but keep in mind that it will multiply the images loaded or cached.
+This field controls how many images will be cached using the variables from the image augmentation tab. It is required when using image augmentations and latent caching, there is no best number but keep in mind that it will multiply the number of images cached.
 * Text Variations (Default: 1)
 This field controls how many prompts will be cached for each image. Note: If you are training the text encoder (or embeddings/additional embeddings), prompts are not cached and this setting does not need to be changed.
 * Balancing (Default: 1 Repeats)
