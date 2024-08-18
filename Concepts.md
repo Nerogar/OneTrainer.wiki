@@ -69,7 +69,8 @@ This tab focuses on image augmentation to help diversify your image set. This te
     * To prevent image upscaling, you can train at 1024 (target resolution) with images of 512 or 256 that won't get upscaled. Training will be done at 512 or 256. It can help with low quality images.
 
 # Text Augmentation Tab
-
+<img width="592" alt="textaug" src="https://github.com/user-attachments/assets/cf7b14e6-0823-4f31-a4d4-d5d413255271">
+This tab is intended for Tag shuffling. The Keep tag count defines the number of tags starting from the left that won't be shuffled. There can be only one tag delimiter (default comma).
 
 
 # Original Concepts Wiki Data
