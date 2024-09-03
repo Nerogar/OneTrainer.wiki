@@ -10,7 +10,7 @@ Like SD3, a hugginfgace key or a local copy of the diffusers model is needed.
 * Embeddings do not likely work, due to the nature of T5.
 * Single file safetensors is currently not supported as a model import.
 
-¤¤¤ Current Information:
+### Current Information:
 * Lora is currently the only recommended training.
 * NF4 is possible with the model weights. INT8 requires bits and bytes fixes and is not supported.
 * The OneTrianer Lora can be used in Comfy in the standard Lora Loader.
