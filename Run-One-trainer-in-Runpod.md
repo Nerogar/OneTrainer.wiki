@@ -62,7 +62,7 @@ Now open OneTrainer on your local computer and from the UI export your training 
 Back to Jupyter move under the root folder your config, base model and dataset(s). If you're reading the base model from HuggingFace, you don't need to upload it.
 ![Capture d'écran 2024-09-07 104359](https://github.com/user-attachments/assets/2e0e9e22-db22-4526-9af1-781838dca95d)
 
-Edit your config to reflect your dataset (and model) location.
+Edit your config to reflect your dataset (and model) location, save it.
 
 ![Capture d'écran 2024-09-07 104447](https://github.com/user-attachments/assets/0b7a47fa-8eb8-4aa4-8067-12b8b02fea54)
 
