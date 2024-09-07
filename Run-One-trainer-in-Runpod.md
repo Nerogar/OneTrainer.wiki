@@ -77,7 +77,11 @@ Finally start the training in the OneTrainer Directory:
 
 Ex: `python scripts/train.py --config-path "/workspace/config.json"`
 
+You can stop the training with `Ctrl C` when in the byobu, it has the same effect as stopping a training from the UI: create a backup and save the model.
+
 Et voila !
+
+
 
 
 
