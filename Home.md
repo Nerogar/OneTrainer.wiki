@@ -8,6 +8,8 @@ The best place to find support for OneTrainer is on the Discord server, found [h
 
 * Info on Flux (https://github.com/Nerogar/OneTrainer/wiki/Flux)
 
+* [Run One trainer on Runpod](https://github.com/Nerogar/OneTrainer/wiki/Run-One-trainer-in-Runpod)
+
 * [Original Quick Start Guide by Nerogar](https://github.com/Nerogar/OneTrainer/blob/master/docs/QuickStartGuide.md)
 
 * [Onboarding Guide for Newcomers](https://github.com/Nerogar/OneTrainer/wiki/Onboarding-Guide-for-Newcomers)
