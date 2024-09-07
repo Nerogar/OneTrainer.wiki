@@ -65,6 +65,7 @@ Back to Jupyter move under the root folder your config, base model and dataset(s
 Edit your config to reflect your dataset (and model) location.
 
 ![Capture d'écran 2024-09-07 104447](https://github.com/user-attachments/assets/0b7a47fa-8eb8-4aa4-8067-12b8b02fea54)
+
 Make sure to start with the root folder /workspace/ or OT won't find it.
 
 Finally start the training in the OneTrainer Directory:
