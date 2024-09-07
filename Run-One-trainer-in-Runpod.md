@@ -55,6 +55,8 @@ Open the terminal and install OneTrainer and byobu:
 
 `./install.sh`
 
+Later you can update OT with `./update.sh` in OneTrainer directory.
+
 Now open OneTrainer on your local computer and from the UI export your training configuration with the export button bottom right. Save it locally.
 
 Back to Jupyter move under the root folder your config, base model and dataset(s). If you're reading the base model from HuggingFace, you don't need to upload it.
