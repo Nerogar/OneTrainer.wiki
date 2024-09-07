@@ -1,4 +1,4 @@
-With Runpod you set up a virtual instance on the cloud. One advantage is to benefit of a large GPU for a reasonable cost, second as it's running on the cloud you can do anyother activity on your local machine during a training.
+With Runpod you set up a virtual instance on the cloud. One advantage is to benefit of a large GPU at a reasonable cost, second as it's running on the cloud you can do anyother activity on your local machine during a training.
 
 1. Deploy a pod.
 1. Install OneTrainer
@@ -15,7 +15,7 @@ Select a GPU. They are charged hourly when used, cheapest prices are with the NV
 ![GPU](https://github.com/user-attachments/assets/2dd22ef9-a8c2-4c21-a4bc-805d17004881)
 ![GPU2](https://github.com/user-attachments/assets/866612d3-e2a3-41ca-b4af-81118b7c860f)
 
-Choose a template. Here I'm using "RunPod VS Code Server" but others could work. 
+Choose a template. Here I'm using "RunPod VS Code Server" but others could work. Note there is a template for OneTrainer but the UI is broken.
 
 Review and edit the template.
 Check on the volume space. OT takes 10GB, then you need to think at your dataset(s), cache and workspace. If you plan to use models from Hugging Face that require a token (SD3, Flux), you can set your HF_TOKEN as an environment variable.
