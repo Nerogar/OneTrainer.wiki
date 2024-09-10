@@ -40,6 +40,14 @@ Some Examples:
 * MultiStep Linear: https://pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.MultiStepLR.html#torch.optim.lr_scheduler.MultiStepLR
 * OneCycle: https://pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.OneCycleLR.html#torch.optim.lr_scheduler.OneCycleLR
 
+# Examples
+## Cosine Annealing
+A cycle (meaning it will repeat) where you can control the steps and min LR of the cosine.  A normal cosine scheduler will end at a learning rate near 0, where this custom cosine can end at a learning rate value that you control.
+
+* Class Name: `torch.optim.lr_scheduler.CosineAnnealingLR`
+* Parameter: `T_max` This sets the number of steps of the cycle. If this value is not equal to the OneTrainer value, the cosine will start to increase again.
+* Parameter: `eta_min` This sets the minimum learning rate of the cosine. For example using a value of 5e-5 would have the cosine bottom out at this value instead of 0.
+
 # Additional Reading
 Medium has various articles on the schedulers, including OneCycle, but are some behind a paywall.
 
