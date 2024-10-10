@@ -15,6 +15,10 @@ After the training, it will either stop or delete the pod (when using Runpod).
 Every field on this tab a very descriptive tooltip. This page is made to make it's usage even simpler.
 
 # Usage
+
+## Common options
+
+
 ## Training on Runpod
 
 Choose Type: RUNPOD.
@@ -23,9 +27,50 @@ First create a [secret](https://docs.runpod.io/pods/templates/secrets) in Runpod
 
 Create a Huggingface token if not already done for using SD3 or Flux. Set it as the Huggingface token.
 
+
 Now, you have the option to use an existing pod or to create a new one.
 
 ### Use an existing pod.
+
+Enter your pod id under Cloud ID.
+
+Leave hostname and port empty, keep user as default (root).
+
+Directories: when deploying a pod, the workspace directy is defaulted to /workspace (Volume mount path), so change it only if you change this value in your pod.
+
+Install OneTrainer: it will install OneTrainer if the OneTrainer directory is empty.
+
+Detach Remote trainer (default off): if selected, nothing will get synchronized and you'll need to download the output model locally.
+
+Create Cloud / Cloud Name / Type : ?
+
+GPU: up to you.
+
+Actions on finish / Self Destruct : either stop or delete the pod. Self explicit.
+
+### Create a new pod pod.
+
+Leave hostname, port and pod id empty, keep user as default (root).
+
+Directories: keep it as default.
+
+Install OneTrainer: on.
+
+Detach Remote trainer (default off): if selected, nothing will get synchronized and you'll need to download the output model locally.
+Create Cloud / Cloud Name / Type : ?
+
+GPU: up to you.
+
+Actions on finish / Self Destruct : either stop or delete the pod. Self explicit.
+
+## Training on Linux remote server
+
+Same for Runpod but you need to set SSH access to it.
+
+
+
+
+
 
 
 
