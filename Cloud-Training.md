@@ -68,6 +68,10 @@ Actions on finish / Self Destruct : either stop or delete the pod. Self explicit
 
 Same for Runpod but you need to set SSH access to it.
 
+# Limitations and Best usage
+
+Actually the solution can only perform actions on the remote server. E.g.: Stop, backup now, sample now are working. But editing samples and some training parameters on the fly don't work. It may be implemented in next released.
+
 
 
 
