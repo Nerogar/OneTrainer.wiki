@@ -84,6 +84,8 @@ Download Samples/Output Model/... : synchronizing options.
 
 Actually the solution can only perform actions on the remote server. E.g.: Stop, backup now, sample now are working. But editing samples and some training parameters on the fly don't work. It may be implemented in next releases.
 
+So if you realize you need to change a setting (e.g. sample resolution, training setting), better to stop the training, edit the settings and start it again.
+
 
 
 
