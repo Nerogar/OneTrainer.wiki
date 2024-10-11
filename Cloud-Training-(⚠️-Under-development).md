@@ -13,11 +13,11 @@ During the training, you will see its progression (epochs/steps). You can stop y
 
 After the training, it will either stop or delete the pod (when using Runpod).
 
-Every field on this tab a very descriptive tooltip. This page is made to make it's usage even simpler.
+Every field on this tab has a very descriptive tooltip. This page is made to make it's usage even simpler.
 
 # Usage
 
-## Common options
+
 
 
 ## Training on Runpod
@@ -37,13 +37,15 @@ Enter your pod id under Cloud ID.
 
 Leave hostname and port empty, keep user as default (root).
 
-Directories: when deploying a pod, the workspace directy is defaulted to /workspace (Volume mount path), so change it only if you change this value in your pod.
+Directories: when deploying a pod, the workspace directy is defaulted to /workspace (Volume mount path), so change it only if you changed this value in your pod.
 
-Install OneTrainer: it will install OneTrainer if the OneTrainer directory is empty.
+Install OneTrainer: it will install OneTrainer if the /workspace/OneTrainer directory is empty.
 
-Detach Remote trainer (default off): if selected, nothing will get synchronized and you'll need to download the output model locally.
+Detach Remote trainer (default off): if selected, nothing will get synchronized and you'll need to download the output model manually.
 
-Create Cloud / Cloud Name / Type : ?
+Create Cloud: off
+
+Cloud Name / Type : unused with an existing pod.
 
 GPU: up to you.
 
@@ -52,6 +54,12 @@ Actions on finish / Self Destruct : either stop or delete the pod. Self explicit
 ### Create a new pod pod.
 
 Leave hostname, port and pod id empty, keep user as default (root).
+
+Create Cloud: on.
+
+Cloud Name (default OneTrainer): name of the pod.
+
+Type: Community or Secure, see Runpod [https://docs.runpod.io/references/faq#secure-cloud-vs-community-cloud](FAQ) for more info.
 
 Directories: keep it as default.
 
@@ -67,6 +75,11 @@ Actions on finish / Self Destruct : either stop or delete the pod. Self explicit
 ## Training on Linux remote server
 
 Same for Runpod but you need to set SSH access to it.
+
+## Common options
+
+Download Samples/Output Model/... : synchronizing options
+
 
 # Limitations and Best usage
 
