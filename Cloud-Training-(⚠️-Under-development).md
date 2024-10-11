@@ -44,7 +44,7 @@ Create Cloud: off
 
 Cloud Name / Type : unused with an existing pod.
 
-GPU: up to you.
+GPU: unused.
 
 Actions on finish / Self Destruct : either stop or delete the pod. Self explicit.
 
