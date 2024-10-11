@@ -65,7 +65,7 @@ Install OneTrainer: on.
 Detach Remote trainer (default off): if selected, nothing will get synchronized and you'll need to download the output model locally.
 Create Cloud / Cloud Name / Type : ?
 
-GPU: up to you. Napivate to pods in Runpod and select deploy a pod to see the available GPU and cost.
+GPU: up to you. Napivate to pods in Runpod and select deploy a pod to see the available GPU and their cost.
 
 Actions on finish / Self Destruct : either stop or delete the pod. Self explicit.
 
