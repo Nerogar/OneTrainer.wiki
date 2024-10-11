@@ -17,9 +17,6 @@ Every field on this tab has a very descriptive tooltip. This page is made to mak
 
 # Usage
 
-
-
-
 ## Training on Runpod
 
 Choose Type: RUNPOD.
@@ -78,7 +75,9 @@ Same for Runpod but you need to set SSH access to it.
 
 ## Common options
 
-Download Samples/Output Model/... : synchronizing options
+Create a Huggingface token if not already done for using SD3 or Flux. Set it as the Huggingface token.
+
+Download Samples/Output Model/... : synchronizing options.
 
 
 # Limitations and Best usage
