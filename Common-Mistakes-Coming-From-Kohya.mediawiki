@@ -14,6 +14,10 @@ If you have something working in Kohya but not in Onetrainer, make absolutely ce
 
 If you're training a LoRA from scratch and using Adafactor, turn off scale parameter. It's got a very specific use case, and LoRA training from scratch is not one of those uses. You can train for a hundred epochs and get nowhere if you leave this turned on.
 
+== How do I calculate the number of steps and what about repeats?! ==
+
+Repeats are meant to only balance unbalanced concepts and as such they are not called repeats in the UI but "balancing" and as such should be left at 1. Given that, the 'steps formula' remains the same but this is ultamitely useless as the number of steps does not equal a good result, you need to asses the generated samples the model makes in tensorboard.
+
 == Help! I Still Have Problems! ==
 
 If, after checking all of these issues, you still can't get results in Onetrainer that match your results in Kohya, do the following:
