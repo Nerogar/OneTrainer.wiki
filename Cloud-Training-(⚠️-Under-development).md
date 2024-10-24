@@ -2,7 +2,8 @@
 
 This feature allows training on the cloud on Runpod and any remote Linux server.
 
-![grafik2](https://github.com/user-attachments/assets/8c2033d4-fd7b-46a5-8cb4-9579b88b7159)
+![grafik](https://github.com/user-attachments/assets/90ee09bc-438a-4a57-91d7-ff5845bd510d)
+
 
 # Description
 It was already possible to train on a remote server or Runpod with command line interface. With this new tab you can train remotely by using the OneTrainer UI. It's the user friendly option. 
@@ -21,11 +22,17 @@ Every field on this tab has a very descriptive tooltip. This page is made to mak
 
 Choose Type: RUNPOD.
 
-First create a [secret](https://docs.runpod.io/pods/templates/secrets) in Runpod, it will serve as API Key to acccess your Runpod account. Set it as the API Key.
+First create an API key with Read&Write permissions in your [Runpod user settings](https://www.runpod.io/console/user/settings).
 
 Create a Huggingface token if not already done for using SD3 or Flux. Set it as the Huggingface token.
 
+Create SSH public and private keys and upload the public key in the [Runpod user settings](https://www.runpod.io/console/user/settings).
 
+On Windows you can create these keys with the command `ssh-Keygen` in a Command Prompt or Powershell. They will be placed in "C:\Users\username\.ssh", open the public key `id_ed25519.pub` (ed25519 is the default protocol, no matter if you use another) in a text editor to get its value, it's a long text chain starting with ssh-protocol anding with a kind of mail address.
+<img width="692" alt="ssh public" src="https://github.com/user-attachments/assets/c024511d-d136-4966-afd9-20c3ad188372">
+
+
+ 
 Now, you have the option to use an existing pod or to create a new one.
 
 ### Use an existing pod.
