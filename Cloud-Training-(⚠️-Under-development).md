@@ -74,7 +74,7 @@ GPU: up to you. First click on the three dots next to it to update the list. Nav
 
 ## Training on Linux remote server
 
-Same for Runpod but you need to set SSH access to it.
+Same for Runpod but if you do such, we guess what connection parameters are required.
 
 ## Common options
 
