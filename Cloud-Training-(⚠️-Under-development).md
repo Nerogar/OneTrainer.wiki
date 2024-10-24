@@ -72,7 +72,7 @@ Install OneTrainer: on.
 Detach Remote trainer (default off): if selected, nothing will get synchronized and you'll need to download the output model locally.
 Create Cloud / Cloud Name / Type : ?
 
-GPU: up to you. Napivate to pods in Runpod and select deploy a pod to see the available GPU and their cost.
+GPU: up to you. First click on the three dots next to it to update the list. Navigate to pods in Runpod and select deploy a pod to see the cost of each GPU.
 
 Actions on finish / Self Destruct : either stop or delete the pod. Self explicit.
 
@@ -85,6 +85,8 @@ Same for Runpod but you need to set SSH access to it.
 Create a Huggingface token if not already done for using SD3 or Flux. Set it as the Huggingface token.
 
 Download Samples/Output Model/... : synchronizing options.
+
+Tensorboard access: either activate the Tensorboard TCP channel and you don't need to download the Tensorboards logs or desactivate the TCP tunnel and you have to download the Tensorboard logs. Note, when not using the TCP tunnel, it is recommended to not expose the samples to Tensorboard
 
 
 # Limitations and Best usage
