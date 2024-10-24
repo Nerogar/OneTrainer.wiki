@@ -53,7 +53,7 @@ Cloud Name / Type : unused with an existing pod.
 
 GPU: unused.
 
-Actions on finish / Self Destruct : either stop or delete the pod. Self explicit.
+Actions on finish / error : either stop, delete the pod or do nothing. Self explicit.
 
 ### Create a new pod pod.
 
