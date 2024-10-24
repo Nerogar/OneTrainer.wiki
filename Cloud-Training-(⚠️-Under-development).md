@@ -26,7 +26,7 @@ First create an API key with Read&Write permissions in your [Runpod user setting
 
 Create a Huggingface token if not already done for using SD3 or Flux. Set it as the Huggingface token.
 
-Create SSH public and private keys and upload the public key in the [Runpod user settings](https://www.runpod.io/console/user/settings).
+Create your SSH public and private keys and upload the public key in the [Runpod user settings](https://www.runpod.io/console/user/settings).
 
 On Windows you can create these keys with the command `ssh-Keygen` in a Command Prompt or Powershell. They will be placed in "C:\Users\username\.ssh", open the public key `id_ed25519.pub` (ed25519 is the default protocol, no matter if you use another) in a text editor to get its value, it's a long text chain starting with ssh-protocol anding with a kind of mail address.
 <img width="692" alt="ssh public" src="https://github.com/user-attachments/assets/c024511d-d136-4966-afd9-20c3ad188372">
@@ -53,8 +53,6 @@ Cloud Name / Type : unused with an existing pod.
 
 GPU: unused.
 
-Actions on finish / error : either stop, delete the pod or do nothing. Self explicit.
-
 ### Create a new pod pod.
 
 Leave hostname, port and pod id empty, keep user as default (root).
@@ -74,15 +72,13 @@ Create Cloud / Cloud Name / Type : ?
 
 GPU: up to you. First click on the three dots next to it to update the list. Navigate to pods in Runpod and select deploy a pod to see the cost of each GPU.
 
-Actions on finish / Self Destruct : either stop or delete the pod. Self explicit.
-
 ## Training on Linux remote server
 
 Same for Runpod but you need to set SSH access to it.
 
 ## Common options
 
-Create a Huggingface token if not already done for using SD3 or Flux. Set it as the Huggingface token.
+Actions on finish / error : either stop or delete the pod. Self explicit.
 
 Download Samples/Output Model/... : synchronizing options.
 
