@@ -52,7 +52,7 @@ OneTrainer Default Values Listed. Recommended Values Listed After Default, if ap
 | |  |
 |-----------------------------------------------------------|---------------------------------------------------------|
 | Beta1: 0.9                 | Beta2: 0.999, ****Recommended 0.99 to 0.999**** |
-| Beta3: 0                                          | EPS: 1e-08                                      |
+| Beta3: Blank                                          | EPS: 1e-08                                      |
 | Weight Decay: 0.0 _**Recommended 0.001 to 0.01**_ | Decouple: True                                  |
 | Bias Correction: False **_Recommended True_**  (unless constant scheduler/sdxl?)| Safeguard Warmup: False  **_Recommended True?_**    |
 | Initial D: 1e-06     | D coefficient: 1.0 _**Recommended See Note**_                       |
