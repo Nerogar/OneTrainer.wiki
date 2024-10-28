@@ -1,4 +1,4 @@
-In this tab, you define the directories used by OneTrainer.
+In the general tab, you define the directories used by OneTrainer.
 ![image](https://github.com/Nerogar/OneTrainer/assets/132208482/8e059014-6b15-48cd-98e2-81db535218ec)
 
 
