@@ -1,4 +1,4 @@
-**⚠️ WIP - Not all behaviours are yet implemented ⚠️** 
+**⚠️ WIP - Not avaible in the master branch and not all behaviours are yet implemented ⚠️** 
 
 This feature allows training on the cloud on Runpod and any remote Linux server.
 
