@@ -42,7 +42,26 @@ Ex of multi resolution values (idea is to step up and down by 64px):
 See also [Multi Resolution Training](https://github.com/Nerogar/OneTrainer/wiki/Lessons-Learnt-and-Tutorials#multi-resolution-training) for more information and optionaly use [resolution override](https://github.com/Nerogar/OneTrainer/wiki/Concepts#image-augmentation-tab) on the concepts.
 
 ### Gradient Checkpointing 
-Reduce the memory usage but increase the training time.
+Reduces the memory usage but increase the training time.
+
+There are three options available:
+* Off: Highest VRAM usage but fastest training speed.
+* On: Reduces VRAM usage with some impact on training speed.
+* CPU Offloaded: VRAM reduction by using System memory, with some impact on training speed. 
+
+When using CPU Offloaded mode:
+To enable it, set "Gradient checkpointing" to CPU_OFFLOADED, then set the "Layer offload fraction" to a value between 0 and 1. Higher values will use more system RAM instead of VRAM. 
+
+Important considerations:
+* VRAM usage is not reduced much when training unet models like SD1.5 or SDXL 
+* VRAM usage is still suboptimal when training Flux or SD3.5-M and using an offloading fraction near 0.5 
+* Accumulation steps must be set to 1 as Fused Back Pass does not support Accumulation Steps
+
+Fine Tuning requires an optimizer that supports Fused Back Pass:
+* ADAMW
+* ADAM
+* ADAFACTOR
+* CAME
 
 ### Optimizer
 This section is in work in progress, you can make any suggestions to improve it in the [Discord discussion](https://discord.com/channels/1102003518203756564/1144311654385983538).
