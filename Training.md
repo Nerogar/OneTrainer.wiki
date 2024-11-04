@@ -55,9 +55,9 @@ To enable it, set "Gradient checkpointing" to CPU_OFFLOADED, then set the "Layer
 Important considerations:
 * VRAM usage is not reduced much when training unet models like SD1.5 or SDXL 
 * VRAM usage is still suboptimal when training Flux or SD3.5-M and using an offloading fraction near 0.5 
-* Accumulation steps must be set to 1 as Fused Back Pass does not support Accumulation Steps
+* Accumulation steps must be set to 1 when Fine Tuning with CPU Offloading, as Fused Back Pass does not support Accumulation Steps
 
-Fine Tuning requires an optimizer that supports Fused Back Pass:
+Fine Tuning with CPU Offloading on requires an optimizer that supports Fused Back Pass:
 * ADAMW
 * ADAM
 * ADAFACTOR
