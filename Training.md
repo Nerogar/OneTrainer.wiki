@@ -63,8 +63,6 @@ Fine Tuning with CPU Offloading on requires an optimizer that supports Fused Bac
 * ADAFACTOR
 * CAME
 
-You can find more information on [Reddit](https://www.reddit.com/r/StableDiffusion/comments/1gi2w2e/onetrainer_now_supports_efficient_ram_offloading/)
-
 ### Optimizer
 This section is in work in progress, you can make any suggestions to improve it in the [Discord discussion](https://discord.com/channels/1102003518203756564/1144311654385983538).
 An optimizer will slightly adapt the learning rate at runtime. They come with their default settings, by clicking on the 3 dots on the right you can adjust them.
