@@ -63,7 +63,7 @@ Fine Tuning with CPU Offloading on requires an optimizer that supports Fused Bac
 * ADAFACTOR
 * CAME
 
-[Reddit publication](https://www.reddit.com/r/StableDiffusion/comments/1gi2w2e/onetrainer_now_supports_efficient_ram_offloading/)
+[Reddit publication](https://www.reddit.com/r/StableDiffusion/comments/1gi2w2e/onetrainer_now_supports_efficient_ram_offloading/) on this feature, technical name is RAM offloading if you search more info on the Discord server. Tech info are on [Github](https://github.com/Nerogar/OneTrainer/blob/master/docs/RamOffloading.md).
 
 ### Optimizer
 This section is in work in progress, you can make any suggestions to improve it in the [Discord discussion](https://discord.com/channels/1102003518203756564/1144311654385983538).
