@@ -75,7 +75,7 @@ Text augmentations apply changes to the captions associated with each image. A "
 
 ## Tag Shuffling
 
-This text augmentation will randomize the order of the tags within a caption. Words near the start of a caption are generally interpreted as more important, so shuffling can help avoid that effect if not intended. It will also reduce the chance that the concept will become too closely tied to the specific order of the tags in the caption.
+This text augmentation will randomize the order of the tags within a caption. Tags near the start of a caption are generally interpreted as more important, so shuffling can help avoid that effect if not intended. It will also reduce the chance that the concept will become too closely tied to the specific order of the tags in the caption.
 
 **Keep Tag Count** will specify a number of tags to always keep at the front of the caption. If training a LoRA on a specific concept, it's a good idea keep that concept's name (aka the "trigger word") at the front to have the training focus on it more closely.
 
