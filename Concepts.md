@@ -75,6 +75,7 @@ This tab is intended for Tag shuffling. The Keep tag count defines the number of
 
 # Text Augmentation Tab
 ![Screenshot 2024-11-09 215015](https://github.com/user-attachments/assets/54955edf-89f2-4087-84a5-c25c59d70db3)
+
 Text augmentations apply changes to the captions associated with each image. A "caption" is the full text associated with each image, as defined in the "Prompt Source" option on the first tab. Each caption is split into "tags" separated by a user-defined "delimiter", which is usually a comma. A new variation will be generated for each image on a new epoch, so if you want to take the most advantage of text variation then set up your training with more epochs and less repeats/samples per concept. In general, text variations can help training learn concepts without overfitting to specific groups or sequences of words, and make prompting more flexible. Depending on the model being trained on, it may respond better to "tag-based" captions, or may prefer "natural language" captions. In the latter case, text augmentations may not be as beneficial.
 
 
@@ -92,17 +93,17 @@ Tag Dropout
 The same "Keep Tag Count" and "Delimiter" values apply to dropout as the shuffling augmentation. Dropout is applied before shuffling.
 
 The "Probability" of dropout being applied can be specified between 0-1. There are three different "Dropout Modes" that control the method used to drop tags:
-	- "Full" will randomly either drop all tags at once with the defined "Probability" (except the ones preserved by "Keep Tag Count") or leave the caption untouched.
-	- "Random" will go through each tag in the caption one by one, and choose to drop or keep them individually with the defined "Probability".
-	- "Random Weighted" is similar to "Random", but has a reduced chance to drop tags near the start of the caption (scaled linearly by position/caption length) and reaching full probability by the end. This can be useful if your captions have the more "important" tags at the front, making it less likely for those to be removed, while still allowing more variation in the "less important" tags at the end.
-		- For example, with a caption "a, b, c, d, e" with probability set to 0.5, in "Random" mode each tag from "a" to "e" would have a 50% chance of being dropped. With "Random Weighted", it would only have a 10% chance to drop "a", 20% for "b", 30% for "c", 40% for "d", and the full 50% for "e".
+* "Full" will randomly either drop all tags at once with the defined "Probability" (except the ones preserved by "Keep Tag Count") or leave the caption untouched.
+* "Random" will go through each tag in the caption one by one, and choose to drop or keep them individually with the defined "Probability".
+* "Random Weighted" is similar to "Random", but has a reduced chance to drop tags near the start of the caption (scaled linearly by position/caption length) and reaching full probability by the end. This can be useful if your captions have the more "important" tags at the front, making it less likely for those to be removed, while still allowing more variation in the "less important" tags at the end.
+* For example, with a caption "a, b, c, d, e" with probability set to 0.5, in "Random" mode each tag from "a" to "e" would have a 50% chance of being dropped. With "Random Weighted", it would only have a 10% chance to drop "a", 20% for "b", 30% for "c", 40% for "d", and the full 50% for "e".
 
 In addition, you can specify a list of "Special Tags" which will behave differently than the rest. This can either be a comma-separated list in the input field, or a file path to a .txt or .csv file with each element separated by newlines. The "Special Tags" can be set to act as a whitelist or blacklist - as a "whitelist", the specified tags will always be kept in the caption, and anything else will be subject to the overall dropping rules. As a "blacklist", only the specified tags will potentially be dropped, and all others will be kept in the caption. With "none", the special tag list is ignored, and all tags are susceptible to being dropped.
 
 The "Special Tags" list also allows matching based on regex expressions if the option is enabled. You can find full documentation on how that works here https://docs.python.org/3/library/re.html, but in short they allow one expression to match a broad range of tags. Some examples:
-	-"photo.*" will match any tag starting with the word "photo", so it would match with "photo", "photograph", "photon", but would not match with "telephotography" - you would need to use ".*photo.*" to match that.
-	-"\d.*" would match any tag starting with a decimal digit, such as "1girl", "4kidz", "2001 a Space Odyssey", etc.
-	-"d.{1}g" will match "dog", "dig", "dug", but not "drag" or "domestic dog"
+* "photo.*" will match any tag starting with the word "photo", so it would match with "photo", "photograph", "photon", but would not match with "telephotography" - you would need to use ".*photo.*" to match that.
+* "\d.*" would match any tag starting with a decimal digit, such as "1girl", "4kidz", "2001 a Space Odyssey", etc.
+* "d.{1}g" will match "dog", "dig", "dug", but not "drag" or "domestic dog"
 
 Note that if anything in the "special list" contains any of the special characters which are used in regex expressions (anything in ".^$*+?!\{\}\[\]|()\\"), they are likely to cause problems by being interpreted incorrectly, and may fail to match correctly. You can insert a backslash "\\" in front of them to force regex to interpret them literally (ex. instead of "Panic! at the Disco holding $100 bill" use "Panic\\! at the Disco holding \\$100 bill"). This already includes a find/replace rule to fix that behavior for tags including "\\(" and "\\)" syntax which is common in many booru-style tags and autotagging models (such as in "watercolor \\(artwork\\)").
 
