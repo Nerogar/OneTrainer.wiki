@@ -68,25 +68,18 @@ This tab focuses on image augmentation to help diversify your image set. This te
     * With [multi resolution training](https://github.com/Nerogar/OneTrainer/wiki/Lessons-Learnt-and-Tutorials#multi-resolution-training) (several training resolutions separated by a comma), it will use images from the concept of the same resolution.
     * To prevent image upscaling, you can train at 1024 (target resolution) with images of 512 or 256 that won't get upscaled. Training will be done at 512 or 256. It can help with low quality images.
 
-# Text Augmentation Tab (old)
-<img width="592" alt="textaug" src="https://github.com/user-attachments/assets/cf7b14e6-0823-4f31-a4d4-d5d413255271">
-
-This tab is intended for Tag shuffling. The Keep tag count defines the number of tags starting from the left that won't be shuffled. There can be only one tag delimiter (default comma).
-
 # Text Augmentation Tab
 ![Screenshot 2024-11-09 215015](https://github.com/user-attachments/assets/54955edf-89f2-4087-84a5-c25c59d70db3)
 
 Text augmentations apply changes to the captions associated with each image. A "caption" is the full text associated with each image, as defined in the "Prompt Source" option on the first tab. Each caption is split into "tags" separated by a user-defined **Delimiter**, which is usually a comma. A new variation will be generated for each image on a new epoch, so if you want to take the most advantage of text variation then set up your training with more epochs and less repeats/samples per concept. In general, text variations can help training learn concepts without overfitting to specific groups or sequences of words, and make prompting more flexible. Depending on the model being trained on, it may respond better to "tag-based" captions, or may prefer "natural language" captions. In the latter case, text augmentations may not be as beneficial.
 
-
-Tag Shuffling
+## Tag Shuffling
 
 This text augmentation will randomize the order of the tags within a caption. Words near the start of a caption are generally interpreted as more important, so shuffling can help avoid that effect if not intended. It will also reduce the chance that the concept will become too closely tied to the specific order of the tags in the caption.
 
 **Keep Tag Count** will specify a number of tags to always keep at the front of the caption. If training a LoRA on a specific concept, it's a good idea keep that concept's name (aka the "trigger word") at the front to have the training focus on it more closely.
 
-
-Tag Dropout
+## Tag Dropout
 
 "Tag Dropout" will randomly remove some tags from the caption. This can help the intended concept work better in short prompts without including everything from the training captions, and may prevent it from picking up too strongly on unintended aspects. However if too many tags are dropped, training may be unable to separate concepts as easily or it may form unintended associations.
 
@@ -107,8 +100,7 @@ The "Special Tags" list also allows matching based on regex expressions if **Spe
 
 Note that if anything in the "special list" contains any of the special characters which are used in regex expressions (anything in ".^$*+?!\{\}\[\]|()\\"), they are likely to cause problems by being interpreted incorrectly, and may fail to match correctly. You can insert a backslash "\\" in front of them to force regex to interpret them literally (ex. instead of "Panic! at the Disco holding $100 bill" use "Panic\\! at the Disco holding \\$100 bill"). This already includes a find/replace rule to fix that behavior for tags including "\\(" and "\\)" syntax which is common in many booru-style tags and autotagging models (such as in "watercolor \\(artwork\\)").
 
-
-Randomize Capitalization
+## Randomize Capitalization
 
 This will apply variations to the capitalization of tags within a caption. Each individual tag has a chance of a different variation being applied based on the defined **Probability**. If **Force Lowercase** is enabled, the entire caption will be converted to all lowercase before any other changes are applied (this can also be used on its own without any further capitalization variations).
 
