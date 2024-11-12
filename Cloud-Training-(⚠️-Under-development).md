@@ -1,6 +1,8 @@
-**⚠️ WIP - Not avaible in the master branch and not all behaviours are yet implemented ⚠️** 
+**⚠️ WIP - Not avaible in the master branch  ⚠️** 
 
 This feature allows training on the cloud on Runpod and any remote Linux server.
+
+Disclaimer: Using Runpod has a cost, This feature has been developed, tested and validated by a few contributors. Get used to it before planning a days training.
 
 ![grafik](https://github.com/user-attachments/assets/90ee09bc-438a-4a57-91d7-ff5845bd510d)
 
@@ -79,15 +81,20 @@ Download Samples/Output Model/... : synchronizing options.
 
 Tensorboard access: either activate the Tensorboard TCP channel and you don't need to download the Tensorboards logs or desactivate the TCP tunnel and you have to download the Tensorboard logs. Note, when not using the TCP tunnel, it is recommended to not expose the samples to Tensorboard to avoid download time.
 
-Detach Remote trainer (default off): if selected, the training will keep running on the cloud if you loose the connection to it or close the local One Trainer instance. At the end of training the stop will be stopped. You can synchronize back to the OT by starting again a One trainer instance, it will download the model.
+**Detach Remote trainer** (default off): 
+* if selected, the training will keep running on the cloud if you loose the connection or close the local One Trainer instance. At the end of the training it will behave like you set in the option "action on detach finish" . You can synchronize back to the OT by starting again a One trainer instance, it will download the last logs and so the model if finished.
 
-Note: if you can't start the pod because no GPU is available (message in the console), you can start manually the pod on Runpod without GPU, it will download the model.
+Note: if you can't start the pod because no GPU is available (message in the console), you can start manually the pod on Runpod without GPU, you will be able to connect to it and download the model.
 
-
-
-
+* if not selected, it behaves like a local One Trainer instance, the training is stopped and the pod will keep running. It is more than recommended to download regular backups in this case.
 
 # Limitations and Best usage
+
+Actions on finish/error/detach or not: STOP (safest option).
+
+Detach Remote Trainer: ON if you plan to shut down your PC or local One trainer, have an unstable connection, Windows automatic updates or whatever. OFF if you're confident but then download regular backups.
+
+SSH connection can be slow for uploading images, think at it when using large datasets.
 
 Actually the solution can only perform actions on the remote server. E.g.: Stop, backup now, sample now are working. But editing samples and some training parameters on the fly don't work. It may be implemented in next releases.
 
