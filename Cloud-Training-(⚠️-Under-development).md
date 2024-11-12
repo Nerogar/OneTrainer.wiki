@@ -75,12 +75,16 @@ Same for Runpod but if you do such, we guess what connection parameters are requ
 
 Actions on finish / error : either do nothing, stop or delete the pod. Self explicit.
 
-Detach Remote trainer (default off): if selected, the training will keep running on the cloud if you loose the connection to it or close the local One Trainer instance. At the end of training the stop will be stopped. You can synchronize back to the OT by starting again a One trainer instance, it will download the model.
-
-
 Download Samples/Output Model/... : synchronizing options.
 
 Tensorboard access: either activate the Tensorboard TCP channel and you don't need to download the Tensorboards logs or desactivate the TCP tunnel and you have to download the Tensorboard logs. Note, when not using the TCP tunnel, it is recommended to not expose the samples to Tensorboard to avoid download time.
+
+Detach Remote trainer (default off): if selected, the training will keep running on the cloud if you loose the connection to it or close the local One Trainer instance. At the end of training the stop will be stopped. You can synchronize back to the OT by starting again a One trainer instance, it will download the model.
+
+Note: if you can't start the pod because no GPU is available (message in the console), you can start manually the pod on Runpod without GPU, it will download the model.
+
+
+
 
 
 # Limitations and Best usage
