@@ -26,9 +26,9 @@ First create an API key with Read&Write permissions in your [Runpod user setting
 
 Create a Huggingface token if not already done for using SD3 or Flux. Set it as the Huggingface token.
 
-Create your SSH public and private keys and upload the public key in the [Runpod user settings](https://www.runpod.io/console/user/settings).
+Create your SSH public and private keys (*) and upload the public key in the [Runpod user settings](https://www.runpod.io/console/user/settings).
 
-On Windows you can create these keys with the command `ssh-Keygen` in a Command Prompt or Powershell. They will be placed in "C:\Users\username\ .ssh", open the public key `id_ed25519.pub` (ed25519 is the default protocol, no matter if you use another) in a text editor to get its value, it's a long text chain starting with ssh-protocol anding with a kind of mail address.
+(*) On Windows you can create these keys with the command `ssh-Keygen` in a Command Prompt or Powershell. They will be placed in "C:\Users\username\ .ssh", open the public key `id_ed25519.pub` (ed25519 is the default protocol, no matter if you use another) in a text editor to get its value, it's a long text chain starting with ssh-protocol anding with a kind of mail address.
 <img width="692" alt="ssh public" src="https://github.com/user-attachments/assets/c024511d-d136-4966-afd9-20c3ad188372">
 
 
@@ -44,8 +44,6 @@ Leave hostname and port empty, keep user as default (root).
 Directories: when deploying a pod, the workspace directy is defaulted to /workspace (Volume mount path), so change it only if you changed this value in your pod.
 
 Install OneTrainer: it will install OneTrainer if the /workspace/OneTrainer directory is empty.
-
-Detach Remote trainer (default off): if selected, nothing will get synchronized and you'll need to download the output model manually.
 
 Create Cloud: off
 
@@ -67,9 +65,6 @@ Directories: keep it as default.
 
 Install OneTrainer: on.
 
-Detach Remote trainer (default off): if selected, nothing will get synchronized and you'll need to download the output model locally.
-Create Cloud / Cloud Name / Type : ?
-
 GPU: up to you. First click on the three dots next to it to update the list. Navigate to pods in Runpod and select deploy a pod to see the cost of each GPU.
 
 ## Training on Linux remote server
@@ -78,11 +73,14 @@ Same for Runpod but if you do such, we guess what connection parameters are requ
 
 ## Common options
 
-Actions on finish / error : either stop or delete the pod. Self explicit.
+Actions on finish / error : either do nothing, stop or delete the pod. Self explicit.
+
+Detach Remote trainer (default off): if selected, the training will keep running on the cloud if you loose the connection to it or close the local One Trainer instance. At the end of training the stop will be stopped. You can synchronize back to the OT by starting again a One trainer instance, it will download the model.
+
 
 Download Samples/Output Model/... : synchronizing options.
 
-Tensorboard access: either activate the Tensorboard TCP channel and you don't need to download the Tensorboards logs or desactivate the TCP tunnel and you have to download the Tensorboard logs. Note, when not using the TCP tunnel, it is recommended to not expose the samples to Tensorboard
+Tensorboard access: either activate the Tensorboard TCP channel and you don't need to download the Tensorboards logs or desactivate the TCP tunnel and you have to download the Tensorboard logs. Note, when not using the TCP tunnel, it is recommended to not expose the samples to Tensorboard to avoid download time.
 
 
 # Limitations and Best usage
