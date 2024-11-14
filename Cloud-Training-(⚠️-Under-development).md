@@ -86,7 +86,7 @@ Tensorboard access: either activate the Tensorboard TCP channel and you don't ne
 
 Note: if you can't start the pod because no GPU is available (message in the console), you can start manually the pod on Runpod without GPU, you will be able to connect to it and download the model.
 
-* if not selected, it behaves like a local One Trainer instance, the training is stopped and the pod will keep running. It is more than recommended to download regular backups in this case.
+* if not selected, it behaves like a local One Trainer instance, the training is stopped and the pod will keep running.
 
 # Limitations and Best usage
 
