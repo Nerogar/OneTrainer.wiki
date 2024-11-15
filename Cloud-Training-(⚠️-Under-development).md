@@ -31,6 +31,8 @@ Create a Huggingface token if not already done for using SD3 or Flux. Set it as 
 Create your SSH public and private keys (*) and upload the public key in the [Runpod user settings](https://www.runpod.io/console/user/settings).
 
 (*) On Windows you can create these keys with the command `ssh-Keygen` in a Command Prompt or Powershell. They will be placed in "C:\Users\username\ .ssh", open the public key `id_ed25519.pub` (ed25519 is the default protocol, no matter if you use another) in a text editor to get its value, it's a long text chain starting with ssh-protocol anding with a kind of mail address.
+
+Note as 15/11/24 state of development: Do not change the name nor set a password for the SSH keys (just hit enter when prompted). This may be changed in a future PR.
 <img width="692" alt="ssh public" src="https://github.com/user-attachments/assets/c024511d-d136-4966-afd9-20c3ad188372">
 
 
