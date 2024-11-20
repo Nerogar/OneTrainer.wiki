@@ -5,6 +5,7 @@ As models evolve larger and more complex and larger consumer GPUs become availab
 
 * Backup - This is a backup of all of the internals that OneTrainer utilizes at a period of time. It is intended to be something that you can utilize to restart OneTrainer at this point. Changing certain functions, may require input from Nero or some others to get the exact changes on how to do this. The primary use case for backups is FineTunes with hours and hours of work where you do not want to start from the beginning again if things go different than you want.
 * Save - If you want to test your work during intermediate training steps, then these are the settings you want to focus on.
+* Backup and save are located in the workspace directory.
 
 ## Backup Focused Settings
 * Backup after X Y. This will create a backup after X Epochs/Steps/Second/Minute/Hour/Never/Always. Note that Never and Always are special and will ignore your integer.
@@ -14,7 +15,8 @@ As models evolve larger and more complex and larger consumer GPUs become availab
 * Backup Before Save - This setting ties backup creation to save creation. This can used in conjunction with your other backup settings, or you can use your save settings to control the backup creation.
 
 ## Save Focused Settings
-* Save after X Y. This will create a save after X Epochs/Steps/Second/Minute/Hour/Never/Always. Note that Never and Always are special and will ignore your integer.
+* Save every X Y. This will create a save every X Epochs/Steps/Second/Minute/Hour/Never/Always. Note that Never and Always are special and will ignore your integer.
+* Skip First X: Skip the first X intervals (Epochs/Steps/Second/Minute/Hour). Ex: save every 10  epochs and skip first 100 will start saving after 110 epochs. 
 * Save Filename Prefix. A requested feature to help better sort saves. This will add a prefix to the standard OneTrainer save format.
 
 ## Notes and Comments
