@@ -59,7 +59,7 @@ OneTrainer Default Values Listed. Recommended Values Listed After Default, if ap
 | Growth Rate: inf   | FSDP in use: False                      |
 | Learning rate: 1   |                       |
 
-Prodigy Notes: **Learning Rate should be 1** and must be the same for both text encoders and unet. Otherwise, the lora will do nothing.
+Prodigy Notes: **Learning Rate should be 1** and must be the same for both text encoders and unet. Otherwise, the lora will do nothing. The `Learning Rate Scaler` option should also be left at the default value of `NONE`.
 
 For Safeguard warmup, it might be better to set true for short training, but can be either true/false for longer (epoch=100) training.
 For Bias Correction: sadly this is another settings where the best is really, "it depends, try both " :(
