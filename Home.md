@@ -1,5 +1,5 @@
 # Overview 
-Welcome to the OneTrainer wiki! OneTrainer is a customtkinter-based training application for many diffferent diffusion models.
+Welcome to the OneTrainer wiki! OneTrainer is a customtkinter-based GUI designed to work with various diffusion models, primarily built on top of the [Diffusers](https://github.com/huggingface/diffusers) library.
 * If you need assistance, the best place is the [Discord](https://discord.gg/KwgcQd5scF) 
 * If you have found a bug, problem or a feature request, search for existing issues first before creating an issue: https://github.com/Nerogar/OneTrainer/issues
 
