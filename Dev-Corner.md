@@ -1,0 +1,1 @@
+This page is home to more of the technical aspects of how OneTrainer works. How things work under the hood. This area is heavy on details and is not for everyone.
