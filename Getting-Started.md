@@ -1,1 +1,2 @@
-This is a WIP for starting your first training in OneTrainer.
+[Onboarding Guide for Newcomers](https://github.com/Nerogar/OneTrainer/wiki/Onboarding-Guide-for-Newcomers)
+A simple walkthrough to understand the UI main features, a more integrated getting started guide is coming soon
