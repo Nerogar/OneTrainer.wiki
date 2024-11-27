@@ -41,6 +41,8 @@ Ex of multi resolution values (idea is to step up and down by 64px):
 
 See also [Multi Resolution Training](https://github.com/Nerogar/OneTrainer/wiki/Lessons-Learnt-and-Tutorials#multi-resolution-training) for more information and optionaly use [resolution override](https://github.com/Nerogar/OneTrainer/wiki/Concepts#image-augmentation-tab) on the concepts.
 
+Note: you also can train at a specific resolution like 896x1152 but in that case it supports only one training resolution.
+
 ### Gradient Checkpointing 
 Reduces the memory usage but increase the training time.
 
