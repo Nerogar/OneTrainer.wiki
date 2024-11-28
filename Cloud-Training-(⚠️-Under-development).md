@@ -6,7 +6,7 @@ _git clone https://github.com/dxqbYD/OneTrainer --branch cloud_
 
 _install or ./install.sh_
 
-This feature allows training on the cloud on Runpod and any remote Linux server.
+This feature allows training on the cloud on Runpod and any remote Linux server. Make sure to read the limitations and best usage before using it, it will save you time.
 
 Disclaimer: Using Runpod has a cost. This feature has been developed, tested and technically validated by a few contributors.  Get used to it before planning nights and days training.
 
@@ -98,7 +98,9 @@ Note: if you can't start the pod because no GPU is available (message in the con
 
 # Limitations and Best usage
 
-Actions on finish/error/detach or not: STOP (safest option).
+Use SDP attention, much faster as pod run on Linux.
+
+Actions on finish/error/detach or not: STOP (safest option), saving cost if you plan to continue trainings in the next days as everything is kept in the pod (OT installation, model, datasets and workspaces).
 
 Detach Remote Trainer: ON if you plan to shut down your PC or local One trainer, have an unstable connection, Windows automatic updates or whatever. OFF if you're confident.
 
