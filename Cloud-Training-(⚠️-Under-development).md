@@ -1,5 +1,11 @@
 **⚠️ WIP - Not avaible in the master branch  ⚠️** 
 
+_Installation:_
+
+_git clone https://github.com/dxqbYD/OneTrainer --branch cloud_
+
+_install or ./install.sh_
+
 This feature allows training on the cloud on Runpod and any remote Linux server.
 
 Disclaimer: Using Runpod has a cost. This feature has been developed, tested and technically validated by a few contributors.  Get used to it before planning nights and days training.
