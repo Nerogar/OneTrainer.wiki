@@ -61,7 +61,7 @@ Cloud Name / Type : unused with an existing pod.
 
 GPU: unused.
 
-### Create a new pod pod.
+### Create a new pod.
 
 Leave hostname, port and pod id empty, keep user as default (root).
 
@@ -75,7 +75,7 @@ Directories: keep it as default.
 
 Install OneTrainer: on.
 
-GPU: up to you. First click on the three dots next to it to update the list. Navigate to pods in Runpod and select deploy a pod to see the cost of each GPU.
+GPU: First click on the three dots next to it to update the list. Navigate to pods in Runpod and select deploy a pod to see the characteristics, cost and availability for each GPU. Choose a GPU that fits at least your training needs in terms of RAM and VRAM.
 
 ## Training on Linux remote server
 
