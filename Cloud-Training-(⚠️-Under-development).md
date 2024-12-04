@@ -1,4 +1,4 @@
-**⚠️ WIP - Not avaible in the master branch  ⚠️** 
+**⚠️ WIP - Not available in the master branch  ⚠️** 
 
 _Installation:_
 
