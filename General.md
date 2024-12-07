@@ -13,3 +13,5 @@ In the general tab, you define the directories used by OneTrainer.
 * Validate after: A free text field to input a number for how often you would like to validate.  Units are selected using the accompanying dropdown. 
 * Train device (default - cuda): A free text field for choosing the GPU to train on. Multi-GPU training is not possible, but it is possible to choose which GPU to use (example: cuda:1)
 * Temp device (default - cpu): A free text field for choosing where models will reside when not in use.  The default is CPU memory (RAM). To disable this option, the train device can be used (i.e. cuda).  
+
+[Go Back to Tabs](https://github.com/Nerogar/OneTrainer/wiki/The-Program)
