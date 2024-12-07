@@ -1,5 +1,7 @@
-"Circular Mask Generation" and "Random Rotate and Crop" are mostly intended to train inpainting models. With these settings you can automatically create random circular masks for your images. You can also randomly rotate and crop the images to the masked region.
-
 Aspect Ratio Bucketing makes it possible to train the model on images with different aspect ratios at the same time. All images are resized to roughly match the same total pixel count.
 
 Latent caching will speed up the training by saving intermediate data. If this setting is enabled, some data will be calculated based on your training images and saved to disc.
+
+Clear cache before training - Clears the cache directory before starting to train. Only disable this if you want to continue using the same cached data. Disabling this can lead to errors, if other settings are changed during a restart. 
+
+[Back to Tabs](https://github.com/Nerogar/OneTrainer/wiki/The-Program)
