@@ -27,3 +27,6 @@ Here you define the base model you use for training and the output model you wan
 If all samples are black, try to set the VAE data type to float32 or bfloat16, or use the VAE override to load the fixed VAE.
 
 Note: The presets (top left dropdown: #SD1.5 LoRA, #SD1.5 Embedding, ...) will set up defaults values, you can stick to it, they are working.
+
+[Back to Tabs](https://github.com/Nerogar/OneTrainer/wiki/The-Program)
+
