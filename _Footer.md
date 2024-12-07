@@ -1,1 +1,0 @@
-[Back to Tabs](https://github.com/Nerogar/OneTrainer/wiki/The-Program)
