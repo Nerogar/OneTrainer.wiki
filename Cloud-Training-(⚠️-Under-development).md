@@ -10,11 +10,12 @@ This feature allows training on the cloud on Runpod and any remote Linux server.
 
 Disclaimer: Using Runpod has a cost. This feature has been developed, tested and technically validated by a few contributors.  Get used to it before planning nights and days training.
 
-![grafik](https://github.com/user-attachments/assets/90ee09bc-438a-4a57-91d7-ff5845bd510d)
+
+<img width="1280" alt="CloudBranch" src="https://github.com/user-attachments/assets/47da1ae3-8b28-45d2-8217-f215282914f0" />
 
 
 # Description
-It was already possible to train on a remote server or Runpod with command line interface. With this new tab you can train remotely by using the OneTrainer UI. It's the user friendly option and offers some advantages like saving models and anything you need locally, stop or delete the pod at the end so no need to worry about extra cost if you go out or for sleep.
+It was already possible to train on a remote server or Runpod with command line interface. With this new tab you can train remotely by using the OneTrainer UI. It's the user friendly option and offers some additional advantages like saving models and anything you need locally, stop or delete the pod at the end so no need to worry about extra cost if you go out or for sleep.
 
 You set your training configuration as usual. Define the remote server and options, when hitting "Start Training", it will upload the concepts and training configuration to the remote server. During the training it will download the remote workspace locally so you can view samples, call the Tensorborad, access to backups and saves as you would do like for a local training.
 
@@ -37,6 +38,8 @@ Create a Huggingface token if not already done for using SD3 or Flux. Set it as 
 Create your SSH public and private keys (*) and upload the public key in the [Runpod user settings](https://www.runpod.io/console/user/settings).
 
 (*) On Windows you can create these keys with the command `ssh-Keygen` in a Command Prompt or Powershell. They will be placed in "C:\Users\username\ .ssh", open the public key `id_ed25519.pub` (ed25519 is the default protocol, no matter if you use another) in a text editor to get its value, it's a long text chain starting with ssh-protocol ending with a kind of mail address.
+
+Note: it's using a [template](https://www.runpod.io/console/explore/1a33vbssq9) with OneTrainer already installed in it to save the OneTrainer installation time.
 
 Note as current state of development: Do not change the name nor set a password for the SSH keys (just hit enter when prompted). This may be changed in a future PR.
 <img width="692" alt="ssh public" src="https://github.com/user-attachments/assets/c024511d-d136-4966-afd9-20c3ad188372">
@@ -83,6 +86,12 @@ Same for Runpod but if you do such, we guess what connection parameters are requ
 
 ## Common options
 
+Update OneTrainer: the pod setup use a template with OneTrainer already  installed in it. Activate it to force an update, recommended on, when already up to date, it takes just 50 seconds.
+
+File sync method: NATIVE_SCP or FABRIC_SFTP. In case of doubt choose NATIVE_SCP, much faster on Windows, FABRIC_SFTP is the classic method based on Paramiko/fabrik, slower on Windows.
+
+Jupyter password: the default password for Jupyter access set in the template is "password", better change it to be sure.
+
 Actions on finish / error : either do nothing, stop or delete the pod. Self explicit.
 
 Download Samples/Output Model/... : synchronizing options.
@@ -98,9 +107,11 @@ Note: if you can't start the pod because no GPU is available (message in the con
 
 # Limitations and Best usage
 
-Use SDP attention, much faster as pod run on Linux.
+Use SDP attention, much faster on Linux and as pod run on Linux...
 
 Actions on finish/error/detach or not: STOP (safest option), saving cost if you plan to continue trainings in the next days as everything is kept in the pod (OT installation, model, datasets and workspaces).
+
+**Important note**: if you stop manually the training the pod will keep running. It is intentional: by setting up a new training you realize after a few steps that you forget to change some options for sampling, training, whatever. Stop the training, adapt your settings and start it again. Pod is waiting for you and no need to upload again datasets, download models if no GPU are available anymore.
 
 Detach Remote Trainer: ON if you plan to shut down your PC or local One trainer, have an unstable connection, Windows automatic updates or whatever. OFF if you're confident.
 
