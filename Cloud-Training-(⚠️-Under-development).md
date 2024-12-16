@@ -88,6 +88,8 @@ Same for Runpod but if you do such, we guess what connection parameters are requ
 
 Update OneTrainer: the pod setup use a template with OneTrainer already  installed in it. Activate it to force an update, recommended on, when already up to date, it takes just 50 seconds.
 
+As current state of  development, the OneTrainer directory is set to /workspace/OneTrainer, make sure to set it up to /OneTrainer
+
 File sync method: NATIVE_SCP or FABRIC_SFTP. In case of doubt choose NATIVE_SCP, much faster on Windows, FABRIC_SFTP is the classic method based on Paramiko/fabrik, slower on Windows.
 
 Jupyter password: the default password for Jupyter access set in the template is "password", better change it to be sure.
