@@ -92,7 +92,7 @@ As current state of  development, the OneTrainer directory is set to /workspace/
 
 File sync method: NATIVE_SCP or FABRIC_SFTP. In case of doubt choose NATIVE_SCP, much faster on Windows, FABRIC_SFTP is the classic method based on Paramiko/fabrik, slower on Windows.
 
-Jupyter password: Password for Jupyter access. If you don't set any, there will be no Jupyter access at all.
+Jupyter password: password for Jupyter access. If you leave it empty, Jupyter doesn't start at all.
 
 Actions on finish / error : either do nothing, stop or delete the pod. Self explicit.
 
