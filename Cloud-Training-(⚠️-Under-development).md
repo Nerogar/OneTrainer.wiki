@@ -86,9 +86,8 @@ Same for Runpod but if you do such, we guess what connection parameters are requ
 
 ## Common options
 
-Update OneTrainer: the pod setup use a template with OneTrainer already  installed in it. Activate it to force an update, recommended on, when already up to date, it takes just 50 seconds.
+Install / Update OneTrainer and OneTrainer directory (default "/workspace/OneTrainer"): keep as default. The pod setup use a docker image with OneTrainer already installed in /OneTrainer directory. If a OneTrainer is already installed at /workspace/OneTrainer, for example because you use a shared volume, that one is used. If /workspace/OneTrainer does not exist, the docker image automatically creates a link from /workspace/OneTrainer to /OneTrainer. If there is still nothing at /workspace/OneTrainer when training starts, OneTrainer is installed.
 
-As current state of  development, the OneTrainer directory is set to /workspace/OneTrainer, make sure to set it up to /OneTrainer
 
 File sync method: NATIVE_SCP or FABRIC_SFTP. In case of doubt choose NATIVE_SCP, much faster on Windows, FABRIC_SFTP is the classic method based on Paramiko/fabrik, slower on Windows.
 
