@@ -86,8 +86,7 @@ Same for Runpod but if you do such, we guess what connection parameters are requ
 
 ## Common options
 
-Install / Update OneTrainer and OneTrainer directory (default "/workspace/OneTrainer"): keep as default. The pod setup use a docker image with OneTrainer already installed in /OneTrainer directory. If a OneTrainer is already installed at /workspace/OneTrainer, for example because you use a shared volume, that one is used. If /workspace/OneTrainer does not exist, the docker image automatically creates a link from /workspace/OneTrainer to /OneTrainer. If there is still nothing at /workspace/OneTrainer when training starts, OneTrainer is installed.
-
+Install / Update OneTrainer and OneTrainer directory (/workspace/OneTrainer): keep everything as default. See the note regarding the docker image and the OneTrainer directory for more info.
 
 File sync method: NATIVE_SCP or FABRIC_SFTP. In case of doubt choose NATIVE_SCP, much faster on Windows, FABRIC_SFTP is the classic method based on Paramiko/fabrik, slower on Windows.
 
@@ -129,7 +128,7 @@ Actually the solution can only perform actions on the remote server. E.g.: Stop,
 
 So if you realize you need to change a setting (e.g. sample resolution, training setting), better to stop the training, edit the settings and start it again.
 
-
+Note regarding the docker image and the OneTrainer directory: the pod setup use a docker image with OneTrainer already installed in /OneTrainer directory. If a OneTrainer is already installed at /workspace/OneTrainer, for example because you use a shared volume, that one is used. If /workspace/OneTrainer does not exist, the docker image automatically creates a link from /workspace/OneTrainer to /OneTrainer. If there is nothing at /workspace/OneTrainer when training starts, OneTrainer is installed.
 
 
 
