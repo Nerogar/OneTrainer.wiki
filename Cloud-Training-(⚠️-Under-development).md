@@ -97,7 +97,9 @@ Jupyter password: password for Jupyter access. If you leave it empty, Jupyter do
 
 Actions on finish / error : either do nothing, stop or delete the pod. Self explicit.
 
-Download Samples/Output Model/... : synchronizing options.
+Download Samples/Output Model/Saved Checkpoints... : synchronizing options. Download backups is not recommended but provided as an option.
+
+Delete remote workspace: option to save space on your remote server.
 
 Tensorboard access: either activate the Tensorboard TCP channel and you don't need to download the Tensorboards logs or desactivate the TCP tunnel and you have to download the Tensorboard logs. Note, when not using the TCP tunnel, it is recommended to not expose the samples to Tensorboard to avoid download time.
 
