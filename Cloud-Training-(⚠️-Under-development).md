@@ -39,7 +39,7 @@ Create your SSH public and private keys (*) and upload the public key in the [Ru
 
 (*) On Windows you can create these keys with the command `ssh-Keygen` in a Command Prompt or Powershell. They will be placed in "C:\Users\username\ .ssh", open the public key `id_ed25519.pub` (ed25519 is the default protocol, no matter if you use another) in a text editor to get its value, it's a long text chain starting with ssh-protocol ending with a kind of mail address.
 
-Note: it's using a [template](https://www.runpod.io/console/explore/1a33vbssq9) with OneTrainer already installed in it to save the OneTrainer installation time.
+Note: when using a new pod it will use a [docker image](https://www.runpod.io/console/explore/1a33vbssq9) with OneTrainer already installed to save the OneTrainer installation time.
 
 Note as current state of development: Do not change the name nor set a password for the SSH keys (just hit enter when prompted). This may be changed in a future PR.
 <img width="692" alt="ssh public" src="https://github.com/user-attachments/assets/c024511d-d136-4966-afd9-20c3ad188372">
