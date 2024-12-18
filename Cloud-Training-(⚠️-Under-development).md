@@ -11,7 +11,8 @@ This feature allows training on the cloud on Runpod and any remote Linux server.
 Disclaimer: Using Runpod has a cost. This feature has been developed, tested and technically validated by a few contributors.  Get used to it before planning nights and days training.
 
 
-<img width="1280" alt="CloudBranch" src="https://github.com/user-attachments/assets/47da1ae3-8b28-45d2-8217-f215282914f0" />
+<img width="1276" alt="cloud" src="https://github.com/user-attachments/assets/5f0b3280-efa5-4430-93ba-2ff4477335f4" />
+
 
 
 # Description
@@ -26,6 +27,8 @@ After the training, it will either stop or delete the pod (when using Runpod).
 Every field on this tab has a very descriptive tooltip. This page is made to make it's usage even simpler.
 
 # Usage
+
+Enable the cloud training with the Enabled switch (default OFF).
 
 ## Training on Runpod
 
@@ -58,7 +61,7 @@ Directories: when deploying a pod, the workspace directy is defaulted to /worksp
 
 Install OneTrainer: it will install OneTrainer if the /workspace/OneTrainer directory is empty.
 
-Create Cloud: off
+Create Cloud: unused.
 
 Cloud Name / Type : unused with an existing pod.
 
