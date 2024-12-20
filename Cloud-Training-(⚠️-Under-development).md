@@ -139,7 +139,7 @@ So if you realize you need to change a setting (e.g. sample resolution, training
 Early iterations of new features can require more VRAM than you have on consumer cards. On the other hand, development on rented GPUs can get expensive, even though most of the time the GPU is idle while you are editing python files.
 
 ## Set-up private fork of OneTrainer
-Create a fork on github. Run locally:
+Create an empty repository (not a fork) on github. Run locally:
 ```
 git clone --bare https://github.com/Nerogar/OneTrainer
 cd OneTrainer
