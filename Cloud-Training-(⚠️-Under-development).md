@@ -168,4 +168,5 @@ git remote set-url --push upstream DISABLE
 * When you are ready to push your changes to a public branch, avoid the long commit history created by the commit commands above. One method is to create a patch using `git diff master > diff-file` in your private repo, and `git apply diff-file` it in your public repo branch.
 
 ## Limitations
-If you need pdb `breakpoint()`s, copy the training command displayed after "Start Training" in the local console, and run it on the cloud console
+* If you need pdb `breakpoint()`s, copy the training command displayed after "Start Training" in the local console, and run it on the cloud console
+* when you try to resume a stopped RunPod, it is possible that all GPUs on the machine that you have your storage are occupied. If this is a regular occurrance, you can avoid it by using a network storage volumes. See RunPod website.
