@@ -8,20 +8,36 @@ This section is about other tools/programs that can be useful for training purpo
 
 ### TagGUI
 
-Introduction text
+Tag manager and captioner for image datasets.
 
 * [Github](https://github.com/jhc13/taggui)
 * [Discord Thread](https://discord.com/channels/1102003518203756564/1194558844878209054)
 
-Comments (VRAM consuption, usage tips, ...)
-### JoyCaption
+Features:
 
-Introduction text
+* Keyboard-friendly interface for fast tagging
+* Tag autocomplete based on your own most-used tags
+* Integrated Stable Diffusion token counter
+* Batch tag operations for renaming, deleting, and sorting tags
+* Advanced image list filtering
+* Automatic caption generation with models including CogVLM, LLaVA, moondream, and more
+* Option to load auto-captioning models in 4-bit for reduced VRAM usage
+
+### JoyCaption Alpha Two
+
+Caption tools using Joy Caption.
 
 * [Github (D3voz)](https://github.com/D3voz/joy-caption-alpha-two-gui-mod)
+* [Github (fpgaminer)](https://github.com/fpgaminer/joycaption)
 * [Discord Thread](https://discord.com/channels/1102003518203756564/1291333024356630658)
 
-Comments (VRAM consuption, usage tips, ...)
+Features:
+
+* 4bit model support for lower VRAM (D3voz).
+* Batch processing
+
+Notes:
+* In (D3voz) version prompt options can be edited in gui_updated.py (section EXTRA_OPTIONS_LIST), it updates the UI and the command sent to the model but as Alpha Two is not a general instruction follower, it will not follow prompts outside its training data well. Use this feature with caution.
 
 ## Image Manipulation
 
