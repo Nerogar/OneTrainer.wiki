@@ -51,7 +51,8 @@ Introduction text
 Comments
 
 ### Image Cropper
-Intro
+
+Automatically crops images to the closest aspect ratio from a defined list that fits the subject (face, subject).
 
 * [Github](https://github.com/dioxic/image-cropper)
 * [Discord Thread](https://discord.com/channels/1102003518203756564/1277207050157293618)
