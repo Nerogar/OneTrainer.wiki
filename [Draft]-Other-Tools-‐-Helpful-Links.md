@@ -56,3 +56,20 @@ Automatically crops images to the closest aspect ratio from a defined list that 
 
 * [Github](https://github.com/dioxic/image-cropper)
 * [Discord Thread](https://discord.com/channels/1102003518203756564/1277207050157293618)
+
+## Testing Models
+
+### Master Prompt
+
+Based on A1111 Unprompted extension. It can generate robust and various prompts for SD1.5, SDXL and SDXL Turbo.
+
+* [Discord Link](https://discord.com/channels/1102003518203756564/1196065267797721108)
+* [Civitai](https://civitai.com/models/264781?modelVersionId=374396)
+
+Features:
+
+* Many generation options such as image type (realistic, digital art), resolution, SFW or not, ethnicity, age, gender, ...
+* Can include one or several models (embedding, Lora)
+
+Notes:
+* As it's based on an A1111 extension, it's not supported by all solutions. 
