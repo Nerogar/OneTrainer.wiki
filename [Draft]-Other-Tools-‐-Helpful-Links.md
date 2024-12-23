@@ -38,6 +38,7 @@ Features:
 
 Notes:
 * In (D3voz) version prompt options can be edited in gui_updated.py (section EXTRA_OPTIONS_LIST), it updates the UI and the command sent to the model but as Alpha Two is not a general instruction follower, it will not follow prompts outside its training data well. Use this feature with caution.
+* Do not support webp format (D3voz).
 
 ## Image Manipulation
 
