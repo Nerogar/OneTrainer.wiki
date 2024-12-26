@@ -12,6 +12,7 @@ This section contains various information collected from the Discord server. Tho
 
 
 ### A (personal experience) guide to train SDXL LoRas with One Trainer by [Corleone11](https://www.reddit.com/user/Corleone11/)
+Corleone11: this guide touches on the subject of training realistic LoRas of humans - a concept already known probably all base models of SD. This is a quick tutorial how I go about it creating very good results. I don't have a programming background and I also don't know the ins and outs why I used a certain setting. But through a lot of testing I found out what works and what doesn't - at least for me. :)
 
 [Reddit Link](https://www.reddit.com/r/StableDiffusion/comments/1gvp073/a_personal_experience_guide_to_training_sdxl/)
 
