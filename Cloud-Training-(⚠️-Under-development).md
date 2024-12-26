@@ -120,15 +120,6 @@ Actions on finish/error/detach or not: STOP (safest option), saving cost if you 
 
 Detach Remote Trainer: ON if you plan to shut down your PC or local One trainer, have an unstable connection, Windows automatic updates or whatever. OFF if you're confident.
 
-SSH uploads can be slow on Windows, think at it when using large datasets or custom models. The workarounds are:
-
-* Using a huggingface path as model. The pod will download it automatically directly from huggingface, no upload. This is the default for any preset, see screenshot for FLux.
-
-![model](https://github.com/user-attachments/assets/61844e77-c457-4dc4-bb3b-69ba44b6c3b6)
-
-* If the model is not on huggingface, upload/download the model file manually to the pod (using Jupyter or Filezilla, wget from civitai, ... ) into the correct path in /workspace/remote/... OT will recognize that the file already exists, check the size and date - if the remote file is >= the local date, it'll skip the upload
-* Run OneTrainer inside WSL2. Uploads are fast on linux, including WSL2 on windows
-
 Actually the solution can only perform actions on the remote server. E.g.: Stop, backup now, sample now are working. But editing samples and some training parameters on the fly don't work. It may be implemented in next releases.
 
 So if you realize you need to change a setting (e.g. sample resolution, training setting), better to stop the training, edit the settings and start it again.
