@@ -124,4 +124,10 @@ Actually the solution can only perform actions on the remote server. E.g.: Stop,
 
 So if you realize you need to change a setting (e.g. sample resolution, training setting), better to stop the training, edit the settings and start it again.
 
+For expert users:
+
+You can use paths as in the screenshot now to refer to files and directories that you don't have locally, but only on the cloud. Can be useful when you have trained a LoRA, and now you want to continue it. Or large datasets that you want to download from a third part cloud storage onto RunPod and use, but don't have it locally.
+
+![cloud path](https://github.com/user-attachments/assets/d283c8de-53f9-46db-ae57-9bf401d0014c)
+
 
