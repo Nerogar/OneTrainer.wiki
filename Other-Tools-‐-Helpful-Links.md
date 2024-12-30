@@ -1,6 +1,8 @@
 
 This section is about other tools/programs that can be useful for training purpose. They are not part of One Trainer solution, some were introduced in the [other-tools](https://discord.com/channels/1102003518203756564/1134202924495544541) Discord thread.
 
+Feel free to suggest any others in the [Wiki](https://discord.com/channels/1102003518203756564/1144311654385983538) discussion on Discord.
+
 # Dataset helper
 
 ## Captioning 
