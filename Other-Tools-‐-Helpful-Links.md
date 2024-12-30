@@ -73,6 +73,6 @@ Features:
 Notes:
 * As it's based on an A1111 extension, it's not supported by all solutions. An comfyUI support has been announced but I didn't test it.
 
-# Helpful Links
+
 
 
