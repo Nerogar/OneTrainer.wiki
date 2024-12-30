@@ -11,6 +11,9 @@ Here you can find various pages for guides, info and lessons learned
 * [OneTrainer March 2024 Guide (WIP)](https://github.com/Nerogar/OneTrainer/wiki/OneTrainer-March-2024-Guide)
 A more exhaustive guide on OneTrainer built as a checklist.
 
+# Other tools - Helpful Links
+[Other Tools - Helpful Links](https://github.com/Nerogar/OneTrainer/wiki/Other-Tools-%E2%80%90-Helpful-Links)
+
 # Lessons Learned
 * [Frequently Asked Questions](https://github.com/Nerogar/OneTrainer/wiki/F.A.Q.)
 * [Lessons Learnt and Tutorials](https://github.com/Nerogar/OneTrainer/wiki/Lessons-Learnt-and-Tutorials)
