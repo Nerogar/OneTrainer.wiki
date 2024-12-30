@@ -41,6 +41,10 @@ Notes:
 
 ## Image Manipulation
 
+### [Birme.net](https://www.birme.net/?target_width=512&target_height=512)
+
+Online solution to crop images to a specific resolution.
+
 ### Image Cropper
 
 Automatically crops images to the closest aspect ratio from a defined list that fits the subject (face, subject).
@@ -48,7 +52,11 @@ Automatically crops images to the closest aspect ratio from a defined list that 
 * [Github](https://github.com/dioxic/image-cropper)
 * [Discord Thread](https://discord.com/channels/1102003518203756564/1277207050157293618)
 
-## Testing Models
+## Testing Models - Prompt helper
+
+### [JoyCaption Pre-Alpha ](https://huggingface.co/spaces/fancyfeast/joy-caption-pre-alpha)
+
+Online solution for Joy Caption. Input an image, it will give you a long prompt in natural language. More relevant for Flux, SD3 and beyond
 
 ### Master Prompt
 
@@ -64,3 +72,7 @@ Features:
 
 Notes:
 * As it's based on an A1111 extension, it's not supported by all solutions. An comfyUI support has been announced but I didn't test it.
+
+# Helpful Links
+
+
