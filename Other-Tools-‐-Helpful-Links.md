@@ -52,7 +52,7 @@ Automatically crops images to the closest aspect ratio from a defined list that 
 * [Github](https://github.com/dioxic/image-cropper)
 * [Discord Thread](https://discord.com/channels/1102003518203756564/1277207050157293618)
 
-## Testing Models - Prompt helper
+# Testing Models - Prompt helpers
 
 ### [JoyCaption Pre-Alpha ](https://huggingface.co/spaces/fancyfeast/joy-caption-pre-alpha)
 
