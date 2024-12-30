@@ -1,4 +1,3 @@
-Early draft / WIP.
 
 This section is about other tools/programs that can be useful for training purpose. They are not part of One Trainer solution, some were introduced in the [other-tools](https://discord.com/channels/1102003518203756564/1134202924495544541) Discord thread.
 
@@ -38,17 +37,9 @@ Features:
 
 Notes:
 * In (D3voz) version prompt options can be edited in gui_updated.py (section EXTRA_OPTIONS_LIST), it updates the UI and the command sent to the model but as Alpha Two is not a general instruction follower, it will not follow prompts outside its training data well. Use this feature with caution.
-* Do not support webp format (D3voz).
+* Do not support webp format by default (D3voz) but you can enable it in gui_updated.py (load_images class, image_extensions constant).
 
 ## Image Manipulation
-
-### WebP image converter
-
-Introduction text
-
-* [Discord Thread](https://discord.com/channels/1102003518203756564/1194350140572573776)
-
-Comments
 
 ### Image Cropper
 
@@ -72,4 +63,4 @@ Features:
 * Can include one or several models (embedding, Lora)
 
 Notes:
-* As it's based on an A1111 extension, it's not supported by all solutions. 
+* As it's based on an A1111 extension, it's not supported by all solutions. An comfyUI support has been announced but I didn't test it.
