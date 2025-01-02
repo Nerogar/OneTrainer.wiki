@@ -36,8 +36,6 @@ Choose Type: RUNPOD.
 
 First create an API key with Read&Write permissions in your [Runpod user settings](https://www.runpod.io/console/user/settings).
 
-Create a Huggingface token if not already done for using SD3 or Flux. Set it as the Huggingface token.
-
 Create your SSH public and private keys (*) and upload the public key in the [Runpod user settings](https://www.runpod.io/console/user/settings).
 
 (*) On Windows you can create these keys with the command `ssh-Keygen` in a Command Prompt or Powershell. They will be placed in "C:\Users\username\ .ssh", open the public key `id_ed25519.pub` (ed25519 is the default protocol, no matter if you use another) in a text editor to get its value, it's a long text chain starting with ssh-protocol ending with a kind of mail address.
