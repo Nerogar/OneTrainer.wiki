@@ -8,21 +8,8 @@ Here you define the base model you use for training and the output model you wan
 * Vae Override (default: blank): If you want to use a custom VAE, provide a Hugging Face link or a path to a local file.
 * Model Output destination: default models/lora.safetensors, you can set any other local folder.
 * Output Format (default: safetensors): Here you can choose between the default safetensors and the optional checkpoint format.
-* Data Type: 4 options are available. From the least to most precise they are: float8, bfloat16, float16 and float32. The more precision you use, the more VRAM you will require to load the weights.
+* Data Type: several options are available. The default presets (#SD1.5 LoRA, #SD1.5 Embedding, ...) will set up defaults values, you can stick to it, they are working.
 
 
-
-| DType for | Fine Tune | LoRA | Embedding | Fine Tune VAE | Comment |
-|---|---|---|---|---|---|
-| Output | All | All | All | All | Comment |
-| Weight | All | All | All | All | Comment |
-| Override Text Encoder | float32 | All | Not relevant | Not relevant | Comment |
-| Override Unet | All | All | Not relevant | Not relevant | Comment |
-| Override VAE | float32, bfloat16 | float32, bfloat16 | float32, bfloat16 | float32, bfloat16 | Comment |
-
-
-If all samples are black, try to set the VAE data type to float32 or bfloat16, or use the VAE override to load the fixed VAE.
-
-Note: The presets (#SD1.5 LoRA, #SD1.5 Embedding, ...) will set up defaults values, you can stick to it, they are working.
 
 
