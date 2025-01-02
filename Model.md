@@ -8,21 +8,16 @@ Here you define the base model you use for training and the output model you wan
 *Output Format (default:safetensors): Here you can choose between the default safetensors and the optional checkpoint format.
 *Data Type: 4 options are available. From the least to most precise they are: float8, bfloat16, float16 and float32. The more precision you use, the more VRAM you will require to load the weights.
 
-{| class="wikitable"
-|+ Recommended Values for DType usage (To be checked, work in progress)
-|-
-! DType for !! Fine Tune !! LoRA || Embedding || Fine Tune VAE || Comment
-|-
-| Output || All || All || All || All || Comment
-|-
-| Weight || All || All || All || All || Comment
-|-
-| Override Text Encoder || float32 || All || Not relevant || Not relevant || Comment
-|-
-| Override Unet || All || All || Not relevant || Not relevant || Comment
-|-
-| Override VAE || float32, bfloat16 || float32, bfloat16 || float32, bfloat16 || float32, bfloat16 || Comment
-|}
+
+
+| DType for | Fine Tune | LoRA | Embedding | Fine Tune VAE | Comment |
+|---|---|---|---|---|---|
+| Output | All | All | All | All | Comment |
+| Weight | All | All | All | All | Comment |
+| Override Text Encoder | float32 | All | Not relevant | Not relevant | Comment |
+| Override Unet | All | All | Not relevant | Not relevant | Comment |
+| Override VAE | float32, bfloat16 | float32, bfloat16 | float32, bfloat16 | float32, bfloat16 | Comment |
+
 
 If all samples are black, try to set the VAE data type to float32 or bfloat16, or use the VAE override to load the fixed VAE.
 
