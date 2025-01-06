@@ -5,8 +5,8 @@ In the general tab, you define the directories used by OneTrainer.
 * Workspace Directory (default - workspace/run): required, this directory will contain the samples generated during a training, the training settings, the backups and tensorboard logs. You can use a single folder or create a folder per project. The second option might be useful if you work on several projects/tries.
 * Cache Directory (default - workspace-cache/run): required, used during runtime to store your cached images and text.
 * Continue from last backup (default - off): when enabled it will use the last backup from the selected workspace.
-* Debug Mode (default - off): switch to debug mode. This will provide you with data and images of what OneTrainer is doing including the images (predicted vs actual) of the training step
-* Debug Directory (default - debug): optional, only required if you switch on the Debug mode. Note you can manually enable and disable the debug mode during training
+* Debug Mode (default - off): switch to debug mode. This will provide you with data and images of what OneTrainer is doing including the images (predicted vs actual) of the training step. Note you can manually enable and disable the debug mode during training.
+* Debug Directory (default - debug): optional, only required if you switch on the Debug mode. 
 * Tensorboard (default - on): Whether to start Tensorboard when training is started. Tensorboard is used to see statistics of your training runs.  All Tensorbaord runs in a current workspace will be available for viewing.
 * Expose Tensorboard (default - off): This will move Tensorboard from the localhost to be exposed to the rest of the network.
 * Validation (default - off): This will enable validation steps and add a card in the tensorboard if you are using it
