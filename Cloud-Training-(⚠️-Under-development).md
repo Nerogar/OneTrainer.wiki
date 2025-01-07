@@ -29,6 +29,9 @@ Every field on this tab has a very descriptive tooltip. This page is made to mak
 # Usage
 
 Enable the cloud training with the Enabled switch (default OFF).
+Make sure the "Train Device" on tab "general" is set to "cuda":
+![image](https://github.com/user-attachments/assets/be926d2c-78f7-4462-937f-d62b076c16f3)
+
 
 ## Training on Runpod
 
