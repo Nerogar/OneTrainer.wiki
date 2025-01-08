@@ -13,6 +13,6 @@ This page lets you dig into the various tabs of OneTrainer
 > * [Backup and Saving](https://github.com/Nerogar/OneTrainer/wiki/Backup-and-Save)
 > * [Tools](https://github.com/Nerogar/OneTrainer/wiki/Tools)
 > * [Additional Embeddings](https://github.com/Nerogar/OneTrainer/wiki/Additional-Embeddings)
-> * [Embedding](https://github.com/Nerogar/OneTrainer/wiki/Embedding)
 > * [Cloud](https://github.com/Nerogar/OneTrainer/wiki/Cloud-Training)
+> * [Embedding](https://github.com/Nerogar/OneTrainer/wiki/Embedding)
 > * [LoRA](https://github.com/Nerogar/OneTrainer/wiki/LoRA)
