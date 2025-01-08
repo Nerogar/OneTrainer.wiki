@@ -1,11 +1,7 @@
 
 This feature allows training on the cloud on Runpod and any remote Linux server. Make sure to read the limitations and best usage before using it, it will save you time.
 
-Disclaimer: Using Runpod has a cost. This feature has been developed, tested and technically validated by a few contributors.  Get used to it before planning nights and days training.
-
-
 <img width="1276" alt="cloud" src="https://github.com/user-attachments/assets/5f0b3280-efa5-4430-93ba-2ff4477335f4" />
-
 
 
 # Description
