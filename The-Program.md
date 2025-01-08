@@ -14,4 +14,5 @@ This page lets you dig into the various tabs of OneTrainer
 > * [Tools](https://github.com/Nerogar/OneTrainer/wiki/Tools)
 > * [Additional Embeddings](https://github.com/Nerogar/OneTrainer/wiki/Additional-Embeddings)
 > * [Embedding](https://github.com/Nerogar/OneTrainer/wiki/Embedding)
+> * [Cloud](https://github.com/Nerogar/OneTrainer/wiki/Cloud-Training)
 > * [LoRA](https://github.com/Nerogar/OneTrainer/wiki/LoRA)
