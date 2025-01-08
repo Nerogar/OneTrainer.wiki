@@ -1,10 +1,3 @@
-**⚠️ WIP - Not available in the master branch  ⚠️** 
-
-_Installation:_
-
-_git clone https://github.com/dxqbYD/OneTrainer --branch cloud_
-
-_install or ./install.sh_
 
 This feature allows training on the cloud on Runpod and any remote Linux server. Make sure to read the limitations and best usage before using it, it will save you time.
 
@@ -105,7 +98,7 @@ Delete remote workspace: option to save space on your remote server.
 Tensorboard access: either activate the Tensorboard TCP channel and you don't need to download the Tensorboards logs or desactivate the TCP tunnel and you have to download the Tensorboard logs. Note, when not using the TCP tunnel, it is recommended to not expose the samples to Tensorboard to avoid download time.
 
 **Detach Remote trainer** (default off): 
-* If selected, the training will keep running on the cloud if you loose the connection or close the local One Trainer instance. At the end of the training it will behave like you set in the option "action on detach finish" . You can synchronize back to the OT by starting again a One trainer instance, it will download the last logs and so the model if finished.
+* If selected, the training will keep running on the cloud if you loose the connection or close the local One Trainer instance. At the end of the training it will behave like you set in the option "action on detach finish" . You can synchronize back with the button "reattach now", it will download the latest logs and the model if finished.
 
 Note: if you can't start the pod because no GPU is available (message in the console), you can start manually the pod on Runpod without GPU, you will be able to connect to it and download the model.
 
