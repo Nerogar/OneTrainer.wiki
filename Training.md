@@ -90,11 +90,9 @@ This scheduler decay fast as the beguinning, slower at the end.
 
 * Cosine with hard restarts
 
-* REX: reverse exponential learning rate decay starting from the initial learning rate and ending at 0. Don't set any learning rate warmup step when using it.
+* REX: reverse exponential learning rate decay starting from the initial learning rate and ending at 0. Also known as the "brute", can perform very fast training in some cases. Don't set any learning rate warmup step when using it.
 
 <img width="233" alt="REX" src="https://github.com/Nerogar/OneTrainer/assets/129741936/6c6d1ed9-4983-4dd4-aaea-44ae64a279ff">
-
-[Rex usage sample](https://github.com/Nerogar/OneTrainer/wiki/Lessons-Learnt-and-Tutorials#rex-scheduler-usage-by-hypopo) This sample give some tips to use REX for fast training but you can use this sceduler like any other decaying scheduler (linear or cosine).
 
 * Custom Scheduler 
 
