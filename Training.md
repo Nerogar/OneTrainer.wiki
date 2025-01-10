@@ -109,6 +109,11 @@ Internally, this sets the mixed precision data type when doing the forward pass 
 * Batch size: number of images sent to the GPU for processing.
 * Accumulation steps: multiplier of the batch size. Ex: if you want a batch of 16 but are limited to batch 4, set the accumulation step to 4.
 
+### Attention
+A mechanism that has a big effect on speed and memory consumption.
+* Windows: prefer XFORMERS
+* Linux: prefer SDP
+
 ### EMA (Exponential Moving Average)
 A moving average is a statistical tool to determine the direction of a trend. Exponential Moving Average is a type of Moving Average, which applies more weight to the most recent data points than those which happened in past.
 
