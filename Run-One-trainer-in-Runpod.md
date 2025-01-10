@@ -1,5 +1,7 @@
 With Runpod you set up a virtual instance on the cloud. One advantage is to benefit of a large GPU at a reasonable cost, second as it's running on the cloud you can do anyother activity on your local machine during a training.
 
+Note: the [cloud training](https://github.com/Nerogar/OneTrainer/wiki/Cloud-Training) has been released in January 2025 and you may consider this solution instead.
+
 1. Deploy a pod.
 1. Install OneTrainer
 1. Copy your dataset, model and config. Edit the config.
