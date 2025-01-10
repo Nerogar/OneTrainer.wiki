@@ -68,16 +68,9 @@ Fine Tuning with CPU Offloading on requires an optimizer that supports Fused Bac
 [Reddit publication](https://www.reddit.com/r/StableDiffusion/comments/1gi2w2e/onetrainer_now_supports_efficient_ram_offloading/) on this feature, technical name is RAM offloading if you search more info on the Discord server. Tech info is on [Github](https://github.com/Nerogar/OneTrainer/blob/master/docs/RamOffloading.md).
 
 ### Optimizer
-This section is in work in progress, you can make any suggestions to improve it in the [Discord discussion](https://discord.com/channels/1102003518203756564/1144311654385983538).
-An optimizer will slightly adapt the learning rate at runtime. They come with their default settings, by clicking on the 3 dots on the right you can adjust them.
-* ADAMW: One of the most used.
-* PRODIGY: A special one that determines itself the appropriate LR. When using it set a Learning Rate to 1 everywhere and use either Cosine or Constant scheduler.
 
-Use a small batch size with it (around 4), works good with large dataset (>30 pics or even more).
+Refer to this page [here](https://github.com/Nerogar/OneTrainer/wiki/Optimizers)
 
-Note also that the samples will change after 40-80 epochs, not before, so stay patient.
-* ADAFACTOR: paper: [Adaptive Learning Rates with Sublinear Memory Cost](https://arxiv.org/abs/1804.04235). This optimizer internally adjusts the learning rate depending on the scale_parameter, relative_step and warmup_init options
-With a constant scheduler, LR 1e-4, 1e-5, 3e-05... tested with batch 1 to 5, raising the accumulation steps didn't influence much.
 
 ### Learning Rate Scheduler
 The scheduler method will caluculate the learning progression based on the initial learning rate value (set in the Learning Rate field).
