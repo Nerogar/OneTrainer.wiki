@@ -82,7 +82,7 @@ Note: their are several learning rate fields in addition to the base learning ra
 
 * Cosine
 
-This scheduler decay very fast, better to use with large dataset and small batch or increase the epochs.
+This scheduler decay fast as the beguinning, slower at the end.
 
 <img width="233" alt="cosine" src="https://github.com/Nerogar/OneTrainer/assets/129741936/1dbcd622-5964-4421-b9e8-4270554d8ed6">
 
