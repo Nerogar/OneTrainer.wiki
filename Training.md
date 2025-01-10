@@ -96,6 +96,8 @@ This scheduler decay fast as the beguinning, slower at the end.
 
 [Rex usage sample](https://github.com/Nerogar/OneTrainer/wiki/Lessons-Learnt-and-Tutorials#rex-scheduler-usage-by-hypopo) This sample give some tips to use REX for fast training but you can use this sceduler like any other decaying scheduler (linear or cosine).
 
+* Custom Scheduler 
+
 Custom Schedule Information can be found here: https://github.com/Nerogar/OneTrainer/wiki/Custom-Scheduler
 
 ### Train Data Type
