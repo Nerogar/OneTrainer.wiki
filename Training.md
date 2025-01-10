@@ -30,10 +30,9 @@ _Unmasked Weight_: The weighted loss value during unmasked training of the area 
 _Normalize Masked Area Loss_: a toggle (on/off), should be used when the masked area is very large (example: jewelry). For smaller size masks, this will increase the smooth loss, which is likely unwanted. For example, runs with this on have made the smooth loss go from .06 to .12 with masks that are less than 50% of the image.
 
 ## Main settings
-The most important settings are the Learning Rate, Scheduler Optimizer.
-Then come the epochs, batch size and accumulation steps.
+The most important settings you'll want to adapt are the Learning Rate, Scheduler and Optimizer. Then come the epochs, batch size and accumulation steps. Others can be kept by default as a beguinning.
 
-Finaly the training resolution set by defaut depending on the based model. You can train multiple resolutions at the same time by specifying a comma separated list of numbers in the resolution field. Each step will train on a randomly selected resolution from the list. It has been noticed that multi resolution training can greatly improve the model quality.
+The training resolution is set by defaut depending on the based model. You can train multiple resolutions at the same time by specifying a comma separated list of numbers in the resolution field. Each step will train on a randomly selected resolution from the list. It has been noticed that multi resolution training can greatly improve the model quality.
 
 Ex of multi resolution values (idea is to step up and down by 64px):
 * SD1.5: 384,448,512,576,640 
