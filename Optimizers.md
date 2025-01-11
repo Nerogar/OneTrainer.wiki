@@ -14,6 +14,7 @@ There are three important notes about the optimizers.
 * Adagrad - Adaptive Gradient Algorithm
 * ADAM - Adaptive Moment Estimation
 * ADAMW - Adaptive Moment Estimation with weight decay
+* ADOPT - This optimizer claims to work better than ADAMW for low batch sizes on diffusion models
 * LAMB -  Layer-wise Adaptive Moments optimizer for Batch training
 * LARS - Layer-wise Adaptive Rate Scaling
 * LION - Linear Integration Of Neurons
