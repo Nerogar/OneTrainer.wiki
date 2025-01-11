@@ -5,7 +5,7 @@ This feature allows training on the cloud on Runpod and any remote Linux server.
 
 
 # Description
-It was already possible to train on a remote server or Runpod with command line interface. With this new tab you can train remotely by using the OneTrainer UI. It's the user friendly option and offers some additional advantages like saving models and anything you need locally, stop or delete the pod at the end so no need to worry about extra cost if you go out or for sleep.
+It was already possible to train on a remote server or Runpod with command line interface. With this new tab you can train remotely by using the OneTrainer UI on your own PC. It's the user friendly option and offers some additional advantages like saving models and anything you need locally, stop or delete the pod at the end so no need to worry about extra cost if you go out or for sleep.
 
 You set your training configuration as usual. Define the remote server and options, when hitting "Start Training", it will upload the concepts and training configuration to the remote server. During the training it will download the remote workspace locally so you can view samples, call the Tensorborad, access to backups and saves as you would do like for a local training.
 
