@@ -20,3 +20,17 @@
 >> [Optimizers](https://github.com/Nerogar/OneTrainer/wiki/Optimizers)
 
 >> [Custom Scheduler](https://github.com/Nerogar/OneTrainer/wiki/Custom-Scheduler)
+
+> [Sampling](https://github.com/Nerogar/OneTrainer/wiki/Sampling)
+
+> [Backup and Saving](https://github.com/Nerogar/OneTrainer/wiki/Backup-and-Save)
+
+> [Tools](https://github.com/Nerogar/OneTrainer/wiki/Tools)
+
+> [Additional Embeddings](https://github.com/Nerogar/OneTrainer/wiki/Additional-Embeddings)
+
+> [cloud training](https://github.com/Nerogar/OneTrainer/wiki/Cloud-Training)
+
+> [Embedding](https://github.com/Nerogar/OneTrainer/wiki/Embedding)
+
+> [Lora](https://github.com/Nerogar/OneTrainer/wiki/LoRA)
