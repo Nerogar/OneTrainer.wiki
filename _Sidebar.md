@@ -45,5 +45,18 @@
 
 > [Lessons Learnt](https://github.com/Nerogar/OneTrainer/wiki/Info,-Guides-and-Lessons-Learned#lessons-learned)
 
-## Dev Corner
+## For Developers
 [Dev Corner](https://github.com/Nerogar/OneTrainer/wiki/Info,-Guides-and-Lessons-Learned#lessons-learned)
+> [Developing on Clouds](https://github.com/Nerogar/OneTrainer/wiki/Developing-on-Clouds)
+
+> [Quick Start for Developers](https://github.com/Nerogar/OneTrainer/blob/master/docs/QuickStartGuide.md)
+
+> [CLI Training](https://github.com/Nerogar/OneTrainer/blob/master/docs/CliTraining.md)
+
+> [Docker Image](https://github.com/Nerogar/OneTrainer/blob/master/docs/DockerImage.md)
+
+> [Embedding Training](https://github.com/Nerogar/OneTrainer/blob/master/docs/EmbeddingTraining.md)
+
+> [Project Structure](https://github.com/Nerogar/OneTrainer/blob/master/docs/ProjectStructure.md)
+
+> [RAM Offloading](https://github.com/Nerogar/OneTrainer/blob/master/docs/RamOffloading.md)
