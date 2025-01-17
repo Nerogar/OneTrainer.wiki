@@ -5,13 +5,12 @@ Here you can find various pages for guides, info and lessons learned
 * Caption tokens limit: actually, most of them are limited to 77 tokens (75 without start and end tokens) because of clip. The only exceptions are:
 pixart (alpha/sigma): 120, sana: 300. May change in the future.
 * Info on Flux (https://github.com/Nerogar/OneTrainer/wiki/Flux)
-* [Run One trainer on Runpod](https://github.com/Nerogar/OneTrainer/wiki/Run-One-trainer-in-Runpod), still relevant but consider the [Cloud Training](https://github.com/Nerogar/OneTrainer/wiki/Cloud-Training) instead. Running on Runpod is now built-in and offers many advantages.
-* [Developing on Clouds](https://github.com/Nerogar/OneTrainer/wiki/Developing-on-Clouds)
 * [Common Mistakes Coming From Kohya](https://github.com/Nerogar/OneTrainer/wiki/Common-Mistakes-Coming-From-Kohya) If you're failing to get similar results that you could get in Kohya.
 
 # Guides
 * [OneTrainer March 2024 Guide (WIP)](https://github.com/Nerogar/OneTrainer/wiki/OneTrainer-March-2024-Guide)
 A more exhaustive guide on OneTrainer built as a checklist.
+* [Run One trainer on Runpod](https://github.com/Nerogar/OneTrainer/wiki/Run-One-trainer-in-Runpod), still relevant but consider the [Cloud Training](https://github.com/Nerogar/OneTrainer/wiki/Cloud-Training) instead. Running on Runpod is now built-in and offers many advantages.
 
 # Other tools - Helpful Links
 [Other Tools - Helpful Links](https://github.com/Nerogar/OneTrainer/wiki/Other-Tools-%E2%80%90-Helpful-Links)
