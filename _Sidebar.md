@@ -30,7 +30,7 @@
 
 > [Additional Embeddings](https://github.com/Nerogar/OneTrainer/wiki/Additional-Embeddings)
 
-> [cloud training](https://github.com/Nerogar/OneTrainer/wiki/Cloud-Training)
+> [Cloud](https://github.com/Nerogar/OneTrainer/wiki/Cloud-Training)
 
 > [Embedding](https://github.com/Nerogar/OneTrainer/wiki/Embedding)
 
