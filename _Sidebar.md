@@ -1,13 +1,13 @@
 ## Overview
-* [Home](https://github.com/Nerogar/OneTrainer/wiki)
-> * [Overview](https://github.com/Nerogar/OneTrainer/wiki#overview)
+[Home](https://github.com/Nerogar/OneTrainer/wiki)
+> [Overview](https://github.com/Nerogar/OneTrainer/wiki#overview)
 
-> * [Learning](https://github.com/Nerogar/OneTrainer/wiki#learning)
+> [Learning](https://github.com/Nerogar/OneTrainer/wiki#learning)
 
-## Learning
+## Training
 [Getting Started](https://github.com/Nerogar/OneTrainer/wiki/Getting-Started)
 
-[The Program](https://github.com/Nerogar/OneTrainer/wiki/The-Program)
+[The Application](https://github.com/Nerogar/OneTrainer/wiki/The-Program)
 > [General](https://github.com/Nerogar/OneTrainer/wiki/General)
 
 > [Model](https://github.com/Nerogar/OneTrainer/wiki/Model)
