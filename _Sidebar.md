@@ -34,3 +34,16 @@
 > [Embedding](https://github.com/Nerogar/OneTrainer/wiki/Embedding)
 
 > [Lora](https://github.com/Nerogar/OneTrainer/wiki/LoRA)
+
+## More info
+[Infos, Guides and Lessons Learnt](https://github.com/Nerogar/OneTrainer/wiki/Info,-Guides-and-Lessons-Learned)
+> [Info](https://github.com/Nerogar/OneTrainer/wiki/Info,-Guides-and-Lessons-Learned#info)
+
+> [Guides](https://github.com/Nerogar/OneTrainer/wiki/Info,-Guides-and-Lessons-Learned#guides)
+
+> [Other Tools - Helpful Links](https://github.com/Nerogar/OneTrainer/wiki/Info,-Guides-and-Lessons-Learned#other-tools---helpful-links)
+
+> [Lessons Learnt](https://github.com/Nerogar/OneTrainer/wiki/Info,-Guides-and-Lessons-Learned#lessons-learned)
+
+## Dev Corner
+[Dev Corner](https://github.com/Nerogar/OneTrainer/wiki/Info,-Guides-and-Lessons-Learned#lessons-learned)
