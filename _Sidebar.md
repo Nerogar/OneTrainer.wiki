@@ -7,12 +7,12 @@
 ## Training
 [Getting Started](https://github.com/Nerogar/OneTrainer/wiki/Getting-Started)
 
-[The Application](https://github.com/Nerogar/OneTrainer/wiki/The-Program)
+[The Program - Tab Explanation](https://github.com/Nerogar/OneTrainer/wiki/The-Program)
 > [General](https://github.com/Nerogar/OneTrainer/wiki/General)
 
 > [Model](https://github.com/Nerogar/OneTrainer/wiki/Model)
 
->[Data](https://github.com/Nerogar/OneTrainer/wiki/Data)
+> [Data](https://github.com/Nerogar/OneTrainer/wiki/Data)
 
 > [Concepts](https://github.com/Nerogar/OneTrainer/wiki/Concepts)
 
