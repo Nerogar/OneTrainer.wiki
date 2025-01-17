@@ -1,3 +1,4 @@
+## Overview
 [Home](https://github.com/Nerogar/OneTrainer/wiki)
 > [Overview](https://github.com/Nerogar/OneTrainer/wiki#overview)
 
@@ -51,7 +52,7 @@
 
 >> [Frequently Asked Questions](https://github.com/Nerogar/OneTrainer/wiki/F.A.Q.)
 
->> [Lessons Learnt and Tutorial](https://github.com/Nerogar/OneTrainer/wiki/Lessons-Learnt-and-Tutorials)
+>> [Lessons Learnt and Tutorials](https://github.com/Nerogar/OneTrainer/wiki/Lessons-Learnt-and-Tutorials)
 
 ## For Developers
 [Dev Corner](https://github.com/Nerogar/OneTrainer/wiki/Info,-Guides-and-Lessons-Learned#lessons-learned)
