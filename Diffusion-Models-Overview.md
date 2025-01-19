@@ -41,13 +41,12 @@ SDXL is trained at higher resolutions, typically 1024x1024.
 
 ### Tokenization and Max Tokens
 
-* Uses two CLIP text encoders (OpenCLIP-H with 1024 dim)
+* Uses two CLIP text encoders (CLIP ViT-L & OpenCLIP ViT-bigG)
 * Max tokens: 75 again in OneTrainer
 
 ### VAE Resolution and Compression
 
 * VAE latent space: 128x128 (improved over SD1.5)
-* Number of channels: Not specified in the given sources
 
 
 Paper: https://arxiv.org/pdf/2307.01952
