@@ -69,3 +69,5 @@
 > [Project Structure](https://github.com/Nerogar/OneTrainer/blob/master/docs/ProjectStructure.md)
 
 > [RAM Offloading](https://github.com/Nerogar/OneTrainer/blob/master/docs/RamOffloading.md)
+
+> [Diffusion Models Overview](https://github.com/Nerogar/OneTrainer/wiki/Diffusion-Models-Overview)
