@@ -1,5 +1,5 @@
 # Model-Specific Technical Information for Diffusion Models in OneTrainer
-This wiki page provides detailed technical information about the diffusion models supported by OneTrainer, specifically focusing on SD1.5, SDXL, and Flux. The information is tailored for advanced users and developers working with these models.
+This wiki page provides detailed technical information about the diffusion models supported by OneTrainer, specifically focusing on SD1.5, SDXL, and Flux. The information is tailored for quite advanced users.
 
 ## SD1.5
 
@@ -23,13 +23,13 @@ down_blocks.1.attentions.0,down_blocks.1.attentions.1,down_blocks.2.attentions.0
 
 The complete set of blocks for SD1.5 includes can be referenced [here](https://raw.githubusercontent.com/ratwithacompiler/diffusers_stablediff_conversion/refs/heads/main/convert_diffusers_to_sd.py) or [here](https://gist.github.com/jachiam/8a5c0b607e38fcc585168b90c686eb05)
 
-VAE Resolution and Compression
+VAE Compression
 
-* VAE latent space: 64x64
+* Compression factor: 8x8 (8 times per dimension)
+* VAE trained on 256px x 256px resolution
 * Number of channels: 4
 
-Paper: https://arxiv.org/pdf/2112.10752 
-
+Paper: https://arxiv.org/pdf/2112.10752
 
 ## Stable Diffusion XL (SDXL)
 
@@ -37,20 +37,20 @@ Paper: https://arxiv.org/pdf/2112.10752
 SDXL uses an enhanced UNet architecture, significantly larger than SD1.5.
 
 ### Training Resolution
-SDXL is trained at higher resolutions, typically 1024x1024.
+SDXL is trained at higher resolutions, effectively 1024x1024.
 
 ### Tokenization and Max Tokens
 
 * Uses two CLIP text encoders (CLIP ViT-L & OpenCLIP ViT-bigG)
 * Max tokens: 75 again in OneTrainer
 
-### VAE Resolution and Compression
+### VAE Compression
 
-* VAE latent space: 128x128 (improved over SD1.5)
-
+* Compression factor: 8x8 (8 times per dimension)
+* VAE trained on 256px x 256px resolution
+* Uses the same VAE model as SD1.5, but trained with larger batch size and EMA enabled
 
 Paper: https://arxiv.org/pdf/2307.01952
-
 
 ## FLUX
 
