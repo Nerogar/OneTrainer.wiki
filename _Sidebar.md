@@ -55,7 +55,7 @@
 >> [Lessons Learnt and Tutorials](https://github.com/Nerogar/OneTrainer/wiki/Lessons-Learnt-and-Tutorials)
 
 ## For Developers
-[Dev Corner](https://github.com/Nerogar/OneTrainer/wiki/Info,-Guides-and-Lessons-Learned#lessons-learned)
+[Dev Corner](https://github.com/Nerogar/OneTrainer/wiki/Dev-Corner)
 > [Developing on Clouds](https://github.com/Nerogar/OneTrainer/wiki/Developing-on-Clouds)
 
 > [Quick Start for Developers](https://github.com/Nerogar/OneTrainer/blob/master/docs/QuickStartGuide.md)
