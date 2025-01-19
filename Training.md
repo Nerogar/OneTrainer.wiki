@@ -1,5 +1,5 @@
 ### Sections
-Note a tooltip is available for each parameter.
+Note screenshot may not be up to date as OT receive continuous enhancements, a tooltip is available for each parameter.
 
 <img width="1272" alt="training" src="https://github.com/Nerogar/OneTrainer/assets/129741936/972e8598-38f5-4eb4-b6e4-ffac0cfd03ae">
 
