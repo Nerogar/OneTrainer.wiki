@@ -33,7 +33,7 @@ Paper: https://arxiv.org/pdf/2112.10752
 
 ## Stable Diffusion XL (SDXL)
 
-###Base Architecture
+### Base Architecture
 SDXL uses an enhanced UNet architecture, significantly larger than SD1.5.
 
 ### Training Resolution
