@@ -30,7 +30,7 @@ _Unmasked Weight_: The weighted loss value during unmasked training of the area 
 _Normalize Masked Area Loss_: a toggle (on/off), should be used when the masked area is very large (example: jewelry). For smaller size masks, this will increase the smooth loss, which is likely unwanted. For example, runs with this on have made the smooth loss go from .06 to .12 with masks that are less than 50% of the image.
 
 ## Main settings
-The most important settings you'll want to adapt are the Learning Rate, Scheduler and Optimizer. Then come the epochs, batch size and accumulation steps. Others can be kept by default as a beguinning.
+The most important settings you'll want to adapt are the Learning Rate, Learning Rate Min Factor, Scheduler and Optimizer. Then come the epochs, batch size and accumulation steps. Others can be kept by default as a beguinning.
 
 The training resolution is set by defaut depending on the based model. You can train multiple resolutions at the same time by specifying a comma separated list of numbers in the resolution field. Each step will train on a randomly selected resolution from the list. It has been noticed that multi resolution training can greatly improve the model quality.
 
@@ -73,6 +73,12 @@ Refer to this page [here](https://github.com/Nerogar/OneTrainer/wiki/Optimizers)
 
 ### Learning Rate Scheduler
 The scheduler method will caluculate the learning progression based on the initial learning rate value (set in the Learning Rate field).
+
+The Learning Rate Min Factor determines the value of the final learning  rate. Ex: if set to 0.1 the final LR will be 10% of the initial LR, when set to 0 it doesn't change anything on the calculated LR.
+
+Ex with Cosine: Blue curve is with Learning Rate Min Factor = 0, red is with Learning Rate Min Factor = 0.3.
+
+![LRminFactor1](https://github.com/user-attachments/assets/e994d512-19a6-4119-b451-9bdafb673dda)
 
 Note: their are several learning rate fields in addition to the base learning rate (simply called Learning Rate). These are for the text encoder(s), Unet and embeddings (for additional embeddings),if they are empty they will use the base LR, if set they will overwrite the base LR value.
 
