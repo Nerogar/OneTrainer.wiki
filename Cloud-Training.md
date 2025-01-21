@@ -83,6 +83,8 @@ Install / Update OneTrainer (ON) and OneTrainer directory (/workspace/OneTrainer
 
 File sync method: NATIVE_SCP or FABRIC_SFTP. In case of doubt choose NATIVE_SCP, much faster on Windows, FABRIC_SFTP is the classic method based on Paramiko/fabrik, slower on Windows.
 
+Min Download (default 0): defines what should be the minimum download speed in Mbps for a pod, change it between 1000 and 5000 to prevent download timeout exception. More relevant for community cloud.
+
 Jupyter password: password for Jupyter access. If you leave it empty, Jupyter doesn't start at all.
 
 Actions on finish / error : either do nothing, stop or delete the pod. Self explicit.
