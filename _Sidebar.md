@@ -38,7 +38,7 @@
 
 ## More info
 [Infos, Guides and Lessons Learnt](https://github.com/Nerogar/OneTrainer/wiki/Info,-Guides-and-Lessons-Learned)
-> [Info](https://github.com/Nerogar/OneTrainer/wiki/Info,-Guides-and-Lessons-Learned#info)
+> [Misc Info](https://github.com/Nerogar/OneTrainer/wiki/Info,-Guides-and-Lessons-Learned#info)
 
 > [Guides](https://github.com/Nerogar/OneTrainer/wiki/Info,-Guides-and-Lessons-Learned#guides)
 
