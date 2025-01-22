@@ -15,14 +15,12 @@ Below that, there's a tab bar with the active tab highlighted in blue. Click on 
 ![image](https://github.com/Nerogar/OneTrainer/assets/18110006/816303ac-b6ed-42e2-b941-3f0699b18ea7)
 
 
-Define the filepath for the Workspace Directory and the Cache Directory if they aren't set already. For now, don't change any other settings on this page. If you have an RTX 4090, consider increasing the dataloader threads to 8 (be cautious, as setting this too high can cause VRAM issues).
+Define the filepath for the Workspace Directory like `workspace/mymodelTry1`, you can keep everything else by default. If you have an RTX 4090, consider increasing the dataloader threads to 8 (be cautious, as setting this too high can cause VRAM issues).
 
 ## 2. Model tab
-Navigate to the `model` tab and set the `Base model` with its full path, for example: C:\stable-diffusion-webui\models\Stable-diffusion\v1-5-pruned.safetensors.
+Navigate to the `model`, leave it as default. If you want to use a custom model set the `Base model` with its path to HF link or a local directory.
 
-Next, set the `Model Output Destination`. This will be the filename of your trained output, for example: C:\stable-diffusion-webui\models\Lora\Astronaut-riding-a-horse.safetensors.
-
-The filename you set here will be used in A111/Comfy/Forge/Invoke to activate the LoRA. For example, in A111, you would enter `<Astronaut-riding-a-horse:1>`.
+Next, set the `Model Output Destination`. This will be the filename of your trained output, for example: models/ModelMyTry1.safetensors
 
 ## 3. Data Tab
 Navigate to the `data` tab, and ensure everything is toggled on (these should be on by default). As a beginner, you want all of these options enabled.
@@ -41,7 +39,7 @@ In `Path` provide the path to your dataset. In the `Prompt Source`, indicate how
 For more information on concept options, check the dedicated [Concept](https://github.com/Nerogar/OneTrainer/wiki/Concepts) page.
 
 ## 5. Training
-You may click on the `training` tab but we reccomend sticking with the default values for now. Check this [page](https://github.com/Nerogar/OneTrainer/wiki/Training) for more information
+You may click on the `training` tab but we recommend sticking with the default values for now. Check this [page](https://github.com/Nerogar/OneTrainer/wiki/Training) for more information
 
 ## 6. Samples and backup
 Optional but useful. Sampling generates images using your currently-being-trained model, allowing you to visually observe its progress. As a beginner, you might not know what to look for yet.
