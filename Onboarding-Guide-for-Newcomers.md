@@ -1,6 +1,6 @@
 Welcome to OneTrainer!
 
-OneTrainer is your all-in-one solution for training [diffusion models](https://en.wikipedia.org/wiki/Diffusion_model). Though the user interface (UI) looks simple, it can be deceptive. This guide provides a clear walkthrough to help you navigate the UI and set your training settings as a beginner.
+OneTrainer is your all-in-one solution for training [diffusion models](https://en.wikipedia.org/wiki/Diffusion_model). The user interface (UI) looks simple, but better understand first its organization. This guide provides a clear walkthrough to help you navigate the UI and set your training settings as a beginner with OT.
 
 Please note, this is not a comprehensive training guide. It focuses mostly on the perspective of trying to train a LoRA
 
