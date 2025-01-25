@@ -40,7 +40,7 @@
 [Infos, Guides and Lessons Learnt](https://github.com/Nerogar/OneTrainer/wiki/Info,-Guides-and-Lessons-Learned)
 > [Misc Info](https://github.com/Nerogar/OneTrainer/wiki/Info,-Guides-and-Lessons-Learned#info)
 
-> [Stable Diffusion Models](https://github.com/Nerogar/OneTrainer/wiki/Info,-Guides-and-Lessons-Learned#diffusion-models)
+> [Diffusion Models](https://github.com/Nerogar/OneTrainer/wiki/Info,-Guides-and-Lessons-Learned#diffusion-models)
 
 > [Guides](https://github.com/Nerogar/OneTrainer/wiki/Info,-Guides-and-Lessons-Learned#guides)
 
