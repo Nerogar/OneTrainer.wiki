@@ -11,6 +11,30 @@ This section contains various information collected from the Discord server. Tho
 * Optionally use [resolution override](https://github.com/Nerogar/OneTrainer/wiki/Concepts#image-augmentation-tab) on the concepts.
 
 ### Dataset, batch size and training strategy by Caith
+In general, batch size should equal 0.2% of your total dataset size, up to a max of 512.
+_However,_ this is only the golden standard for mid to large datasets (10k~10kk)
+
+If you have small datasets (1~1000), then things get more complicated.
+Your batch size must be smaller than 10% of your total dataset size, but can be significantly larger than 0.2%
+
+What does batch size do? -for the purpose of very small datasets, this is true: (for larger datasets, always go with 0.2%, unless you have a good reason not to.)
+
+1.  **Small Batch Size**
+    
+    -   **Pros**: The model updates its “idea” of how to match images to captions more often. Each time you give it even a single new example, it can immediately adjust. This can help the model latch on to rare details (like a specific style or object) in a small dataset.
+    -   **Cons**: Because it’s only seeing a few examples at a time, these updates are “noisy.” The model might “overreact” to individual quirks of the few images in that batch. This can lead to overfitting—especially if the dataset is very small (like 10–100 images).
+
+2.  **Large Batch Size**
+    
+    -   **Pros**: The model sees a broader set of images before deciding how to adjust. That generally gives more consistent, stable learning. Imagine grading a whole pile of homework at once versus one paper at a time—you’re less likely to over-correct on one odd example.
+    -   **Cons**: If your dataset is small (only 10–1000 images total), using a big batch size can mean you see the _entire_ dataset at once or in very few batches. The model updates less frequently, which can slow down or dull how it picks up smaller nuances in the captions.
+
+What does this mean?
+It means if you train on only a single obvious concept (your own face), then lower batch sizes can even become helpful.
+But the more concepts (that are consistently tagged in your captions) that you try to teach, the higher the batch size you need, for it to intelligently separate them without these concepts bleeding into each other.
+
+---
+
 Coming from a Discord discussion where Caith took the time to explain his methods. Full stategy and example is available on Civitai [Juno for flux (by caith) - Overwatch 2](https://civitai.green/models/714292/juno-for-flux-by-caith-overwatch-2).
 * Dataset preparation: I usually do 30% close up, 50% how I want inference to look, 20% concepts that I think my lora/finetune will be used in conjunction with, so it will adapt much better 
 like for a character that does gambling, I add in 20% data of cards, empty casinos, filled casinos, bars, etc...
