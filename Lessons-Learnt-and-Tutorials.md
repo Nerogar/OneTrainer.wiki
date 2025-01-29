@@ -10,6 +10,14 @@ This section contains various information collected from the Discord server. Tho
 * Example: Set the training resolution to 896,960,1024,1088,1152 (up and down by 64px) and add 5 identiqual concepts ready for at least 1152 resolution with resolution override set respictively to 896,960,1024,1088,1152, divide your required epochs by 5 as it will use 5x more steps.
 * Optionally use [resolution override](https://github.com/Nerogar/OneTrainer/wiki/Concepts#image-augmentation-tab) on the concepts.
 
+### Dataset, batch size and training strategy by Caith
+Coming from a Discord discussion where Caith took the time to explain his methods. Full stategy and example is available on Civitai [Juno for flux (by caith) - Overwatch 2](https://civitai.green/models/714292/juno-for-flux-by-caith-overwatch-2).
+* Dataset preparation: I usually do 30% close up, 50% how I want inference to look, 20% concepts that I think my lora/finetune will be used in conjunction with, so it will adapt much better 
+like for a character that does gambling, I add in 20% data of cards, empty casinos, filled casinos, bars, etc...
+for styles, I usually reinforce it with data I think the style will often be used with.
+so I include 20% of the dataset, as (not in style) images of cars, people, backgrounds, etc.. Consider it like regularization data, but its more targeted, and less random.
+* Batch size: less than 10% of your total dataset, but larger or equal to 1%, if limited by VRAM multiply it with accumulation step.
+* Caption and training strategy are explained on the civit page (Lokr and using Simple tuner) but it should be replicatable on OT, using DoRa or full finetuning for sdxl. For flux you'd prob need an annoying to set up regularization dataset, since we dont have lokr :/ might have to look into the layer specific (actual finetuning) training for flux, since that might make it work as well. 
 
 ### A (personal experience) guide to train SDXL LoRas with One Trainer by [Corleone11](https://www.reddit.com/user/Corleone11/)
 Corleone11: this guide touches on the subject of training realistic LoRas of humans - a concept already known probably all base models of SD. This is a quick tutorial how I go about it creating very good results. I don't have a programming background and I also don't know the ins and outs why I used a certain setting. But through a lot of testing I found out what works and what doesn't - at least for me. :)
