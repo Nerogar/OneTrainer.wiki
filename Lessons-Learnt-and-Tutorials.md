@@ -10,28 +10,39 @@ This section contains various information collected from the Discord server. Tho
 * Example: Set the training resolution to 896,960,1024,1088,1152 (up and down by 64px) and add 5 identiqual concepts ready for at least 1152 resolution with resolution override set respictively to 896,960,1024,1088,1152, divide your required epochs by 5 as it will use 5x more steps.
 * Optionally use [resolution override](https://github.com/Nerogar/OneTrainer/wiki/Concepts#image-augmentation-tab) on the concepts.
 
-### Dataset, batch size and training strategy by Caith
-In general, batch size should equal 0.2% of your total dataset size, up to a max of 512.
-_However,_ this is only the golden standard for mid to large datasets (10k~10kk)
+---
 
-If you have small datasets (1~1000), then things get more complicated.
-Your batch size must be smaller than 10% of your total dataset size, but can be significantly larger than 0.2%
 
-What does batch size do? -for the purpose of very small datasets, this is true: (for larger datasets, always go with 0.2%, unless you have a good reason not to.)
+### Dataset, Batch Size, and Training Strategy (by Caith)
+
+In general, your batch size should be about **0.2%** of your total dataset size, up to a maximum of **512**.  
+However, this guideline is primarily intended for medium to large datasets (roughly **10,000** to **10,000,000** images).
+
+#### Small Datasets (1–1,000 images)
+
+When you only have a small dataset, things get more complicated.
+
+-   Your batch size must remain under **10%** of your total dataset size,
+-   but it can be **significantly larger** than **0.2%** if needed.
+
+### What Does "Batch Size" Do?
+
+For **very small datasets**, the following points are especially relevant. _(For larger datasets, simply stick to around 0.2% unless you have a good reason not to.)_
 
 1.  **Small Batch Size**
     
-    -   **Pros**: The model updates its “idea” of how to match images to captions more often. Each time you give it even a single new example, it can immediately adjust. This can help the model latch on to rare details (like a specific style or object) in a small dataset.
-    -   **Cons**: Because it’s only seeing a few examples at a time, these updates are “noisy.” The model might “overreact” to individual quirks of the few images in that batch. This can lead to overfitting—especially if the dataset is very small (like 10–100 images).
+    -   **Pros**: The model updates its understanding more frequently. Each new example can immediately influence learning, which helps latch onto unique details (e.g., a specific style or object) in a small dataset.
+    -   **Cons**: Because it’s only seeing a few examples at a time, the updates can be “noisy.” The model might overreact to quirks in those few images, leading to potential overfitting (especially with datasets of 10–100 images).
 
 2.  **Large Batch Size**
     
-    -   **Pros**: The model sees a broader set of images before deciding how to adjust. That generally gives more consistent, stable learning. Imagine grading a whole pile of homework at once versus one paper at a time—you’re less likely to over-correct on one odd example.
-    -   **Cons**: If your dataset is small (only 10–1000 images total), using a big batch size can mean you see the _entire_ dataset at once or in very few batches. The model updates less frequently, which can slow down or dull how it picks up smaller nuances in the captions.
+    -   **Pros**: The model sees a broader set of images before adjusting, resulting in more stable and consistent learning. It’s like grading an entire stack of homework at once rather than piece by piece—less chance of over-correcting based on a single odd example.
+    -   **Cons**: With only 10–1,000 images, a large batch size might mean the entire dataset is processed in just a few batches. This reduces the number of updates, potentially hindering the model’s ability to pick up small nuances in captions.
 
-What does this mean?
-It means if you train on only a single obvious concept (your own face), then lower batch sizes can even become helpful.
-But the more concepts (that are consistently tagged in your captions) that you try to teach, the higher the batch size you need, for it to intelligently separate them without these concepts bleeding into each other.
+### What Does This Mean?
+
+-   If you’re training on a **single, very obvious concept** (like your own face), a **lower batch size** can actually be helpful.
+-   The **more distinct concepts** you include (as long as they’re consistently tagged in captions), the **larger** the batch size you may need to keep those concepts from bleeding into each other.
 
 ---
 
