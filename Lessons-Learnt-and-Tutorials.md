@@ -37,7 +37,7 @@ For **very small datasets**, the following points are especially relevant. _(For
 2.  **Large Batch Size**
     
     -   **Pros**: The model sees a broader set of images before adjusting, resulting in more stable and consistent learning. It’s like grading an entire stack of homework at once rather than piece by piece—less chance of over-correcting based on a single odd example.
-    -   **Cons**: With only 10–1,000 images, a large batch size might mean the entire dataset is processed in just a few batches. This reduces the number of updates, potentially hindering the model’s ability to pick up small nuances in captions.
+    -   **Cons**: With only 10–1,000 images, a large batch size might mean the entire dataset is processed in just a few batches. This reduces the number of updates, potentially hindering the model’s ability to pick up small nuances in captions. (Hence why we stick to under 10% of max dataset!)
 
 ### What Does This Mean?
 
