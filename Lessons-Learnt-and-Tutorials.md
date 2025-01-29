@@ -46,13 +46,27 @@ For **very small datasets**, the following points are especially relevant. _(For
 
 ---
 
-Coming from a Discord discussion where Caith took the time to explain his methods. Full stategy and example is available on Civitai [Juno for flux (by caith) - Overwatch 2](https://civitai.green/models/714292/juno-for-flux-by-caith-overwatch-2).
-* Dataset preparation: I usually do 30% close up, 50% how I want inference to look, 20% concepts that I think my lora/finetune will be used in conjunction with, so it will adapt much better 
-like for a character that does gambling, I add in 20% data of cards, empty casinos, filled casinos, bars, etc...
-for styles, I usually reinforce it with data I think the style will often be used with.
-so I include 20% of the dataset, as (not in style) images of cars, people, backgrounds, etc.. Consider it like regularization data, but its more targeted, and less random.
-* Batch size: less than 10% of your total dataset, but larger or equal to 1%, if limited by VRAM multiply it with accumulation step.
-* Caption and training strategy are explained on the civit page (Lokr and using Simple tuner) but it should be replicatable on OT, using DoRa or full finetuning for sdxl. For flux you'd prob need an annoying to set up regularization dataset, since we dont have lokr :/ might have to look into the layer specific (actual finetuning) training for flux, since that might make it work as well. 
+
+These insights come from a Discord discussion where Caith explained his methods. For a complete strategy and example, see the Civitai page: [Juno for Flux (by Caith) – Overwatch 2](https://civitai.green/models/714292/juno-for-flux-by-caith-overwatch-2).
+
+![enter image description here](https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/441b9b0e-20d6-42dd-af8d-cdc9be308ef5/width=525/441b9b0e-20d6-42dd-af8d-cdc9be308ef5.jpeg)
+
+**Dataset Preparation**
+
+-   Caith typically devotes 30% of the dataset to close-up images, 50% to what he wants the final outputs to resemble, and 20% to concepts that might be used alongside his LoRA or fine-tune. This helps the model adapt more effectively.
+    -   For instance, if the character is associated with gambling, that extra 20% might include images of cards, empty casinos, bustling casinos, bars, and so on.
+    -   When working with a specific style, he adds about 20% of the dataset with images that are _not_ in that style (e.g., cars, people, backgrounds). This acts like targeted “regularization” data rather than random filler.
+
+**Batch Size**
+
+-   Keep it below 10% of your total dataset, but at least 1%. If you’re limited by VRAM, you can use gradient accumulation (accumulation steps) to effectively increase the batch size.
+
+**Captions and Training Strategy**
+
+-   These are explained on the Civitai page (using Lokr and Simple Tuner), but the process can be replicated on OT, using DoRa, or full fine-tuning for SDXL.
+-   For Flux, you would need enough regularization dataset, since you don’t have access to Lokr.
+
+---
 
 ### A (personal experience) guide to train SDXL LoRas with One Trainer by [Corleone11](https://www.reddit.com/user/Corleone11/)
 Corleone11: this guide touches on the subject of training realistic LoRas of humans - a concept already known probably all base models of SD. This is a quick tutorial how I go about it creating very good results. I don't have a programming background and I also don't know the ins and outs why I used a certain setting. But through a lot of testing I found out what works and what doesn't - at least for me. :)
