@@ -1,6 +1,7 @@
 ## Overview
 [Home](https://github.com/Nerogar/OneTrainer/wiki)
 > [Overview](https://github.com/Nerogar/OneTrainer/wiki#overview)
+
 > [Learning](https://github.com/Nerogar/OneTrainer/wiki#learning)
 
 ## Training
