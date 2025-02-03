@@ -124,6 +124,8 @@ A moving average is a statistical tool to determine the direction of a trend. Ex
 Only useful for bigger datasets with multiple concepts as EMA will reduce diversity, more EMA is less diversity.
 If your dataset isn't too complex with wide variation, then leave it OFF. If you can't get good results with EMA OFF then try to enable it. For datasets of hundreds or thousands of images, set EMA Decay to 0.9999. For smaller datasets, set it to 0.999 or even 0.998.
 
+There are some claims that it needs to be adjusted based on LR as well https://arxiv.org/pdf/2312.02696
+
 
 
 ## Footer
