@@ -3,16 +3,13 @@ This section is about other tools/programs that can be useful for training purpo
 
 Feel free to suggest any others in the [Wiki](https://discord.com/channels/1102003518203756564/1144311654385983538) discussion on Discord.
 
-# Dataset helper
+# Dataset Management
 
-## Captioning 
+## Captioning UI's
 
-### TagGUI
+### [TagGUI](https://github.com/jhc13/taggui)
 
-Tag manager and captioner for image datasets.
-
-* [Github](https://github.com/jhc13/taggui)
-* [Discord Thread](https://discord.com/channels/1102003518203756564/1194558844878209054)
+Tag manager and captioner for image datasets. You can also join their [Discord Thread](https://discord.com/channels/1102003518203756564/1194558844878209054)
 
 Features:
 
@@ -24,13 +21,22 @@ Features:
 * Automatic caption generation with models including CogVLM, LLaVA, moondream, and more
 * Option to load auto-captioning models in 4-bit for reduced VRAM usage
 
-### JoyCaption Alpha Two
+### [Dataset Helpers](https://github.com/Particle1904/DatasetHelpers)
+
+Features:
+* More specific focus on tag captioning compared to taggui, downside is less models: Supports SW-v3, JoyTag and WD1.4
+* Image Cropping, resize, sorting and sequential renaming
+* Tag redundancy removal and experimental merging
+* Slightly better filtering
+
+### [JoyCaption Alpha Two](https://github.com/fpgaminer/joycaption)
 
 Caption tools using Joy Caption.
 
-* [Github (D3voz)](https://github.com/D3voz/joy-caption-alpha-two-gui-mod)
-* [Github (fpgaminer)](https://github.com/fpgaminer/joycaption)
-* [Discord Thread](https://discord.com/channels/1102003518203756564/1291333024356630658)
+* [Unofficial GUI mod by D3voz](https://github.com/D3voz/joy-caption-alpha-two-gui-mod)
+* [Hugging Face Spaces](https://huggingface.co/spaces/fancyfeast/joy-caption-pre-alpha)
+* [Authors Discord Thread](https://discord.com/channels/1010980909568245801/1268005663955484702)
+* [OT Discord Thread](https://discord.com/channels/1102003518203756564/1291333024356630658)
 
 Features:
 
@@ -57,9 +63,9 @@ Automatically crops images to the closest aspect ratio from a defined list that 
 
 # Testing Models - Prompt helpers
 
-### [JoyCaption Pre-Alpha ](https://huggingface.co/spaces/fancyfeast/joy-caption-pre-alpha)
+[TIPO](https://huggingface.co/KBlueLeaf/TIPO-500M)
 
-Online solution for Joy Caption. Input an image, it will give you a long prompt in natural language. More relevant for Flux, SD3 and beyond
+Model that will take an input prompt and spit out allegedly improved prompt. Works with Comfy, Forge and A111
 
 ### Master Prompt
 
