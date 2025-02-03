@@ -62,7 +62,7 @@ Create Cloud: on.
 
 Cloud Name (default OneTrainer): name of the pod.
 
-Type: Community or Secure, see Runpod [https://docs.runpod.io/references/faq#secure-cloud-vs-community-cloud](FAQ) for more info.
+Type: Community or Secure, see Runpod [FAQ](https://docs.runpod.io/references/faq#secure-cloud-vs-community-cloud ) for more info.
 
 Directories: keep it as default.
 
