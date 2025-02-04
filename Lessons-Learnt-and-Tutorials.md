@@ -20,7 +20,7 @@ However, this guideline is primarily intended for medium to large datasets (roug
 
 #### Small Datasets (1–1,000 images)
 
-When you only have a small dataset, things get more complicated.
+When you only have a small dataset, things get more complicated but with a large dataset:
 
 -   Your batch size must remain under **10%** of your total dataset size,
 -   but it can be **significantly larger** than **0.2%** if needed.
