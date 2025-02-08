@@ -31,13 +31,17 @@ _Normalize Masked Area Loss_: a toggle (on/off), should be used when the masked 
 
 ## Validation
 
+Validation is a way to determine when your training start to overfit. A prediction is performed on every image in the validation concept, and the loss is averaged within the concept. More Info on what validation does can be found [here](https://github.com/Nerogar/OneTrainer/wiki/Validation-%E2%80%90-Explained-by-its-author).
+
+Steps to enable it:
+
 * Enable validation in the general tab and set the interval for validation calcultion (like for sample).
 * Add validation concept(s), flagged as validation concept and captionned as you would do in any generation program.
 * For validation concepts, don't use your training images - seems obvious but worth to be said
 * Validation concepts (flagged as such) doesn't impact a training.
 * Results are seen in Tensorboard.
 
-* More Info on what validation does can be found [here](https://github.com/Nerogar/OneTrainer/wiki/Validation-%E2%80%90-Explained-by-its-author)
+
 
 ## Main settings
 The most important settings you'll want to adapt are the Learning Rate, Learning Rate Min Factor, Scheduler and Optimizer. Then come the epochs, batch size and accumulation steps. Others can be kept by default as a beguinning.
