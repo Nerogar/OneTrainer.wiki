@@ -29,6 +29,16 @@ _Unmasked Weight_: The weighted loss value during unmasked training of the area 
 
 _Normalize Masked Area Loss_: a toggle (on/off), should be used when the masked area is very large (example: jewelry). For smaller size masks, this will increase the smooth loss, which is likely unwanted. For example, runs with this on have made the smooth loss go from .06 to .12 with masks that are less than 50% of the image.
 
+## Validation
+
+* Enable validation in the general tab and set the interval for validation calcultion (like for sample).
+* Add validation concept(s), flagged as validation concept and captionned as you would do in any generation program.
+* For validation concepts, don't use your training images - seems obvious but worth to be said
+* Validation concepts (flagged as such) doesn't impact a training.
+* Results are seen in Tensorboard.
+
+* More Info on what validation does can be found [here](https://github.com/Nerogar/OneTrainer/wiki/Validation-%E2%80%90-Explained-by-its-author)
+
 ## Main settings
 The most important settings you'll want to adapt are the Learning Rate, Learning Rate Min Factor, Scheduler and Optimizer. Then come the epochs, batch size and accumulation steps. Others can be kept by default as a beguinning.
 
