@@ -37,9 +37,9 @@ Steps to enable it:
 
 * Enable validation in the general tab and set the interval for validation calcultion (like for sample).
 * Add validation concept(s), flagged as validation concept and captionned as you would do in any generation program.
-* For validation concepts, don't use your training images - seems obvious but worth to be said.
+* For validation concepts, don't use your training images - seems obvious but worth to be said. For very small datasets where you can't get more images, a crop is fine. You also can use totally different images in another concept to get another information.
 * Validation concepts (flagged as such) doesn't impact a training.
-* Results are seen in Tensorboard.
+* Results are seen in Tensorboard: a validation loss graph for each validation concept.
 
 
 
