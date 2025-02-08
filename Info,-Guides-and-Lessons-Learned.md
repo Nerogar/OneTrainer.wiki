@@ -5,6 +5,7 @@ Here you can find various pages for guides, info and lessons learned
 * Caption tokens limit: actually, most of them are limited to 77 tokens (75 without start and end tokens) because of clip. The only exceptions are:
 pixart (alpha/sigma): 120, sana: 300. May change in the future.
 * [Common Mistakes Coming From Kohya](https://github.com/Nerogar/OneTrainer/wiki/Common-Mistakes-Coming-From-Kohya) If you're failing to get similar results that you could get in Kohya.
+* [Validation explained by its author](https://github.com/Nerogar/OneTrainer/wiki/Validation-%E2%80%90-Explained-by-its-author)
 
 # Diffusion Models
 * [Diffusion Models Overview](https://github.com/Nerogar/OneTrainer/wiki/Diffusion-Models-Overview)
