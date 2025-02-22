@@ -17,7 +17,7 @@ Select a GPU. They are charged hourly when used, cheapest prices are with the NV
 ![GPU](https://github.com/user-attachments/assets/2dd22ef9-a8c2-4c21-a4bc-805d17004881)
 ![GPU2](https://github.com/user-attachments/assets/866612d3-e2a3-41ca-b4af-81118b7c860f)
 
-Choose a template. Here I'm using "RunPod VS Code Server" but others can work. Note there is a template with One Trainer already installed, search for "dxqbyd/onetrainer-cli:0.7".
+Choose a template. Here I'm using "RunPod VS Code Server" but others can work. Note there is a template with One Trainer already installed, search for "dxqbyd/onetrainer-cli:0.7", just think to update OT when using it, this template is updated only for major OT updates.
 
 Review and edit the template.
 Check on the volume space. OT takes 10GB, then you need to think at your dataset(s), cache and workspace. If you plan to use models from Hugging Face that require a token (SD3, Flux), you can set your HF_TOKEN as an environment variable.
