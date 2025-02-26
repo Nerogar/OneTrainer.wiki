@@ -1,5 +1,5 @@
 > [!IMPORTANT]  
-> Native built-in [cloud training](https://github.com/Nerogar/OneTrainer/wiki/Cloud-Training) was released in January 2025 that is significantly easier and more integrated to use (plus supported). We reccomend using the native option.
+> Native built-in [cloud training](https://github.com/Nerogar/OneTrainer/wiki/Cloud-Training) was released in January 2025 that is significantly easier and more integrated to use (and supported), it also adds valuable options. We recommend using the native option.
 
 With Runpod you set up a virtual instance on the cloud. One advantage is to benefit of a large GPU at a reasonable cost, second as it's running on the cloud you can do anyother activity on your local machine during a training.
 
