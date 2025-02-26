@@ -58,7 +58,7 @@
 
 ## For Developers
 [Dev Corner](https://github.com/Nerogar/OneTrainer/wiki/Dev-Corner)
-> [Developing Locally, Training Remotely on Runpod](https://github.com/Nerogar/OneTrainer/wiki/Developing-on-Clouds)
+> [Developing Locally, Training Remotely on Runpod](https://github.com/Nerogar/OneTrainer/wiki/Developing-Locally,-Training-Remotely-on-Runpod)
 
 > [Quick Start for Developers](https://github.com/Nerogar/OneTrainer/blob/master/docs/QuickStartGuide.md)
 
