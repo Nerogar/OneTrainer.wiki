@@ -46,7 +46,7 @@
 
 >> [One Trainer March 2024 Guide](https://github.com/Nerogar/OneTrainer/wiki/OneTrainer-March-2024-Guide)
 
->> [Manually setup OneTrainer in Runpod](https://github.com/Nerogar/OneTrainer/wiki/Run-One-trainer-in-Runpod)
+>> [Manually setup OneTrainer in Runpod](https://github.com/Nerogar/OneTrainer/wiki/Manually-setup-OneTrainer-in-Runpod)
 
 > [Other Tools - Helpful Links](https://github.com/Nerogar/OneTrainer/wiki/Info,-Guides-and-Lessons-Learned#other-tools---helpful-links)
 
