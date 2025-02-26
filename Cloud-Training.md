@@ -33,7 +33,7 @@ Note: when deploying a new pod it will use a [docker image](https://www.runpod.i
 
 Notes: as current state of development: Do not change the name nor set a password for the SSH keys (just hit enter when prompted). This may be changed in a future PR. 
 
-If you get in the console the message "WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED! Please contact your system administrator. Add correct host key in C:\\Users\\username/.ssh/known_host", simply delete the known_host file, this doesn't harm the training, can be done at runtime and no worry to have, _random_ Runpod/SSH issue
+If you get in the console the message "WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED! Please contact your system administrator. Add correct host key in C:\\Users\\username/.ssh/known_host", simply delete the known_host file, this doesn't harm the training, can be done at runtime and no worry to have, _random_ Runpod/SSH issue.
 
 <img width="692" alt="ssh public" src="https://github.com/user-attachments/assets/c024511d-d136-4966-afd9-20c3ad188372">
 
