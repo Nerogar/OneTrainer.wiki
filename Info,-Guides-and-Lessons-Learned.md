@@ -14,7 +14,8 @@ pixart (alpha/sigma): 120, sana: 300. May change in the future.
 # Guides
 * [OneTrainer March 2024 Guide (WIP)](https://github.com/Nerogar/OneTrainer/wiki/OneTrainer-March-2024-Guide)
 A more exhaustive guide on OneTrainer built as a checklist.
-* [Run One trainer on Runpod](https://github.com/Nerogar/OneTrainer/wiki/Run-One-trainer-in-Runpod), How to run OT on Runpod with CLI, still relevant but consider the [Cloud Training](https://github.com/Nerogar/OneTrainer/wiki/Cloud-Training) instead. Running on Runpod or any remote Linux server is now a built-in feature and offers many advantages.
+* [Cloud Training](https://github.com/Nerogar/OneTrainer/wiki/Cloud-Training) The OT native and supported way of running on Runpod or any remote Linux server to train.
+* [Mannually setup OneTraininer in Runpod](https://github.com/Nerogar/OneTrainer/wiki/Manually-setup-OneTrainer-in-Runpod) Outdated since we now natively support it in the UI, but still an option
 
 # Other tools - Helpful Links
 [Other Tools - Helpful Links](https://github.com/Nerogar/OneTrainer/wiki/Other-Tools-%E2%80%90-Helpful-Links)
