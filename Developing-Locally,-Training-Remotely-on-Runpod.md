@@ -1,6 +1,6 @@
 # Developing on clouds
 
-Early iterations of new features can require more VRAM than you have on consumer cards. On the other hand, development on rented GPUs can get expensive, even though most of the time the GPU is idle while you are editing python files.
+Finetunes or much larger LoRAs can require more vram that you have on a consumer card, requiring you to rent. On the other hand, development on rented GPUs can get expensive, especially when you leave the GPU is idle while you are editing python files.
 
 ## Set-up private fork of OneTrainer
 Create an empty repository (not a fork) on github. Run locally:
