@@ -9,7 +9,7 @@ With Runpod you set up a virtual instance on the cloud. One advantage is to bene
 1. Call boyu and start your training.
 
 
-First Create an account on [runpod](https://www.runpod.io/) and charge some money.
+First Create an account on [runpod](https://www.runpod.io/) and top up your account using money. This is necessary to train as its a paid rental service.
 
 Then deploy a pod.
 <img width="1083" alt="DEploy1" src="https://github.com/user-attachments/assets/76844e9a-f961-46b7-a5b5-0cfce6d8d5a4">
