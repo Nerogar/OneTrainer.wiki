@@ -3,17 +3,22 @@ This page is a work in progress as information is learned about Flux.
 Flux is a DiT Transformer flowmatching model that has high learning potential but it is a very large and also slow model to work with.
 
 ### Model Details:
-Like SD3, a hugginfgace key or a local copy of the diffusers model is needed.
+* Like SD3, a hugginfgace key or a local copy of the diffusers model is needed. OneTrainer now has an option for you to put your HF token in the GUI.
+* Flux varients hosted on Hugging Face in diffusors format should work as well.
+* Dedistilled Flux may not work completely, as the OneTrainer workflow expects the guidance variable.
+* All in one (AIO) models should now work as well, but you must ensure the model is a true AIO safetensors file.
+* The standard Flux safetensors file on the Hugging Face repo is just the transformer and the VAE, and does not include the text encoders.
+* BFL (Black Forest Labs) has not given all of the details for the model, so some items are still a black box. However, it is important to note that higher resolutions rquired a time shift. OneTrainer has an option to automatically shift the time step based upon training resolution specifically for Flux.
 
 ### Limitations:
-* Finetune is not currently possible.
 * Embeddings do not likely work, due to the nature of T5.
-* Single file safetensors is currently not supported as a model import
-* Full Dora does not currently work completely with the Comfy Lora Loader
+* Some Lora formats (Full Dora) will not work in all generation software. Forge, with a full dora, is known to produce a purple output.
+* FLEX is not currently supported, as it is not quite a Flux.1 dev based model.
 
 ### Current Information:
-* Lora is currently the only recommended training.
-* NF4 is possible with the model weights. INT8 requires bits and bytes fixes and is not currently supported.
+* Lora is currently the only recommended training. A finetune will require you to eventually train through the distillation of the model.
+* FP8 is the minimum recommended precision to not have artifacts.
+* NF4 precision allows Flux to be used with lower VRAM cards, but it should be noted that a grid pattern can be very visible at this precision level.
 * The OneTrianer Lora can be used in Comfy in the standard Lora Loader.
-* Flux can learn at lower resolutions, for example 512 and 768, which is a benefit for people with less powerful graphics cards.
+* Flux has a robust architecture. It is possible to train a LoRa at 512 or 768 and generate at 1024 with minimal loss in quality.
 * It is possible to train a Flux Lora on 12GB.  8GB cards are likely too close to the limit, and would require windows to be using a different GPU for VRAM usage as Windows can quite a bit of VRAM.
