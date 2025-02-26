@@ -6,7 +6,7 @@ With Runpod you set up a virtual instance on the cloud. One advantage is to bene
 1. Deploy a pod.
 1. Install OneTrainer
 1. Copy your dataset, model and config. Edit the config.
-1. Call boyu and start your training.
+1. Call the `byobu` terminal (you can use whatever shell you prefer) and start your training.
 
 
 First Create an account on [runpod](https://www.runpod.io/) and top up your account using money. This is necessary to train as its a paid rental service.
