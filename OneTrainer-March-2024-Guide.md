@@ -23,7 +23,7 @@ Derivative models should be able to be trained with settings from the base. For 
 ## Notes
 * Stable Cascade currently has inherent challenges as a research only model.  This means distribution and generation is difficult. This may relegate it to custom ComfyUI work flows. Note, the standard StableSwarm package for SC differs from the original distribution.
 * Pixart Alpha had high hopes at release, but the use of T5 makes this a unet only trainable model for consumer GPUs
-* SD2.x uses v-prediction training, which had hopes but was not able to deliver. Almost all attempts have now given up
+* SD2.x uses v-prediction training, which had hopes but was not able to deliver. Almost all attempts to fix it have now given up
 
 # Training Types
 There are currently 4, soon to be 5 training types done in OneTrainer
@@ -32,7 +32,6 @@ There are currently 4, soon to be 5 training types done in OneTrainer
 * LoRA (Low Rank Adaption of Large Language Models). Parts or the entire model can be loaded (Variable VRAM Requirement), to create layers that will sit on top of your base diffusion model. LoRAs can train unet, text encoders or both.  As LoRAs sit on top of the diffusion model, it is almost impossible to not have LoRA to bleed over to other parts of the base model that were not intended.
 * FineTune. Parts or the entire model can be loaded (Variable VRAM Requirement) and directly affected by training.  To prevent destroying the base model it is important to minimize the gradients updates as much as possible. This requires large batch or virtual batch sizes and therefore FineTunes require the best hardware available to do a meaningful finetune in a time that does not stretch to weeks or months.
 * InPaint Training. Same as Finetune, but intended for an inpainting workflow. I do not have any experience with this, so I am unable to share much details.
-* Work in Progress - UNDER DEVELOPMENT - Universal Embedding. A technique to embed special tokens. Under development and more details to follow.
 
 ## Summarzing the Trainings
 * Embedding - Finding the tokens that solve the solution to your concept(s). Tiny files, fast calcs, but can be difficult to find the right solution depending on your concept.
