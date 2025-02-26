@@ -15,13 +15,6 @@ AMD/Intel/Apple hardware can be a challenge to use and experience is still minim
 This guide is more of a checklist, with an attempt to try and give guidance as best as possible. If you have any specific questions, please drop in the Discord server. The server will never be able to answer everyone's questions, but there are knowledgeable people in it who may be able to help if around.
 
 # The Models
-OneTrainer currently works with the following models
-* Stable Diffusion 1.5
-* Stable Diffusion 2 and 2.1
-* Stable Diffusion XL
-* Würstchen 2
-* Stable Cascade (Würstchen 3)
-* Pixart Alpha
 
 In my experience, most people focus their efforts on SD 1.5 and SDXL. SD2.x is widely regarded as awful, avoid it at all costs. Stable Cascade is looked at by people with research interests as it has certain advantages for finetunes in this regard.
 
