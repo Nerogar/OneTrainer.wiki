@@ -1,4 +1,5 @@
-This page is a work in progress
+> [!WARNING] 
+> This guide was last updated in April and is out of date, however there are still good take aways here
 
 # Foreward
 This guide will try to help you understand the basics of the OneTrainer program.  How to setup your run using the GUI, in a semi logical method (also known as "what I do").
