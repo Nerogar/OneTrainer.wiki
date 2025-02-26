@@ -1,5 +1,5 @@
 > [!WARNING] 
-> This guide was last updated in April and is out of date, however there are still good take aways here
+> This guide was last properly updated in April 2024 and is out of date, however there are still good take aways here
 
 # Foreward
 This guide will try to help you understand the basics of the OneTrainer program.  How to setup your run using the GUI, in a semi logical method (also known as "what I do").
@@ -23,14 +23,14 @@ OneTrainer currently works with the following models
 * Stable Cascade (Würstchen 3)
 * Pixart Alpha
 
-In my experience, most people focus their efforts on SD 1.5 and SDXL. People attempt to train SD2.x occasionally.  Stable Cascade is looked at by people with research interests as it has certain advantages for finetunes in this regard.
+In my experience, most people focus their efforts on SD 1.5 and SDXL. SD2.x is widely regarded as awful, avoid it at all costs. Stable Cascade is looked at by people with research interests as it has certain advantages for finetunes in this regard.
 
 Derivative models should be able to be trained with settings from the base. For example, SDXL Lightning and Pony should be able to be trained using the SDXL configuration. This is not to say that a LoRA intended for Pony will work when trained from the base, but that the SDXL settings with the base model being Pony should be a working solution.
 
 ## Notes
 * Stable Cascade currently has inherent challenges as a research only model.  This means distribution and generation is difficult. This may relegate it to custom ComfyUI work flows. Note, the standard StableSwarm package for SC differs from the original distribution.
 * Pixart Alpha had high hopes at release, but the use of T5 makes this a unet only trainable model for consumer GPUs
-* SD2.x uses v-prediction training, which had hopes but was not able to deliver. People still try to make something more out of this model, as the resource requirements are not huge.
+* SD2.x uses v-prediction training, which had hopes but was not able to deliver. Almost all attempts have now given up
 
 # Training Types
 There are currently 4, soon to be 5 training types done in OneTrainer
