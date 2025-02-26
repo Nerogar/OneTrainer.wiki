@@ -1,7 +1,7 @@
 > [!WARNING] 
 > This guide was last properly updated in April 2024 and is out of date, however there are still good take aways here
 
-# Foreward
+# Foreword
 This guide will try to help you understand the basics of the OneTrainer program.  How to setup your run using the GUI, in a semi logical method (also known as "what I do").
 
 This guide does not cover
@@ -33,7 +33,7 @@ There are currently 4, soon to be 5 training types done in OneTrainer
 * FineTune. Parts or the entire model can be loaded (Variable VRAM Requirement) and directly affected by training.  To prevent destroying the base model it is important to minimize the gradients updates as much as possible. This requires large batch or virtual batch sizes and therefore FineTunes require the best hardware available to do a meaningful finetune in a time that does not stretch to weeks or months.
 * InPaint Training. Same as Finetune, but intended for an inpainting workflow. I do not have any experience with this, so I am unable to share much details.
 
-## Summarzing the Trainings
+## Summarizing the Trainings
 * Embedding - Finding the tokens that solve the solution to your concept(s). Tiny files, fast calcs, but can be difficult to find the right solution depending on your concept.
 * LoRA - Building a new model on top of an existing model. Usually the best option for distribution. Variable size, depending on network rank. LoRAs can be merged into checkpoints. 
 * Finetuning - Tweaking or expanding an existing model directly. Usually a very slow process to do not destroy the existing model. Building the dataset for a versatile and powerful finetune can take a person a long time, but once built this dataset can then be used for training future models as the technology changes. What larger players can do with quantity and commercial hardware can be done with a better, high quality focused work.
