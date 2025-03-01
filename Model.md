@@ -8,7 +8,7 @@ Here you define the base model you use for training and the output model you wan
 * Vae Override (default: blank): If you want to use a custom VAE, provide a Hugging Face link or a path to a local file.
 * Model Output destination: file name or directory where the output model is saved. In case of a directory, OT use the save prefix set in the backup tab and a timestamp to name the file.
 * Output Format (default: safetensors): Here you can choose between the default safetensors and the optional checkpoint format.
-* Data Type: several options are available. The default presets (#SD1.5 LoRA, #SD1.5 Embedding, ...) will set up defaults values, you can stick to it, they are working.
+* Data Types: several options are available. The default presets (#SD1.5 LoRA, #SD1.5 Embedding, ...) will set up defaults values, you can stick to it, they work fine. Dont touch unless you have a reason.
 
 
 
