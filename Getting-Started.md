@@ -1,2 +1,2 @@
 [Onboarding Guide for Newcomers](https://github.com/Nerogar/OneTrainer/wiki/Onboarding-Guide-for-Newcomers)
-A simple walkthrough to understand the UI main features and tab organization, it's not a tutorial but just an onboarding guide so take it as it is.
+A simple walkthrough of the main UI features and tab organization for OneTrainer, so that you can find your way around the application.
