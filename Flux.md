@@ -11,7 +11,9 @@ Flux is a DiT Transformer flowmatching model that has high learning potential bu
 * BFL (Black Forest Labs) has not given all of the details for the model, so some items are still a black box. However, it is important to note that higher resolutions rquired a time shift. OneTrainer has an option to automatically shift the time step based upon training resolution specifically for Flux.
 
 ### Limitations:
-* ~~Embeddings do not likely work, due to the nature of T5.~~ Update, Nero has refactored embeddings and they should now work.
+* ~~Embeddings do not likely work, due to the nature of T5.~~ 
+	* Update, Nero has refactored embeddings and output embeddings will now work with Flux.
+	* These output embeddings are however only usable in OneTrainer. Use in other software will likely require the OMI format to be finalized first.
 * Some Lora formats (Full Dora) will not work in all generation software. Forge, with a full dora, is known to produce a purple output.
 * FLEX is not currently supported, as it is not quite a Flux.1 dev based model.
 * Flux Schnell is not supported, nor has there been any plans to support it. It is better to use the dedicated Flux trainers if you want to work with this model (Flux Gym, AI Toolkit)
