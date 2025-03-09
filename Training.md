@@ -1,7 +1,7 @@
 ### Sections
 Note screenshot may not be up to date as OT receives continuous enhancements, a tooltip is available for each parameter.
 
-<img width="1272" alt="training" src="https://github.com/Nerogar/OneTrainer/assets/129741936/972e8598-38f5-4eb4-b6e4-ffac0cfd03ae">
+![image](https://github.com/user-attachments/assets/797e375a-d449-4a1c-8af5-d518f8b4972c)
 
 ## Optimizer Info
 Additional info can be found for optimizers [here](https://github.com/Nerogar/OneTrainer/wiki/Optimizers)
@@ -55,6 +55,22 @@ Ex of multi resolution values (idea is to step up and down by 64px):
 See also [Multi Resolution Training](https://github.com/Nerogar/OneTrainer/wiki/Lessons-Learnt-and-Tutorials#multi-resolution-training) for more information and optionaly use [resolution override](https://github.com/Nerogar/OneTrainer/wiki/Concepts#image-augmentation-tab) on the concepts.
 
 Note: you also can train at a specific resolution like 896x1152 but in that case it supports only one training resolution.
+
+### EMA (Experimental Moving Average)
+![image](https://github.com/user-attachments/assets/e2d619e6-662a-4e2f-ad9c-0a7784cac5a3)
+
+A moving average is a statistical tool to determine the direction of a trend. Exponential Moving Average is a type of Moving Average, which applies more weight to the most recent data points than those which happened in past.
+
+Only useful for bigger datasets with multiple concepts as EMA will reduce diversity, more EMA is less diversity.
+If your dataset isn't too complex with wide variation, then leave it OFF. If you can't get good results with EMA OFF then try to enable it. For datasets of hundreds or thousands of images, set EMA Decay to 0.9999. For smaller datasets, set it to 0.999 or even 0.998.
+
+There are some claims that it needs to be adjusted based on LR as well https://arxiv.org/pdf/2312.02696
+
+EMA Has three settings in the train tab:
+* EMA (Default: OFF): Enable EMA with either CPU, GPU, or disable (OFF)
+* EMA Decay (Default: .999): Controls how many steps will be averaged. Larger datasets should use .9999, smaller datasets can use .999 or .998
+* EMA Update Step Interval (Default: 5): How often the EMA update calculation will be performed. 1 is best, but is only recommended if you can manage EMA with GPU. 5 is a good compromise value for CPU calculation of EMA.
+
 
 ### Gradient Checkpointing 
 Reduces the memory usage but increase the training time.
@@ -128,18 +144,7 @@ Internally, this sets the mixed precision data type when doing the forward pass 
 * Accumulation steps: multiplier of the batch size. Ex: if you want a batch of 16 but are limited to batch 4, set the accumulation step to 4.
 
 ### Attention
-A mechanism that has a big effect on speed and memory consumption.
-* Windows: prefer XFORMERS
-* Linux: prefer SDP
-
-### EMA (Exponential Moving Average)
-A moving average is a statistical tool to determine the direction of a trend. Exponential Moving Average is a type of Moving Average, which applies more weight to the most recent data points than those which happened in past.
-
-Only useful for bigger datasets with multiple concepts as EMA will reduce diversity, more EMA is less diversity.
-If your dataset isn't too complex with wide variation, then leave it OFF. If you can't get good results with EMA OFF then try to enable it. For datasets of hundreds or thousands of images, set EMA Decay to 0.9999. For smaller datasets, set it to 0.999 or even 0.998.
-
-There are some claims that it needs to be adjusted based on LR as well https://arxiv.org/pdf/2312.02696
-
+SDP is used be default. Xformers has been removed.
 
 
 ## Footer
