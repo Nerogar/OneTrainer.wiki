@@ -104,8 +104,6 @@ Note: if you can't start the pod because no GPU is available (message in the con
 
 # Limitations and Best usage
 
-Use SDP attention, much faster on Linux and as pod run on Linux...
-
 Actions on finish/error/detach or not: STOP (safest option), saving cost if you plan to continue trainings in the next days as everything is kept in the pod (OT installation, model, datasets and workspaces).
 
 **Important note**: if you stop manually the training the pod will keep running. It is intentional: by setting up a new training you realize after a few steps that you forget to change some options for sampling, training, whatever. Stop the training, adapt your settings and start it again. Pod is waiting for you and no need to upload again datasets, download models if no GPU are available anymore.
