@@ -14,6 +14,7 @@ Flux is a DiT Transformer flowmatching model that has high learning potential bu
 * ~~Embeddings do not likely work, due to the nature of T5.~~ Update, Nero has refactored embeddings and they should now work.
 * Some Lora formats (Full Dora) will not work in all generation software. Forge, with a full dora, is known to produce a purple output.
 * FLEX is not currently supported, as it is not quite a Flux.1 dev based model.
+* Flux Schnell is not supported, nor has there been any plans to support it. It is better to use the dedicated Flux trainers if you want to work with this model (Flux Gym, AI Toolkit)
 
 ### Current Information:
 * Lora is currently the only recommended training. A finetune will require you to eventually train through the distillation of the model.
