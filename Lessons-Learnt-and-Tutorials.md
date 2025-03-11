@@ -215,8 +215,19 @@ The most important takeaway here is that PixArt, Prodigy and possibly other adap
 
 (section is a work in progress, mixed notes below:)
 
-- I've confirmed OneTrainer to work perfectly fine on an RX 6700 XT (12 GiB VRAM), using ROCm on Arch Linux. Other cards should work as well.
-- Note that you need to use `pip install -r requirements-rocm.txt` rather than the normal requirements.txt file
-- If you get crashes due to memory corruption, e.g. "malloc: top chunk corrupted", you can work around this by using `tcmalloc`. Install `google-perftools` and launch OneTrainer with `LD_PRELOAD=/usr/lib/libtcmalloc.so.4`
+- I've confirmed OneTrainer to work perfectly fine for LoRA training on an RX 6700 XT (12 GiB VRAM), using ROCm on Arch Linux. Other cards should work as well.
+- Note that if you're doing a manual installation, you need to use `pip install -r requirements-rocm.txt` rather than the normal requirements.txt file. If you simply use the `install.sh` script, it should figure things out automatically.
+- If you get crashes due to memory corruption, e.g. "malloc(): corrupted top size", you can work around this by using `tcmalloc`. Install `google-perftools` and launch OneTrainer with `LD_PRELOAD=/usr/lib/libtcmalloc.so.4`
 - If you get an error that mentions `hipblaslt`, work around it with `export TORCH_BLAS_PREFER_HIPBLASLT=0`
 - If your card technically doesn't support ROCm, you can pretend it's a different card with `export HSA_OVERRIDE_GFX_VERSION=10.3.0`
+- If you have environment variables set up for other training software in your `~/.bashrc`, they can interfere with OneTrainer and cause hard-to-debug issues. In that case, try unsetting env vars like `HCC_AMDGPU_TARGET`, `PYTORCH_HIP_ALLOC_CONF`, and `HIP_VISIBLE_DEVICES` before launching OneTrainer
+- You can put changes to the environment (`export FOO=BAR`) into the beginning of the `start-ui.sh` file to have them applied on every launch
+- If you're having VRAM issues due to memory fragmentation, try setting `export PYTORCH_HIP_ALLOC_CONF="max_split_size_mb:128"`. Different values for `max_split_size_mb` may help, depending on your setup; 512 didn't work for me, but 128 did. You can also experiment with the `garbage_collection_threshold` setting. More options can be found in the [pytorch documentation](https://pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+- Even though you're using HIP/ROCm, you still need to enter "cuda:0" as your training device, and "cpu" as your temp device
+- VAE decode is always slow the first time it runs on a new resolution. This seems to be a general AMD hardware issue, as it also occurs in other training software and across hardware generations. Therefore, if your first run looks like it's hanging, try leaving it alone for 5-10 minutes. Things will speed up after that. Consider disabling `Clear cache before training` to not have to wait for this initial VAE decode every time.
+- If you get out-of-memory errors early on in the training process, try setting `Dataloader Threads` to 1
+- You can use `Tools` -> `Profiling Tool` -> `Dump stack` to see where the program is hanging or what's causing a slowdown
+- I've found `sudo sysctl vm.compaction_proactiveness=100` to help keep the training process smooth. 
+- If you don't have a lot of RAM, and your system starts swapping to disk during training, you may want to try tweaking `vm.page-cluster`, `vm.swappiness` and `vm.vfs_cache_pressure` for better performance. Also consider benchmarking zram/zswap on/off.
+- If you get full system crashes/freezes during training, experiment with different kernel command-line parameters to the `amdgpu` driver. I haven't figured out precisely which one(s) are required, but my system switches between unstable and fully stable whenever I add/remove this combination: `amdgpu.ppfeaturemask=0xfff7ffff amdgpu.dpm=1 amdgpu.aspm=0 amdgpu.msi=1 amdgpu.no_system_mem_limit=1 amdgpu.bapm=0 amdgpu.lbpw=0 amdgpu.modeset=1 amd_iommu=on amdgpu.gpu_recovery=1 amdgpu.noretry=0 amdgpu.lockup_timeout=20000,60000,20000,20000`
+- The CAME optimizer seems to be extremely effective for me compared to other optimizers, and I've heard others mention this on AMD hardware as well
