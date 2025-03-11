@@ -209,3 +209,14 @@ As bad as Prodigy might seem, **it is still a useful tool** for finding an optim
 * Do a training with ADAMW at an LR equal to that peak LR
 
 The most important takeaway here is that PixArt, Prodigy and possibly other adaptive optimizers may underestimate the learning rate and be the cause of slow learning. This may also be present in other DiT models such as Stable Diffusion 3, though time will tell.
+
+
+### Getting OneTrainer to work on AMD/Linux by Thomas
+
+(section is a work in progress, mixed notes below:)
+
+- I've confirmed OneTrainer to work perfectly fine on an RX 6700 XT (12 GiB VRAM), using ROCm on Arch Linux. Other cards should work as well.
+- Note that you need to use `pip install -r requirements-rocm.txt` rather than the normal requirements.txt file
+- If you get crashes due to memory corruption, e.g. "malloc: top chunk corrupted", you can work around this by using `tcmalloc`. Install `google-perftools` and launch OneTrainer with `LD_PRELOAD=/usr/lib/libtcmalloc.so.4`
+- If you get an error that mentions `hipblaslt`, work around it with `export TORCH_BLAS_PREFER_HIPBLASLT=0`
+- If your card technically doesn't support ROCm, you can pretend it's a different card with `export HSA_OVERRIDE_GFX_VERSION=10.3.0`
