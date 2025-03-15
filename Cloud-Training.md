@@ -112,7 +112,7 @@ Detach remote trainer: ON if you plan to shut down your PC or local One trainer,
 
 With the detach remote trainer on:
 * Clicking on "Reattach now" will look for the "Reattach id" (default "job1") in the pod. 
-* If you want to cancel a training and start a new one as a new project, define a new job id in "Reattach id" or delete the job files in your pod with Jupyter.
+* If you want to cancel a running training and start a new one as a new project, stop the training (pod will keep running), define a new job id in "Reattach id" or delete the job files in your pod with Jupyter - they are in the workspace directory.
 
 Actually the solution can only perform actions on the remote server. E.g.: Stop, backup now, sample now are working. But editing samples and some training parameters on the fly don't work. It may be implemented in next releases.
 
