@@ -108,7 +108,11 @@ Actions on finish/error/detach or not: STOP (safest option), saving cost if you 
 
 **Important note**: if you stop manually the training the pod will keep running. It is intentional: by setting up a new training you realize after a few steps that you forget to change some options for sampling, training, whatever. Stop the training, adapt your settings and start it again. Pod is waiting for you and no need to upload again datasets, download models if no GPU are available anymore.
 
-Detach Remote Trainer: ON if you plan to shut down your PC or local One trainer, have an unstable connection, Windows automatic updates or whatever. OFF if you're confident.
+Detach remote trainer: ON if you plan to shut down your PC or local One trainer, have an unstable connection, Windows automatic updates or whatever. OFF if you're confident.
+
+With the detach remote trainer on:
+* Clicking on "Reattach now" will look for the "Reattach id" (default "job1") in the pod. 
+* If you want to cancel a training and start a new one as a new project, define a new job id in "Reattach id" or delete the job files in your pod with Jupyter.
 
 Actually the solution can only perform actions on the remote server. E.g.: Stop, backup now, sample now are working. But editing samples and some training parameters on the fly don't work. It may be implemented in next releases.
 
