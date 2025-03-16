@@ -4,11 +4,16 @@ Flux is a DiT Transformer flowmatching model that has high learning potential bu
 
 ### Model Details:
 * Like SD3, a hugginfgace key or a local copy of the diffusers model is needed. OneTrainer now has an option for you to put your HF token in the GUI.
-* Flux varients hosted on Hugging Face in diffusors format should work as well.
-* Dedistilled Flux may not work completely, as the OneTrainer workflow expects the guidance variable.
-* All in one (AIO) models should now work as well, but you must ensure the model is a true AIO safetensors file.
-* The standard Flux safetensors file on the Hugging Face repo is just the transformer and the VAE, and does not include the text encoders.
-* BFL (Black Forest Labs) has not given all of the details for the model, so some items are still a black box. However, it is important to note that higher resolutions rquired a time shift. OneTrainer has an option to automatically shift the time step based upon training resolution specifically for Flux.
+	* AIO (All in One) safetensor models will work.
+		* Tested with helheimFlux_v10FP8AIO.safetensors and helheimFlux_v10FP16AIO.safetensors
+		* NF4 AIO models will not work (not supported by diffusers)
+		* Turbo model safetensors will likely not work and are likely not trainable with OT regardless due to how a Turbo model is made
+	* HuggingFace links of finetuned models can work, but the repo must be in diffusers format.
+		* Tested with: `AlekseyCalvin/Colossus_2.1_dedistilled_by_AfroMan4peace`
+		* Web site link: https://huggingface.co/AlekseyCalvin/Colossus_2.1_dedistilled_by_AfroMan4peace
+* Completely De-distilled Flux will not work, as the OneTrainer workflow expects the guidance variable.
+* The standard Flux safetensors file on the Black Forest Labs Hugging Face repo is just the transformer and the VAE, and does not include the text encoders.
+* BFL (Black Forest Labs) has not given all of the details for the model, so some items are still a black box. However, it is important to note that higher resolutions required a time shift. OneTrainer has an option to automatically shift the time step based upon training resolution specifically for Flux.
 
 ### Limitations:
 * ~~Embeddings do not likely work, due to the nature of T5.~~ 
