@@ -5,7 +5,8 @@ The command updates pip and install some software:
 
 ### MC
 Midnight Commander<br>
-https://midnight-commander.org/
+https://midnight-commander.org/<br>
+Might help if you are not a true command-line fighter.
 ### nvtop
 Neat Videocard TOP<br>
 https://github.com/Syllo/nvtop<br>
@@ -18,9 +19,7 @@ Shows detailed information about the distribution of free and occupied space
 Google Drive Public File Downloader when Curl/Wget Fails<br>
 https://github.com/wkentaro/gdown
 
-***
-
-For remote file manipulation, I prefer to use:<br>
-Bitvise SSH Client<br>
+### Bitvise SSH Client<br>
 https://bitvise.com/ssh-client<br>
+You should install it manually at your workplace if you need remote file manipulation, such as upload to/from PODs, view/edit files.
 It supports public key authentication
