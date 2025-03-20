@@ -1,6 +1,6 @@
 The first command I run after an OT cloudy instance is ready is:
 
-`python -m pip install --upgrade pip; apt-get update; apt-get install mc nvtop ncdu --yes; pip install gdown`
+`python -m pip install --upgrade pip; apt-get update; apt-get install mc nvtop ncdu --yes; pip install gdown`<br>
 The command updates pip and install some software:
 
 ### MC
