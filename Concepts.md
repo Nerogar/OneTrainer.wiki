@@ -114,7 +114,7 @@ The following types of capitalization variation can be applied. You can specify 
 * **first**: Only the first word capitalized (equivalent to "title" for single-word tags)
 * **random**: ApPLiEs cAPs RanDOmLy tO EacH lETtEr
 
-Concept Statistics
+# Concept Statistics
 ![Screenshot 2025-03-22 204006](https://github.com/user-attachments/assets/7f084c33-20dc-4fc2-8220-3a884b443c7f)
 
 This tab displays information about the files and folders contained in the selected concept. It will try to scan the concept folder automatically and read the required information if not already present, but will self-cancel if the process takes too long to avoid bogging down the system. It can be run or cancelled manually from the buttons at the top of the page. The execution time is displayed at the top right.
