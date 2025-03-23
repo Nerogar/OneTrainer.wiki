@@ -105,6 +105,8 @@ Note that if any tags in the "special list" contain any of the special character
 
 This will apply variations to the capitalization of tags within a caption. Each individual tag has a chance of a different variation being applied based on the defined **Probability**. If **Force Lowercase** is enabled, the entire caption will be converted to all lowercase before any other changes are applied (this can also be used on its own without any further capitalization variations).
 
+Note that models based on the "CLIP" text encoder (such as SD1/2/XL) are case-insensitive, and will always interpret captions in lowercase, so these augmentations will have no effect. Models based on T5 (SD3, Flux) do distinguish between uppercase/lowercase words, and thus may behave differently when prompted for one or the other.
+
 The following types of capitalization variation can be applied. You can specify which ones to apply as a list in the **Capitalization Mode** input field separated by commas, such as "capslock, title, first", and a random method will be picked for each tag it modifies:
 
 * **capslock**: ALL CAPITAL LETTERS
