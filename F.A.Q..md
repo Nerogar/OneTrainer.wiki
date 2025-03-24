@@ -23,13 +23,13 @@
 
 * Are embeddings comparable to LoRAs in terms of quality/flexibility?
 > Embedding (Textual Inversion) works backward to find the tokens that matche your images, so it can only learn things that the base model already knows. For that reason they can be very flexible. They are good for persons because the model has seen a lot of different people already. But it can't learn something completely new.
-They don't require many images, 15-30 images are plenty enough, even a minimalistic dataset (~ 6 images) can work.
+They don't require many images, 15-30 images are plenty enough, even a minimalistic dataset (~ 6 images) _can_ work.
 Also note that they can be used with LoRAs.
 
 > LoRA add a set of weights to the model. They are usually used for persons, style, poses and image composition. Depending on what you're training you can make them more flexible by adding images with different poses/compositions ... They can be trained with a small dataset like 20 images but for flexibility you'll need more.
 
 * How much VRAM do I need for training ?
-> It depends on what you're training and the parameters. SD1.5 LoRA or embedding with 512 resolution can be trained with just 6Gb. But for most things you'll need 10-12 Gb. For SDXL fine tuning, 24Gb is not really enough.
+> It depends on what you're training and the parameters. SD1.5 LoRA or embedding with 512 resolution can be trained with just 6Gb. But for most things you'll need 10-12 Gb. For SDXL fine tuning, 24Gb is not really enough to do it without compromises.
 
 *  I really like to use class pics / regularization images for my trained loras like in Kohya.
 > Class images are kind of a made up concept. They are just regular images that are trained without complicated captions, and usually at a lower weight. You can easily do this in OneTrainer by adding them as a new concept, settings the repeats lower, and maybe reducing the loss weight a bit. For the captions, select "from single file", and put your class prompt in that file
