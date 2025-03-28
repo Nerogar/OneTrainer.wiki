@@ -1,5 +1,5 @@
 # LoRA Options Tab
-This tab is only visible if you are making a LoRA
+This tab is only visible if you set the mode to LoRA (top right dropdown)
 
 There are a few options on this tab.
 
