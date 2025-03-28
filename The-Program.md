@@ -1,4 +1,4 @@
-This page lets you dig into the various tabs of OneTrainer
+This page lets you dig into the explanation of various UI tabs in OneTrainer
 
 * [General](https://github.com/Nerogar/OneTrainer/wiki/General)
 * [Model](https://github.com/Nerogar/OneTrainer/wiki/Model)
