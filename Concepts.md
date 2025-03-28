@@ -1,5 +1,3 @@
-Update WIP
-
 The Concepts tab is where you tell OneTrainer where your inputs are. Concepts can be your train data, regularization data or any other data you want to train on.
 
 
