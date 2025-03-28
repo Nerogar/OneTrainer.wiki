@@ -1,5 +1,5 @@
 
-Here you define the base model you use for training and the output model you want to achieve.
+Here you define the base model you use for training, data types and the desired name of output model (This applies to both LoRA and Finetune)
 
 <img width="799" alt="model" src="https://github.com/user-attachments/assets/3d2366cf-744f-4673-8098-605127a2bc5e" />
 
