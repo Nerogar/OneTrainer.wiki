@@ -4,6 +4,8 @@ OneTrainer (OT) is your all-in-one solution for training [diffusion models](http
 
 While OT's user interface may look simple, the key to training a LoRA model involves understanding how its settings are organized and how they interact. This rudimentary guide aims to quickly assist beginners in navigating OT and training their first LoRA.
 
+This lora is a complete beginners guide. It is not a walkthrough, just an introduction
+
 ## 1. Getting Started
 
 In the top left, next to the "OneTrainer" logo, you'll find a blank dropdown list for 'configs' (presets). As a beginner, select the one you want to train.
@@ -60,9 +62,3 @@ Hit the big `Start Training` button, you can see the training progression bottom
 Finally test the LoRA with inference software. Does it perform as you expect? Congraluations! If not, welcome to the world of diffusion. Its an interative process. Whilst extensive testing is beyond the scope of this guide here is a keyword to search for:
 
 XYZ grid extension (generates grids of images for eval) [A111](https://github.com/AUTOMATIC1111/stable-diffusion-webui) or [SwarmUI](https://github.com/mcmonkeyprojects/SwarmUI)
-
-
-
-
-
-
