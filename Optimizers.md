@@ -1,5 +1,4 @@
-WIP
-# First Things First
+# Breaking down Optimizers
 
 ![image](https://github.com/Nerogar/OneTrainer/assets/132208482/0b40c78e-7ad3-4c9c-988a-0efee36f30da)
 
@@ -26,7 +25,9 @@ All standard optimizers are also available in 8bit.
 If you aren't put off by complex mathematical formulas, a good introductory technical video that discusses some of these optimizers is [here](https://www.youtube.com/watch?v=NE88eqLngkg)
 
 _**Note: The 8 bit versions save VRAM by using 8-bit quantization. There is a quality trade off for doing this.**_
+
 ***
+
 ### The DAdapt Family of Optimizers 
 (Distributed Adaptive Decay Adaptation with Parametrized Timestep). 
 These optimizers are adaptive versions of standard optimizers
@@ -35,7 +36,9 @@ These optimizers are adaptive versions of standard optimizers
 * DADAPT_ADAN
 * DADAPT_LION
 * DADATP_SGD
+
 ***
+
 ### The Unique Adaptive Optimizer
 * Prodigy - A special optimizer and a favorite as it is easy to use but it can also be hard to get the exact results you are looking for. While pure ADAM or ADAMW can provide better results, Prodigy is a good starting point if you have no idea what learning rate to use or number of steps are needed.  Prodigy is VRAM intensive (especially for 1024x models) and is likely only able to be used for LoRA or Embeddings training unless you have massive amounts of VRAM. Prodigy is ADAMW under the hood.  Tensorboard can be used to see what learning rate Prodigy stabilizes at for use in AdamW or AdamW 8bit.
 ***
