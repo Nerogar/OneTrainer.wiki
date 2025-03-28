@@ -2,10 +2,10 @@ During training, the model learns to reconstruct an image from noise. We want th
 
 To catch the moment when the model stops generalizing and starts memorizing specific images, we use the validation process, which replicates the same steps as training: prediction and loss calculation, but with a few key differences:
 
--It does not update the model weights, so it doesn't affect the training process or modify the model.
--It uses the validation concept.
--The batch size is set to 1 (Why? I don't remember 😃). Since that there is no aspect ratio bucketing, and you can use any number of images.
--For each validation run, predict is performed on every image in the validation concept, and the loss is averaged within the concept.
+- It does not update the model weights, so it doesn't affect the training process or modify the model.
+- It uses the validation concept.
+- The batch size is set to 1 (Why? I don't remember 😃). Since that there is no aspect ratio bucketing, and you can use any number of images.
+- For each validation run, predict is performed on every image in the validation concept, and the loss is averaged within the concept.
 
 So, the prediction and loss calculation are performed on images that are not present in the training dataset but share the same meaning or concept. If you are using captions for training images, use captions for validation images too.
 
