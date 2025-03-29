@@ -31,7 +31,7 @@ _Normalize Masked Area Loss_: a toggle (on/off), should be used when the masked 
 
 ## Validation
 
-Validation is a technical way to determine when your training starts to overfit. A prediction is performed on every image in the validation concept, and the loss is averaged within the concept. More info on loss and what validation does can be found [here](https://github.com/Nerogar/OneTrainer/wiki/Validation-%E2%80%90-Explained-by-its-author).
+Validation is a technical way to determine when your training starts to overfit. A prediction is performed on every image in the validation concept, and the loss is averaged within the concept. More info on loss and what validation does can be found [here](https://github.com/Nerogar/OneTrainer/wiki/How-Validation-works).
 
 Steps to enable it:
 
