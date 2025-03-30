@@ -1,4 +1,4 @@
-This page is development and/or advanced audiences on topics related to aspects of OneTrainer. Not for general use:
+The below links are developer focused and/or for advanced audiences on topics related to aspects of OneTrainer. Not for general use:
 
 * [Developing on Clouds](https://github.com/Nerogar/OneTrainer/wiki/Developing-on-Clouds)
 * [Quickstart for Developers](https://github.com/Nerogar/OneTrainer/blob/master/docs/QuickStartGuide.md)
