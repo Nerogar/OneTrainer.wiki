@@ -46,7 +46,7 @@ You may click on the `training` tab but we recommend sticking with the default v
 ## 6. Samples and backup
 Optional but useful. Sampling generates images using your currently-being-trained model, allowing you to visually observe its progress. As a beginner, you might not know what to look for yet.
 
-For more information, check this [page](https://github.com/Nerogar/OneTrainer/wiki/Sampling-and-Backup).
+For more information, check these pages: [Backup and Save](https://github.com/Nerogar/OneTrainer/wiki/Backup-and-Save), [Sampling](https://github.com/Nerogar/OneTrainer/wiki/Sampling)
 
 ## 7. Lora tab
 Next click on the `LoRA` tab
