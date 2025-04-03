@@ -22,5 +22,5 @@ Skips the first X number of saves. This can be useful if the initial training st
 **Save Filename Prefix**
 
 By default, saves follow the naming format:
-`YYYY-MM-DD_HH-mm-SS-save-Step-Epoch`.
+`YYYY-MM-DD_hh-mm-ss-save-Step-Epoch`.
 This setting allows you to define a custom prefix for your frequent save files, making it easier to organize and identify different training runs.
