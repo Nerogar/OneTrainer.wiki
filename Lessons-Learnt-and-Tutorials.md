@@ -231,7 +231,7 @@ I've confirmed OneTrainer works well for SDXL LoRA training using ROCm on Arch L
 - You can put changes to the environment (`export FOO=BAR`) into the beginning of the `start-ui.sh` file to have them applied on every launch
 - If your card technically doesn't support ROCm (like the 6700 XT), you can pretend it's a different card with `export HSA_OVERRIDE_GFX_VERSION=10.3.0`
 - If you get an error that mentions `hipblaslt`, work around it with `export TORCH_BLAS_PREFER_HIPBLASLT=0`
-- If you get crashes due to memory corruption, e.g. "malloc(): corrupted top size", you can work around this by using `tcmalloc`. Install `google-perftools` and launch OneTrainer with `LD_PRELOAD=/usr/lib/libtcmalloc.so.4`
+- If you get crashes due to memory corruption, e.g. "malloc(): corrupted top size", you can work around this by using `tcmalloc`. Install `google-perftools` and launch OneTrainer with `LD_PRELOAD=/usr/lib/libtcmalloc.so.4`. I've also had good experiences using `jemalloc` by instead preloading `/usr/lib/libjemalloc.so.2`
 - If you have environment variables set up for other training software in your `~/.bashrc`, they can interfere with OneTrainer and cause hard-to-debug issues. In that case, try unsetting env vars like `HCC_AMDGPU_TARGET`, `PYTORCH_HIP_ALLOC_CONF`, and `HIP_VISIBLE_DEVICES` before launching OneTrainer
 - If you're having VRAM issues due to memory fragmentation, try setting `export PYTORCH_HIP_ALLOC_CONF="max_split_size_mb:128"`. 
   - Different values for `max_split_size_mb` may help, depending on your setup; 512 didn't work for me, but 128 did. 
@@ -258,23 +258,28 @@ I've confirmed OneTrainer works well for SDXL LoRA training using ROCm on Arch L
   - The following lines, up to the line that says `return model`, contain the code for the `load` function
   - Add a new line that reads `model.vae.enable_tiling()` immediately before the `return model` line, so you end up with something [like this](https://gist.github.com/tehybel/656a3f8fa8df20cf8665b1793fb1745a)
 
-#### Freezes and hangs
-
-I don't think getting full system freezes is the norm, but I'll document how I worked around it in my case. I had freezes whenever I used `rocm`, both for SD training and inference.
+#### Stuttering and lagg during training on Linux
 
 - If you don't have a lot of RAM (<= 16 GiB), and your system gets unresponsive and stutters during training, it's likely because memory contents are getting swapped out to disk.
   - You can check if this is happening by running `watch -d -n1 free -mh` while you train
   - If your system is swapping, you may want to try tweaking `vm.page-cluster`, `vm.swappiness` and `vm.vfs_cache_pressure` for better performance. Also consider benchmarking zram/zswap on/off.
-  - I've also found `sudo sysctl vm.compaction_proactiveness=100` to help keep the training process proceeding smoothly over time.
-- If you get full system crashes/freezes during training, it's likely due to bugs in the amdgpu driver.
-  - Experiment with different kernel command-line parameters to the `amdgpu` driver. I haven't figured out precisely which one(s) are required, but my system switches between unstable and fully stable whenever I add/remove this combination: `amdgpu.ppfeaturemask=0xfff7ffff amdgpu.dpm=1 amdgpu.aspm=0 amdgpu.msi=1 amdgpu.no_system_mem_limit=1 amdgpu.bapm=0 amdgpu.lbpw=0 amdgpu.modeset=1 amd_iommu=on amdgpu.gpu_recovery=1 amdgpu.noretry=0 amdgpu.lockup_timeout=20000,60000,20000,20000`
-  - Different people seem to crash with different root causes, so the above may not fix your issues, if any. 
-  - At first, I had some success setting `amdgpu.gpu_recovery=1 amdgpu.noretry=0` and testing different values for `amdgpu.reset_method`. A non-default reset method meant that rather than a full system freeze, only Xorg crashed. From there I could read the errors in `dmesg` and google those.
-  - You can find more parameters to try and tweak under the [kernel documentation](https://docs.kernel.org/gpu/amdgpu/module-parameters.html)
-- Freezes could also be a hardware issue. Check that your PSU is strong enough, that your GPU isn't overheating, and that it's seated properly in the PCIe slot. Also check its power connectors.
-- If your system freezes, consider temporarily adding a little voltage (slowly working up to +50 mV or so; more may be unsafe!) to check if this helps with stability.
+  - I've also found `sudo sysctl vm.compaction_proactiveness=35` to help keep the training process proceeding smoothly over time.
+
+#### Debugging Freezes and hangs
+- If you get full system lockups/freezes during training, it's likely due to bugs in the amdgpu driver or hardware issues.
+- Adding the kernel parameter `amdgpu.ppfeaturemask=0xfff7ffff` allows greater control over GPU voltages and frequencies, which may help stabilize your system.
+  - If your system freezes, consider temporarily adding a little voltage (slowly working up to +50 mV or so; more may be unsafe!) to check if this helps with stability.
   - Lowering max memory clocks temporarily is also worth a shot, to see if it's a VRAM corruption issue due to high speeds or too-low voltage
   - You can make these changes by setting the `ppfeaturemask` kernel parameter to allow overclocking, then rebooting, then using e.g. `lact` or `corectrl` to set the values.
+- I made debugging progress by setting `amdgpu.gpu_recovery=1 amdgpu.noretry=0` and testing different values for `amdgpu.reset_method`. A non-default `reset_method=3` meant that rather than a full system freeze, only Xorg crashed. From there I could read the errors in `dmesg` and google those.
+  - You can find more parameters to try and tweak under the [kernel documentation](https://docs.kernel.org/gpu/amdgpu/module-parameters.html)
+- When running any kind of `ROCm`-based softwware, including SD training and inference, my system would freeze completely. Errors in dmesg included:
+  - `amdgpu: Queue preemption failed for queue with doorbell_id: 80004008` into `amdgpu: GPU reset(1) succeeded`
+  - `amdgpu: ring gfx_0.0.0 timeout, signaled seq=550221, emitted seq=550223` into ` VRAM is lost due to GPU reset`
+  - `[drm:amdgpu_cs_ioctl [amdgpu]] *ERROR* Failed to initialize parser -125`
+  - `amdgpu: Failed to evict queues of pasid 0x8006` / `amdgpu: Failed to evict process queues`
+- Added months later: the source of all my instability was the `GFXOFF, DS_GFXCLK, BACO` features. I disabled all three via a firmware write using MorePowerTool. I've had 100% stability since.
+- Freezes could also be a hardware issue. Check that your PSU is strong enough, that your GPU isn't overheating, and that it's seated properly in the PCIe slot. Also check its power connectors.
 
  
 #### Other tips and tricks
