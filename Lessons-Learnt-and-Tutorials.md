@@ -281,6 +281,9 @@ I don't think getting full system freezes is the norm, but I'll document how I w
 
 - You can use `Tools` -> `Profiling Tool` -> `Dump stack` to see where the program is hanging or what's causing a slowdown
 - The CAME optimizer seems to be extremely effective for me compared to other optimizers, and I've heard others mention this on AMD hardware as well
-- I've found the `lact` software handy to change voltages and max frequencies on my card
-- You can also control and monitor your GPU with `radeontop`, `rocm-smi`, and `corectrl`.
-
+- I've found the `lact` software handy to change voltages and max frequencies on my card.
+- You can also control and monitor your GPU with `radeontop`, `amd-smi` / `rocm-smi`, and `corectrl`.
+- To use the 8-bit optimizers on AMD cards, build ROCm-bitsandbytes from source by following the [AMD instructions](https://rocm.blogs.amd.com/artificial-intelligence/bnb-8bit/README.html). Specifically: 
+  - Grab the source with `git clone --recurse https://github.com/ROCm/bitsandbytes && cd bitsandbytes && git checkout rocm_enabled`
+  - Build it with ` pip install -r requirements-dev.txt && cmake -DCOMPUTE_BACKEND=hip -DBNB_ROCM_ARCH="gfx1030" -S .  && make`
+  - Then install bitsandbytes from the current folder with `pip install .` after activating your OneTrainer `venv`
