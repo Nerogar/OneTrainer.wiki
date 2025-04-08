@@ -26,6 +26,7 @@ Features:
 Features:
 * More specific focus on tag captioning compared to taggui, downside is less models: Supports SW-v3, JoyTag and WD1.4
 * Image Cropping, resize, sorting and sequential renaming
+* Uses only ONNX models meaning you can run on CPU
 * Tag redundancy removal and experimental merging
 * Slightly better filtering
 
