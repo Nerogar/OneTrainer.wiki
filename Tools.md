@@ -15,7 +15,7 @@ With the manual paint features, you can mask an area off and then use the fill o
 
 _**Do not forget to press enter after you are done manually editing your mask! Changes will not be saved unless you press enter**_
 
-### Video Tools
+## Video Tools
 
 This provides some basic tools for getting screenshots from videos, splitting long videos into short clips, and downloading videos from urls. It may be necessary to install [ffmpeg](https://www.ffmpeg.org/) for some video formats.
 
@@ -36,6 +36,6 @@ Specify the number of images to capture per second, default is 0.5 which is one 
 **Download** - Provide either a single link or a list of links (.txt file with each link on a separate line) to download to a specified output directory. Uses [yt-dlp](https://github.com/yt-dlp/yt-dlp), which supports a wide variety of sites. Additional arguments can be provided, see the yt-dlp github page for a list of applicable args and supported websites. The default arguments just reduce the spam in the terminal window while displaying download progress.
 
 
-### Convert Model Tools
+## Convert Model Tools
 
 Convert between different model formats.
