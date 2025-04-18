@@ -16,6 +16,8 @@
 
 > [Concepts](https://github.com/Nerogar/OneTrainer/wiki/Concepts)
 
+>> [AR Buckets](https://github.com/Nerogar/OneTrainer/wiki/Aspect-Ratio-Bucketing)
+
 > [Training](https://github.com/Nerogar/OneTrainer/wiki/Training)
 
 >> [Optimizers](https://github.com/Nerogar/OneTrainer/wiki/Optimizers)
