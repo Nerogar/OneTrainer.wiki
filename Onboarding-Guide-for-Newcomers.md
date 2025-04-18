@@ -40,7 +40,7 @@ In `Path` provide the path to your dataset. In the `Prompt Source`, indicate how
 
 For more information on concept options, check the dedicated [Concept](https://github.com/Nerogar/OneTrainer/wiki/Concepts) page.
 
-For detailed information on aspect ratios and bucketing, check the [AR](https://github.com/Nerogar/OneTrainer/wiki/Aspect-Ratio-Bucketing) page.
+For detailed information on aspect ratios and bucketing, check the [AR Buckets](https://github.com/Nerogar/OneTrainer/wiki/Aspect-Ratio-Bucketing) page.
 
 ## 5. Training
 You may click on the `training` tab but we recommend sticking with the default values for now. Check this [page](https://github.com/Nerogar/OneTrainer/wiki/Training) for more information
