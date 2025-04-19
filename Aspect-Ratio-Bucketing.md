@@ -26,16 +26,25 @@ crop jitter augmentation is enabled it will randomly distribute the cropping req
 
 In summary we try to make the smallest possible adjustments to the image.
 
-## all_possible_input_aspects
+## all_possible_input_aspects in (width, height)
+* (4.0, 1.0),
+* (3.5, 1.0),
+* (3.0, 1.0),
+* (2.5, 1.0),
+* (2.0, 1.0), 
+* (1.75, 1.0), Common Widescreen (16/9)
+* (1.5, 1.0),
+* (1.25, 1.0),
 * (1.0, 1.0), Square
 * (1.0, 1.25), 
-* (1.0, 1.5), 
+* (1.0, 1.5), Common Portrait
 * (1.0, 1.75), 
-* (1.0, 2.0), Common Widescreen
+* (1.0, 2.0), 
 * (1.0, 2.5),
 * (1.0, 3.0), 
 * (1.0, 3.5), 
-* (1.0, 4.0),
+* (1.0, 4.0)
+
 
 ## Example ‘Dataset’ of 4 Images
 
@@ -49,9 +58,9 @@ Lets use the 1920 x 1080 as an example
 
 ### 16:9 - 1920 x 1080 (2.073M pixels) Example
 1. Determine AR - divide image width by height = 1.7
-2. Looking at the available buckets, our closet match is 1:1.75, however its not an exact match
+2. Looking at the available buckets, our closet match 1.75:1, however its not an exact match
 3. The image is also over our pixel budget so we proportionally scale down the image to 1365 × 768 (1.048M pixels)
-4. Now to make it fit the 1:1.75 bucket we must reduce its width, so we crop 21 pixels from the width
+4. Now to make it fit the 1.75:1 bucket we must reduce its width, so we crop 21 pixels from the width
 ![image](https://github.com/user-attachments/assets/f9be4ac6-fccc-4ce4-90e1-5e252f1a61a9)
 
 ## Conclusion
