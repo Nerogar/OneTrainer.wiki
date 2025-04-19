@@ -6,7 +6,7 @@
 * Pixel Limit (aka Budget): 1,048,576 pixels
 * (Because 1024×1024=1,048,576)
 
-Handling AR’s properly = better image generations. OneTrainer uses Aspect Ratio Bucketing. Here's how it works
+Handling AR’s properly = better image generations. OneTrainer uses Aspect Ratio Bucketing. Here's how it works.
 
 ## Creating Aspect Ratio Buckets
 * Defines buckets relative to training resolution using all_possible_input_aspects
