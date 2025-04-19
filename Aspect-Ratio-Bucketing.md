@@ -64,6 +64,6 @@ Lets use the 1920 x 1080 as an example
 ![image](https://github.com/user-attachments/assets/f9be4ac6-fccc-4ce4-90e1-5e252f1a61a9)
 
 ## Conclusion
-* An aspect ratio bucket is an aspect ratio adjusted to your training resolution.
+* An aspect ratio bucket is an aspect ratio adjusted to the pixel budget.
 * Images are scaled / cropped to match the closest possible bucket.
 * During training, a batch size can only be filled with images on the same bucket. That explains a potential image drop when using a batch size greater than 1 and images on different ratio.
