@@ -48,6 +48,7 @@ Notes:
 * In (D3voz) version prompt options can be edited in gui_updated.py (section EXTRA_OPTIONS_LIST), it updates the UI and the command sent to the model but as Alpha Two is not a general instruction follower, it will not follow prompts outside its training data well. Use this feature with caution.
 * Do not support webp format by default (D3voz) but you can enable it in gui_updated.py (load_images class, image_extensions constant).
 * I've maded some modifications on it to support webp format, exclude masked images from the image selection and add an option to generate captions as new lines. You can get the files [here (discord)](https://discord.com/channels/1102003518203756564/1291333024356630658/1333717333549518930).
+* The requirements file uses an old version of transformers (4.44) that will give a bitsandbytes error. Update transformers (confirmed working with 4.49).
 
 ## Image Manipulation
 
