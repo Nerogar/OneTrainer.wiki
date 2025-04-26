@@ -109,12 +109,12 @@ OneTrainer Default Values Listed. Recommended Values Listed After Default, if ap
 Prodigy Plus Notes: 
 * Learning Rate should be 1
 * Scheduler should be constant (schedule free)
-* Gradient Clipping should disabled (option cleared on train tab)
-* Limited to BF16/FP32 usage
+* Gradient Clipping should be disabled (option cleared on train tab)
+* Limited to BF16/FP32 usage (model weights? Train type? Need to test)
 * Prodigy Plus can set different learning rates for different groups (split groups setting)
 * Prodigy Plus can work with finetunes. Set initial LR to 1e-8 to ensure it finds a correct low LR.
-* Prodigy Plus does not seem to like accumulation steps (more tests needed)
-* The Prodigy steps setting will disable Prodigy calculations after the steps setting given, freeing up VRAM and calculation time. This will also prevent standard prodigy behavior of a steadily increasing LR, although the author has stated that the schedulefree should fight this as well.
+* Prodigy Plus does not seem to like accumulation steps, it really slows down the process for finding the LR (more tests needed)
+* The Prodigy steps setting will disable Prodigy calculations after the reaching the steps given, freeing up VRAM and calculation time. This will also prevent standard prodigy behavior of a steadily increasing LR, although the author has stated that the schedulefree should fight this as well.
 
 ***
 
