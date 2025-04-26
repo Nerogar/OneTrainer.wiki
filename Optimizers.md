@@ -41,6 +41,9 @@ These optimizers are adaptive versions of standard optimizers
 
 ### The Unique Adaptive Optimizer
 * Prodigy - A special optimizer and a favorite as it is easy to use but it can also be hard to get the exact results you are looking for. While pure ADAM or ADAMW can provide better results, Prodigy is a good starting point if you have no idea what learning rate to use or number of steps are needed.  Prodigy is VRAM intensive (especially for 1024x models) and is likely only able to be used for LoRA or Embeddings training unless you have massive amounts of VRAM. Prodigy is ADAMW under the hood.  Tensorboard can be used to see what learning rate Prodigy stabilizes at for use in AdamW or AdamW 8bit.
+### The Even More Unique Adaptive Optimizer
+* Prodigy Plus- Prodigy Plus is an optimizer that has tried to add the best features of all optimizers into itself. The main benefits of Prodigy Plus is the ability to use Prodigy as a Schedule Free Optimizer with fused back pass and stochastic rounding and many, many other features.
+
 ***
 ### The Special 
 * Adafactor - Adafactor can be used as a low memory ADAMW with a constant (or other) scheduler or as an adaptive optimizer with the Adafactor scheduler. 
@@ -81,6 +84,40 @@ D coeff effect on LR with Cosine
 
 
 ***
+
+### Prodigy Plus Specific Settings Details
+First and foremost, note that Prodigy Plus comes from https://github.com/LoganBooker/prodigy-plus-schedule-free
+
+Prodigy Plus has MANY experimental features. They will only be mentioned here. It is unknown if they will help, hurt or even work and we kindly ask you to use them at your own risk.
+
+OneTrainer Default Values Listed. Recommended Values Listed After Default, if applicable (WIP)
+| |  |
+|-----------------------------------------------------------|---------------------------------------------------------|
+| Beta1: 0.9                 | Beta2: 0.99 |
+| Beta3: Blank                                          | Weight Decay: 0.0                                      |
+| Weight_decay_by_lr: True | Bias Correction: False (True?)                                  |
+| Inial D: 1e-06 (1e-08 for finetune) | D Coefficienct: 1.0    |
+| Prodigy Steps: 0    | use speed: disabled (EXPERIMENTAL)                    |
+| EPS: 1e-08  | split groups: Enabled                      |
+| split_groups_mean: Enabled   |  factored: enabled                     |
+| factored_fp32: Enabled   |  fused Back Pass: disabled (enabled for finetune on low VRAM system)       |
+| use_stableadamw: Enabled   |  use_muon_pp: disabled (EXPIREMENTAL)      |
+| use_cautious: disabled   |  use_grams: disabled (EXPIREMENTAL)      |
+| use_cautious: disabled (EXPIRMENTAL)   |  use_focus: disabled (EXPIREMENTAL)      |
+| Stochastic Rounding: Enabled   |      |
+
+Prodigy Plus Notes: 
+* Learning Rate should be 1
+* Scheduler should be constant (schedule free)
+* Gradient Clipping should disabled (option cleared on train tab)
+* Limited to BF16/FP32 usage
+* Prodigy Plus can set different learning rates for different groups (split groups setting)
+* Prodigy Plus can work with finetunes. Set initial LR to 1e-8 to ensure it finds a correct low LR.
+* Prodigy Plus does not seem to like accumulation steps (more tests needed)
+* The Prodigy steps setting will disable Prodigy calculations after the steps setting given, freeing up VRAM and calculation time. This will also prevent standard prodigy behavior of a steadily increasing LR, although the author has stated that the schedulefree should fight this as well.
+
+***
+
 
 ### Adafactor Specific Settings Details (Adaptive)
 Default Values Listed. Recommended Values Listed After Default, if applicable
