@@ -9,7 +9,7 @@ To catch the moment when the model stops generalizing and starts memorizing spec
 
 So, the prediction and loss calculation are performed on images that are not present in the training dataset but share the same meaning or concept. If you are using captions for training images, use captions for validation images too.
 
-Images commonly found on the internet show that the best checkpoint is where the validation loss curves and starts increasing instead of decreasing. This indicates the moment when the model begins to overfit.
+Studies done by BFL show the best checkpoint is just after where the validation loss curves and starts increasing instead of decreasing. This indicates the moment when the model begins to very slightly overfit.
 
 ![Val1](https://github.com/user-attachments/assets/5783a9f0-08f6-4b7a-84a2-15bc88602897)
 
@@ -22,6 +22,6 @@ Originally, the validation feature worked like this: you tick the checkbox in th
 If you see no additional graphs, something went wrong.
 If the training loss graph and validation loss graph look identical, something went wrong.
 
-example of loss averaging
+### example of loss averaging
 
 ![Val2](https://github.com/user-attachments/assets/bb620233-64a1-41f0-84a7-a4f860a4a267)
