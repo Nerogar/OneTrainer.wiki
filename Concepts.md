@@ -42,9 +42,8 @@ This section covers basic information, balancing, and caching settings.
 - **Enabled (Default: True):**  
   A toggle mirroring the one on the previous tab (concepts); it controls whether OneTrainer will train using this concept.
 
-
 - **Validation concept (Default: False):**  
-  A toggle controling whether a concept is used for validation or not.
+  A toggle controling whether a concept is used for validation or not. See [How Validation Works](https://github.com/Nerogar/OneTrainer/wiki/How-Validation-works) for more info
 
 - **Path (Default: Blank):**  
   Enter or paste the path to your concept images. You can also click the (...) button to browse for the folder.
