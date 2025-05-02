@@ -114,7 +114,7 @@ Randomizes the order of tags within a caption. This helps neutralize any uninten
 
 **Keep Tag Count** will specify a number of tags to always keep at the front of the caption. If training a LoRA on a specific concept, it's a good idea keep that concept's name (aka the "trigger word") at the front to have the training focus on it more closely.
 
-### Tag Dropout
+### Tag/Caption Dropout
 
 Randomly removes some tags to help improve performance on shorter prompts. However, dropping too many tags might reduce the model’s ability to distinguish concepts. Both **Keep Tag Count** and **Delimiter** settings apply to this process.
 
