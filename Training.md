@@ -146,3 +146,7 @@ Internally, this sets the mixed precision data type when doing the forward pass 
 ### Loss Weight Function
 
 We reccomend using `min_snr_gamma` with a value of 5 for SD1.5 and SDXL. For other models you will need to enquire with humans and google.
+
+### Rescale Noise Scheduler
+
+This enables V-pred and ZTSNR for the model. Do not enable `min_snr_gamma` if you choose to enable Rescale Noise Scheduler as it will lead to greyed out samples soon enough.
