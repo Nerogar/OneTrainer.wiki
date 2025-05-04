@@ -150,3 +150,6 @@ We reccomend using `min_snr_gamma` with a value of 5 for SD1.5 and SDXL. For oth
 ### Rescale Noise Scheduler
 
 This enables V-pred and ZTSNR for the model. Do not enable `min_snr_gamma` if you choose to enable Rescale Noise Scheduler as it will lead to greyed out samples soon enough. This is the feature that enabled NAIv3 to have dramatically better fidelity gens verus SDXL. https://arxiv.org/abs/2409.15997
+
+### Force Circular Padding
+If you wish to train seamless game textures, enable this. Otherwise leave it off.
