@@ -3,7 +3,7 @@ This tab allows you to add additional embeddings to your training.
 ![image](https://github.com/user-attachments/assets/356eb7b7-c6cc-4362-ad03-471a42bef67c)
 
 # Description
-A technique for adding text embeddings into ANY training. This is not limited to LoRA training and can be used with FineTunes or even just to train multiple embeddings without training any Unet, DIT or Text Encoder(s). 
+Commonly known as "Pivotal tuning" this is a technique for adding text embeddings into ANY training. This is not limited to LoRA training and can be used with FineTunes or even just to train multiple embeddings without training any Unet, DIT or Text Encoder(s). 
 
 The additional embeddings tab will always be available, no matter what type of training you are doing. This is how you can combine additional embeddings with LoRA training or a FineTune.
 
