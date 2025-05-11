@@ -19,7 +19,7 @@ That is it. Now you have a concept that will be used as prior prediction for you
 ## Guidance
 Practical guidelines for prior prediction are a work in progress.  This section will be updated as more information is found.
 
-* What you should you NOT use for your prior prediction concept?
+* What should you NOT use for your prior prediction concept?
 	* Your training dataset with the same captions.  The model will be confused by this setup, so do not do it.
 * What should you use for your prior prediction set?
 	* Related concept with simple captions (from joycaption or similar)
@@ -31,7 +31,7 @@ Practical guidelines for prior prediction are a work in progress.  This section 
 * What batch size should I use?
 	* Batch sizes of 1 and 2 have been both tested.
 
-* What LR do I need?
+* What LR do I need to use?
 	* You may need to increase your LR slightly.
 
 ## Technical Information
