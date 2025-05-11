@@ -1,7 +1,7 @@
 # Prior Preservation Background:
 A long term project by [dxqbYD](https://github.com/dxqbYD) to add a form of model preservation to Lora Training. Originally developed for use with Flux, as that model tends to more easily see lost of concepts when training a Lora. 
 
-[Original Pull Request] (https://github.com/Nerogar/OneTrainer/pull/505)
+[Original Pull Request](https://github.com/Nerogar/OneTrainer/pull/505)
 
 ## Usage
 In order to use prior prediction, you need to do the following:
