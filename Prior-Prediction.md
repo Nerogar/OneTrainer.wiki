@@ -11,17 +11,29 @@ That is it. Now you have a concept that will be used as prior prediction for you
 ## Limitations
 * Only works for Lora training.
 * Was primarily developed for use with Flux
+* Prior prediction is more closely tied to train dtype. If you change the training dtype, you may have to recache.
 
 ## Guidance
 * What you should you NOT use for your prior prediction concept?
 	* Your training dataset with the same captions.  The model will be confused by this setup, so do not do it.
 * What should you use for your prior prediction set?
-	* Related concept with simple captions
-	* Related concept with no captions
+	* Related concept with simple captions (from joycaption or similar)
+	* Related concept with no captions (not recommended, but has been shown to work)
 
 * What should the ratio of images be?
+	* 1:1 is a good starting point
+
+* What batch size should I use?
+	* Batch sizes of 1 and 2 have been both tested.
+
+* What LR do I need?
+	* You may need to increase your LR slightly.
 
 ## Technical Information
 What does prior prediction do at a technical level?
 
 If a concept is marked as a prior prediction concept, the training target is changed. Usually the model is trained to denoise any image into the training image. For prior prediction images, the model is trained to denoise the image into the same thing the original model would. It's essentially trying to prevent the model from changing for those training images
+
+## Example 
+From AI Toolkit
+![image](https://github.com/user-attachments/assets/5d9961cb-a3f9-4158-98e9-b62471828f03)
