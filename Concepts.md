@@ -78,7 +78,7 @@ This section covers basic information, balancing, and caching settings.
 
 ## Image Augmentation Tab
 
-![image](https://github.com/Nerogar/OneTrainer/assets/132208482/66d59e79-39d1-4740-b1e4-862162636d4d)
+![image](https://github.com/user-attachments/assets/f2b023ff-d77a-4b2c-ade3-a1349999757a)
 
 This tab provides options to diversify your dataset through image augmentations, which is particularly important for small datasets. Augmentations can be random or fixed—a setting that requires either disabling latent caching (by caching every epoch) or using image variations.
 
@@ -145,7 +145,10 @@ If **Force Lowercase** is enabled, the entire caption is converted to lowercase 
 
 ## Concept Statistics
 
-This tab displays detailed statistics about your concept’s files and folders. OneTrainer scans the concept folder automatically and saves details to a configuration file. If the contents change, run the scan manually to update the information.
+![image](https://github.com/user-attachments/assets/329b2a7d-9540-4c45-8130-3f66689a6916)
+
+
+This tab displays detailed statistics about your concept’s files and folders. OneTrainer scans the concept folder after you choose an option and saves details to a configuration file. If the contents change, run the scan manually to update the information.
 
 - **Basic Statistics:**  
   Quickly counts the number of images (and videos), captions, and mask files. It also reports the total file size. This scan is fast and useful for balancing.
@@ -172,3 +175,6 @@ Additional details:
 
 - **Aspect Bucketing:**  
   Shows the distribution of image aspect ratios. OneTrainer crops images to a set of aspect ratio buckets during training. Batches consist of images with the same ratio, so if there aren’t enough images of a particular aspect ratio to fill the batch, then all those images will be dropped. To avoid this, either adjust the images manually or increase repeats/samples per epoch.
+
+- **Note:**  
+  If launching from the command prompt in Windows, the statistics tab functions may not work, unless you have UTF-8 support enabled on Windows 10/11.
