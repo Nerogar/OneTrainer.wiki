@@ -1,5 +1,5 @@
 # Prior Preservation Background:
-A long term project by [dxqbYD](https://github.com/dxqbYD) to add a form of model preservation to Lora Training. Originally developed for use with Flux, as that model tends to more easily see lost of concepts when training a Lora. 
+A long term project by [dxqbYD](https://github.com/dxqbYD) to add a form of model preservation to Lora Training. Originally developed for use with Flux, as that model tends to more easily see loss of concepts or a class when training a Lora. 
 
 [Original Pull Request](https://github.com/Nerogar/OneTrainer/pull/505)
 
