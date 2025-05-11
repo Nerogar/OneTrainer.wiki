@@ -1,9 +1,11 @@
 # Prior Preservation Background:
 A long term project by [dxqbYD](https://github.com/dxqbYD) to add a form of model preservation to Lora Training. Originally developed for use with Flux, as that model tends to more easily see lost of concepts when training a Lora. 
 
+[Original Pull Request] (https://github.com/Nerogar/OneTrainer/pull/505)
+
 ## Usage
 In order to use prior prediction, you need to do the following:
-1. Create a new concept, that will be used as the prior prediction 
+1. Create a new concept, that will be used as the prior prediction concept set. 
 2. In the new concept, choose prior prediction as the concept type.
 
 That is it. Now you have a concept that will be used as prior prediction for your training run.
@@ -12,6 +14,7 @@ That is it. Now you have a concept that will be used as prior prediction for you
 * Only works for Lora training.
 * Was primarily developed for use with Flux
 * Prior prediction is more closely tied to train dtype. If you change the training dtype, you may have to recache.
+* Adaptive optimizers will likely struggle with prior prediction, as the loss for the prior prediction train steps will be very close to zero.
 
 ## Guidance
 * What you should you NOT use for your prior prediction concept?
