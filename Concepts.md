@@ -32,7 +32,7 @@ The tab comprises the following elements:
 
 ## Concepts Settings - General
 
-![image](https://github.com/Nerogar/OneTrainer/assets/132208482/b2853b89-2c82-4de5-8642-330302bee080)
+![image](https://github.com/user-attachments/assets/9071e1eb-c300-4090-baf3-565a3da7a698)
 
 This section covers basic information, balancing, and caching settings.
 
@@ -42,8 +42,8 @@ This section covers basic information, balancing, and caching settings.
 - **Enabled (Default: True):**  
   A toggle mirroring the one on the previous tab (concepts); it controls whether OneTrainer will train using this concept.
 
-- **Validation concept (Default: False):**  
-  A toggle controling whether a concept is used for validation or not. See [How Validation Works](https://github.com/Nerogar/OneTrainer/wiki/How-Validation-works) for more info
+- **Concept Type (Default: Standard):**  
+  A drop down menu where you can select if this concept is a regular training concept, a validation concept (used for validation loss) or a prior prediction concept (used for prior prediction model preservation). For validation, please see [How Validation Works](https://github.com/Nerogar/OneTrainer/wiki/How-Validation-works) for more info
 
 - **Path (Default: Blank):**  
   Enter or paste the path to your concept images. You can also click the (...) button to browse for the folder.
