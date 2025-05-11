@@ -12,11 +12,13 @@ That is it. Now you have a concept that will be used as prior prediction for you
 
 ## Limitations
 * Only works for Lora training.
-* Was primarily developed for use with Flux
+* Was primarily developed for use with Flux. Tested with SDXL and HiDream as well.
 * Prior prediction is more closely tied to train dtype. If you change the training dtype, you may have to recache.
 * Adaptive optimizers will likely struggle with prior prediction, as the loss for the prior prediction train steps will be very close to zero.
 
 ## Guidance
+Practical guidelines for prior prediction are a work in progress.  This section will be updated as more information is found.
+
 * What you should you NOT use for your prior prediction concept?
 	* Your training dataset with the same captions.  The model will be confused by this setup, so do not do it.
 * What should you use for your prior prediction set?
