@@ -43,7 +43,7 @@ This section covers basic information, balancing, and caching settings.
   A toggle mirroring the one on the previous tab (concepts); it controls whether OneTrainer will train using this concept.
 
 - **Concept Type (Default: Standard):**  
-  A drop down menu where you can select if this concept is a regular training concept, a validation concept (used for validation loss) or a prior prediction concept (used for prior prediction model preservation). For validation, please see [How Validation Works](https://github.com/Nerogar/OneTrainer/wiki/How-Validation-works) for more info
+  A drop down menu where you can select if this concept is a regular training concept, a validation concept (used for validation loss) or a prior prediction concept (used for prior prediction model preservation). For validation, please see [How Validation Works](https://github.com/Nerogar/OneTrainer/wiki/How-Validation-works) for more info. For more info on prior prediction, please see [Prior Prediction](https://github.com/Nerogar/OneTrainer/wiki/Prior-Prediction).
 
 - **Path (Default: Blank):**  
   Enter or paste the path to your concept images. You can also click the (...) button to browse for the folder.
