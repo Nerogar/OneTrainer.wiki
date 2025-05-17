@@ -110,7 +110,7 @@ Prodigy Plus Notes:
 * Learning Rate should be 1
 * Scheduler should be constant (schedule free)
 * Gradient Clipping should be disabled (option cleared on train tab)
-* Limited to BF16/FP32 usage (model weights? Train type? Need to test)
+* Limited to BF16/FP32 usage, likely model weights.  Tested OK with FP32 Lora and FP16 train d type with SDXL.
 * Prodigy Plus can set different learning rates for different groups (split groups setting)
 * Prodigy Plus can work with finetunes. Set initial LR to 1e-8 to ensure it finds a correct low LR. (Tested with SDXL, Finetune of a finetune/merge - Bond 5.0)
 * Prodigy Plus includes second order approx. (like Adafactor). The author states your mileage may very with this feature. This feature is controlled by the Factored setting.  If you are on the edge of VRAM limits, you can also set factored_fp32 to false to use bf16. This may cause training instability however.
