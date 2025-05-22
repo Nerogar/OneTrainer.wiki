@@ -66,7 +66,7 @@ OneTrainer Default Values Listed. Recommended Values Listed After Default, if ap
 | Growth Rate: inf   | FSDP in use: False                      |
 | Slice parameters: 11 (set to 1 for embeddings) |                       |
 
-Prodigy Notes: **Learning Rate should be 1** and must be the same for both text encoders and unet. Otherwise, the lora will do nothing. The `Learning Rate Scaler` option should also be left at the default value of `NONE`. Consider not using any training warmup steps as Prodigy has its own warmup method. Prodigy's developer recommend to use Cosine with it but you can try any other.
+**Learning Rate must be 1** and must be the same for both text encoders and unet. Otherwise, the lora will do nothing. The `Learning Rate Scaler` option should also be left at the default value of `NONE`. Consider not using any training warmup steps as Prodigy has its own warmup method. Prodigy's developer recommend to use Cosine with it but you can try any other.
 
 For Safeguard warmup, it might be better to set true for short training, but can be either true/false for longer (epoch=100) training.
 For Bias Correction: sadly this is another settings where the best is really, "it depends, try both " :(
