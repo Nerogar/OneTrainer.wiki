@@ -16,6 +16,8 @@
 
 > [Concepts](https://github.com/Nerogar/OneTrainer/wiki/Concepts)
 
+>> [Validation Datasets](https://github.com/Nerogar/OneTrainer/wiki/How-to-setup-and-evaluate-validation-datasets)
+
 >> [AR Buckets](https://github.com/Nerogar/OneTrainer/wiki/Aspect-Ratio-Bucketing)
 
 > [Training](https://github.com/Nerogar/OneTrainer/wiki/Training)
