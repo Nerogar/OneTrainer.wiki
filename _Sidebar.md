@@ -18,6 +18,8 @@
 
 >> [Validation Datasets](https://github.com/Nerogar/OneTrainer/wiki/How-to-setup-and-evaluate-validation-datasets)
 
+>> [Prior Prediction Datasets](https://github.com/Nerogar/OneTrainer/wiki/Prior-Prediction)
+
 >> [AR Buckets](https://github.com/Nerogar/OneTrainer/wiki/Aspect-Ratio-Bucketing)
 
 > [Training](https://github.com/Nerogar/OneTrainer/wiki/Training)
