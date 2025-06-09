@@ -10,19 +10,6 @@ In order to use prior prediction, you need to do the following:
 
 That is it. Now you have a concept that will be used as prior prediction for your training run.
 
-## Masked Prior Preservation
-Normal masked training has an inherent drawback that the model is free to put whatever it wants in the masked area. Masked Prior Preservation is a way to try and combat this weakness. With masked prior preservation, the unmasked area is treated as a standard learning target. The masked area is treated as a prior prediction target. This is a really good way to prevent unwanted items in a training image from being learned and overwhelming a Lora. An example is that Flux and most modern models automatically create a bokeh effect on some images. If you train only with images that do not have this, your resulting lora will by default make clear images as the default.  Masked prior preservation will ensure the model retains its original settings more easily without having to try to prompt it back.
-
-To enable masked prior preservation, you need a data set with masks. The concept should be set to "normal", when you create it. You should caption the entire image, as both the normal training and prior prediction need the full caption for the image.
-
-On the train tab, you need to enable masked prior preservation by changing some settings in the masked training area.
-* Masked training needs to be enabled.
-* Unmasked probability and unmasked weight should be set to low values, 0 is what has been tested.
-* Masked Prior Preservation Weight should be set high, 1 is what has been tested.
-![image](https://github.com/user-attachments/assets/58bf49a2-790a-4fd7-b732-3441bf9bf6e9)
-
-* A known limitation with masked prior preservation is that validation sets do not work.
-
 
 ## Limitations
 * Only works for Lora training.
@@ -56,3 +43,19 @@ If a concept is marked as a prior prediction concept, the training target is cha
 ## Example 
 From AI Toolkit
 ![image](https://github.com/user-attachments/assets/5d9961cb-a3f9-4158-98e9-b62471828f03)
+
+## Masked Prior Preservation
+Masked prior preservation is related but the same as just prior prediction. It uses the concept, but it does it in a different way. The idea here would be to have only one dataset, instead of needing to add additional images. This can save time, but results will always vary.
+
+
+Normal masked training has an inherent drawback that the model is free to put whatever it wants in the masked area. Masked Prior Preservation is a way to try and combat this weakness. With masked prior preservation, the unmasked area is treated as a standard learning target. The masked area is treated as a prior prediction target. This is a really good way to prevent unwanted items in a training image from being learned and overwhelming a Lora. An example is that Flux and most modern models automatically create a bokeh effect on some images. If you train only with images that do not have this, your resulting lora will by default make clear images as the default.  Masked prior preservation will ensure the model retains its original settings more easily without having to try to prompt it back.
+
+To enable masked prior preservation, you need a data set with masks. The concept should be set to "normal", when you create it. You should caption the entire image, as both the normal training and prior prediction need the full caption for the image.
+
+On the train tab, you need to enable masked prior preservation by changing some settings in the masked training area.
+* Masked training needs to be enabled.
+* Unmasked probability and unmasked weight should be set to low values, 0 is what has been tested.
+* Masked Prior Preservation Weight should be set high, 1 is what has been tested.
+![image](https://github.com/user-attachments/assets/58bf49a2-790a-4fd7-b732-3441bf9bf6e9)
+
+* A known limitation with masked prior preservation is that validation sets do not work.
