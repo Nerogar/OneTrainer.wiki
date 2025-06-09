@@ -45,8 +45,7 @@ From AI Toolkit
 ![image](https://github.com/user-attachments/assets/5d9961cb-a3f9-4158-98e9-b62471828f03)
 
 ## Masked Prior Preservation
-Masked prior preservation is related but the same as just prior prediction. It uses the concept, but it does it in a different way. The idea here would be to have only one dataset, instead of needing to add additional images. This can save time, but results will always vary.
-
+Masked prior preservation is related but not the same as the above prior prediction. It uses the concept of prior prediction, but it does it in a different way. The idea here would be to have only one dataset, instead of needing to add additional images. This can save time, but results will always vary.
 
 Normal masked training has an inherent drawback that the model is free to put whatever it wants in the masked area. Masked Prior Preservation is a way to try and combat this weakness. With masked prior preservation, the unmasked area is treated as a standard learning target. The masked area is treated as a prior prediction target. This is a really good way to prevent unwanted items in a training image from being learned and overwhelming a Lora. An example is that Flux and most modern models automatically create a bokeh effect on some images. If you train only with images that do not have this, your resulting lora will by default make clear images as the default.  Masked prior preservation will ensure the model retains its original settings more easily without having to try to prompt it back.
 
