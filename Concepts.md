@@ -83,7 +83,7 @@ This section covers basic information, balancing, and caching settings.
 This tab provides options to diversify your dataset through image augmentations, which is particularly important for small datasets. Augmentations can be random or fixed—a setting that requires either disabling latent caching (by caching every epoch) or using image variations.
 
 - **Update Preview:**  
-  Generates a preview of your augmentations. For random settings, repeated clicks will give you a better overall view.
+  Generates a preview of your image and text augmentations. A toggle underneath the preview image can disable augmentations for previews if you need to view the unmodified image and captions. For random settings, repeated clicks will give you a better overall view of how strongly the augmentations are applied.
 
 - **Crop Jitter (Default: On):**  
   If OneTrainer needs to crop an image, this option applies a random, non-centered crop to add variety.
