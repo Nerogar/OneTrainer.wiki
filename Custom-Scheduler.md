@@ -1,4 +1,6 @@
-This page is about the custom scheduler feature found on the training tab.  This option allows you to use a scheduler not currently found in OneTrainer, but may exist elsewhere, for example in PyTorch. This feature was primarily added to be able to use the OneCycle scheduler.
+This page is about the custom scheduler feature found on the training tab.  This option allows you to use a scheduler not currently found in OneTrainer, but may exist elsewhere, for example in PyTorch. If OneCycle is of interest then this is what could allow you to implement it
+
+If still after reading this you are unsure, then don't use custom scheduler. It's a feature meant for advanced users.
 
 # Selecting
 
