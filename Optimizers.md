@@ -96,7 +96,7 @@ OneTrainer Default Values Listed. Recommended Values Listed After Default, if ap
 | Beta1: 0.9                 | Beta2: 0.99 |
 | Beta3: Blank                                          | Weight Decay: 0.0                                      |
 | Weight_decay_by_lr: True | Bias Correction: False (True?)                                  |
-| Inial D: 1e-06 (1e-08 for finetune) | D Coefficienct: 1.0    |
+| Initial D: 1e-06 (1e-08 for finetune) | D Coefficient: 1.0    |
 | Prodigy Steps: 0    | use speed: disabled (EXPERIMENTAL)                    |
 | EPS: 1e-08  | split groups: Enabled                      |
 | split_groups_mean: Enabled   |  factored: enabled                     |
@@ -116,6 +116,7 @@ Prodigy Plus Notes:
 * Prodigy Plus includes second order approx. (like Adafactor). The author states your mileage may very with this feature. This feature is controlled by the Factored setting.  If you are on the edge of VRAM limits, you can also set factored_fp32 to false to use bf16. This may cause training instability however.
 * Prodigy Plus does not seem to like accumulation steps, it really slows down the process for finding the LR (more tests needed)
 * The Prodigy steps setting will disable Prodigy calculations after the reaching the steps given, freeing up VRAM and calculation time. This will also prevent standard prodigy behavior of a steadily increasing LR, although the author has stated that the schedulefree should fight this as well.
+* If you want to use a D Coefficient of less than .9, it seems like you need to turn off d_limiter (Prodigy Plus 2.0 testing)
 
 ***
 
