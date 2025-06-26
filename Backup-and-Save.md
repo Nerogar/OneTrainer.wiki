@@ -6,7 +6,7 @@ As models evolve larger and more complex and larger consumer GPUs become availab
 * Backup - This is a backup of all of the internals that OneTrainer utilizes at a period of time. It is intended to be something that you can utilize to restart OneTrainer at this point. Changing certain functions, may require input from Nero or some others to get the exact changes on how to do this. The primary use case for backups is FineTunes with hours and hours of work where you do not want to start from the beginning again if things go different than you want.
 * Save - If you want to test your work during intermediate training steps, then these are the settings you want to focus on.
 * Backup and save are located in the workspace directory.
-* Very important: backups are only for internal usage, provided as a resuming option, never use its outputs externerally such as inference solutions. For intermediated saves of your model, use the save option.
+* Very important: backups are only for internal usage, provided as a resuming option, never use its outputs externally such as inference solutions. For intermediated saves of your model, use the save option.
 
 ## Backup Focused Settings
 * Backup after X Y. This will create a backup after X Epochs/Steps/Second/Minute/Hour/Never/Always. Note that Never and Always are special and will ignore your integer.
