@@ -1,1 +1,0 @@
-If you have any questions, contact me telegram: @alex4pr
