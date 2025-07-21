@@ -18,11 +18,9 @@ The unet encoder LR overrides the base LR if set.
 [Text and Unet encoders](https://rentry.org/59xed3#text-encoder-learning-rate)
 
 ## Masked Training 
-With masked training, you can instruct the model to focus on some parts of your training images. For example, if you want to train a subject, but less the background, this setting will help. To enable masked training, you need to add a mask for every training image. This mask is a black and white image file, where white regions define what should get the focus, and black regions less. The files need the same name as the images, with an added "-masklabel.png" extension. Masks must be in the png format. These masks can be created in the tools section, both automatically or using a painting function. When doing masked training, OneTrainer will see nothing where the mask is.  
+With masked training, you can instruct the model to focus on some parts of your training images. For example, if you want to train a subject, but less the background or some specific parts, this setting will help. To enable masked training, you need to add a mask for every training image that need it, not all images need to have a mask. This mask is a black and white image file, where white regions define what should get the focus, and black regions less. The files need the same name as the images, with an added "-masklabel.png" extension. Masks must be in the png format. These masks can be created in the tools section, both automatically or using a painting function. When doing masked training, OneTrainer will point less attention where the mask is (have a look at this [discussion](https://github.com/Nerogar/OneTrainer/discussions/347#discussioncomment-9807611) to understand better about masked training).  
 
-Note: have also a look at this [discussion](https://github.com/Nerogar/OneTrainer/discussions/347#discussioncomment-9807611) for masked training.
-
-The options available for mask training are:  
+The options available for masked training are:  
 _Unmasked probability_: the number of steps that will be run without the mask. Should be thought of as a percentage. Value: 0 to 1. Default: .1
 
 _Unmasked Weight_: The weighted loss value during unmasked training of the area where the mask is. Should be thought of as a percentage. Value: 0 to 1. Default: .1
