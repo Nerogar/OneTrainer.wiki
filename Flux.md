@@ -43,4 +43,4 @@ Flux is a DiT Transformer flowmatching model that has high learning potential bu
 * To use this model, ensure you have access to the huggingface repo, as the model is gated.
 * In OneTrainer, ensure your hf token is in the field, and use `black-forest-labs/FLUX.1-Krea-dev` as the model
 * Original Flux Loras will work with Krea, to a degree, but they lose some quality.
-* As Krea is designed as a drop in replacement for Flux.Dev, training from original Flux should apply.
+* As Krea is designed as a drop in replacement for Flux.Dev, your training settings from original Flux should apply.
