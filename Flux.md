@@ -1,3 +1,9 @@
+Table of Contents:
+* [Model Details](https://github.com/Nerogar/OneTrainer/wiki/Flux#model-details)
+* [Limitations](https://github.com/Nerogar/OneTrainer/wiki/Flux#limitations)
+* [Current Information](https://github.com/Nerogar/OneTrainer/wiki/Flux#current-information)
+
+
 This page is a work in progress as information is learned about Flux. 
 
 Flux is a DiT Transformer flowmatching model that has high learning potential but it is a very large and also slow model to work with.
@@ -30,3 +36,10 @@ Flux is a DiT Transformer flowmatching model that has high learning potential bu
 * The OneTrianer Lora can be used in Comfy in the standard Lora Loader.
 * Flux has a robust architecture. It is possible to train a LoRa at 512 or 768 and generate at 1024 with minimal loss in quality.
 * It is possible to train a Flux Lora on 12GB.  8GB cards are likely too close to the limit, and would require windows to be using a different GPU for VRAM usage as Windows can quite a bit of VRAM.
+
+### Flux Krea:
+* Black Forest Labs has released the model weights for Flux Krea
+* To use this model, ensure you have access to the huggingface repo, as the model is gated.
+* In OneTrainer, ensure your hf token is in the field, and use `black-forest-labs/FLUX.1-Krea-dev` as the model
+* Original Flux Loras will work with Krea, to a degree, but they lose some quality.
+* As Krea is designed as a drop in replacement for Flux.Dev, training from original Flux should apply.
