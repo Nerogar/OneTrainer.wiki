@@ -2,6 +2,7 @@ Table of Contents:
 * [Model Details](https://github.com/Nerogar/OneTrainer/wiki/Flux#model-details)
 * [Limitations](https://github.com/Nerogar/OneTrainer/wiki/Flux#limitations)
 * [Current Information](https://github.com/Nerogar/OneTrainer/wiki/Flux#current-information)
+* [Flux Krea](https://github.com/Nerogar/OneTrainer/wiki/Flux#flux-krea)
 
 
 This page is a work in progress as information is learned about Flux. 
