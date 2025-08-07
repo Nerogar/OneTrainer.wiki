@@ -54,7 +54,7 @@ Validation helps you clearly understand how well your training is progressing, d
 
 ### 1. **Image Uniqueness**
 
--   Every validation image **must be unique** and **cannot be present in your training dataset**.
+-   Every validation image **must be unique** and **cannot be present in your training dataset**. [^1] [^2]
     
 -   Minor modifications like cropping **do NOT count as new images**.
     
@@ -108,3 +108,9 @@ Validation helps you clearly understand how well your training is progressing, d
     -   Others offer improved generalization across varied prompts and contexts.
         
 -   By focusing exclusively on checkpoints identified clearly by these validation low points, you significantly reduce testing and guesswork after training concludes.
+
+***
+
+[^1]: https://en.wikipedia.org/wiki/Leakage_(machine_learning)
+
+[^2]: https://www.kaggle.com/code/alexisbcook/data-leakage
