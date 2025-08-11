@@ -77,6 +77,8 @@ GPU: First click on the three dots next to it to update the list. Navigate to po
 
 Same for Runpod but if you do such, we guess what connection parameters are required.
 
+Check this page for more info (Debian/Unbutu distribution):[Training on a remote Linux Server](https://github.com/Nerogar/OneTrainer/wiki/Cloud-training-on-a-remote-Linux-Server)
+
 ## Common options
 
 Install / Update OneTrainer (ON) and OneTrainer directory (/workspace/OneTrainer): keep everything as default.
