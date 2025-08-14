@@ -23,3 +23,4 @@ Server
 
 OneTrainer Settings
 
+<img width="808" height="465" alt="OTSettings" src="https://github.com/user-attachments/assets/0400b43d-f6f5-44a8-847b-ac11b301e506" />
