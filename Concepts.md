@@ -1,6 +1,6 @@
 # Concepts Tab Overview
 
-The Concepts tab configures where OneTrainer finds your training data. Concepts include train data, regularization data, or any other data you want to use during training.
+The Concepts tab configures where OneTrainer finds your training data. Concepts include training data, regularization data, or any other data you want to use during training, thus its not unexpected to have multiple concepts.
 
 ## Concepts Tab UI
 
