@@ -16,6 +16,7 @@ OneTrainer Details for Flux:
 
 Current Tests:
 * Lora works in Comfy
+* Lora works in SD.Next 
 * Lora does not work in Forge (depends on Fork?)
 * Masked prior prediction training works.
 * Prodigy Plus RC2 works with Lora Training
