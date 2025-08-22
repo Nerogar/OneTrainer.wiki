@@ -10,3 +10,16 @@ OneTrainer Details for Flux:
 * Lora's work in Comfy/Swarm (same key structure as Flux)
 * Sample Settings for OneTrainer - CFG 3, Steps 40 (Sampler is always Euler, no matter what you choose)
 * Token Limit for Chroma: 512
+* Training at 1024px is slow, even compared to Flux
+* Use of Dynamic Timestep Shift is not recommended (Chroma was not trained using it)
+
+
+Current Tests:
+* Lora works in Comfy
+* Lora does not work in Forge (depends on Fork?)
+* Masked prior prediction training works.
+* Prodigy Plus RC2 works with Lora Training
+
+VRAM usage:
+* FP8 Model weights, batch 2, 512px, 11 to 12 GB
+* 1024px, batch 2, is possible on 16GB cards (without offload) with the use of Prodigy Plus 2, factored and fused back pass but likely provides no real benefit compared to speed reduction.
