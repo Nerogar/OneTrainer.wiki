@@ -9,3 +9,4 @@ OneTrainer Details for Flux:
 * Does not currently work with DEBUG enabled (known bug)
 * Lora's work in Comfy/Swarm (same key structure as Flux)
 * Sample Settings for OneTrainer - CFG 3, Steps 40 (Sampler is always Euler, no matter what you choose)
+* Token Limit for Chroma: 512
