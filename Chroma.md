@@ -15,8 +15,8 @@ OneTrainer Details for Flux:
 
 
 Current Tests:
-* Lora works in Comfy
-* Dora works in Comfy
+* Lora works in ComfyUI (Swarm)
+* Dora works in ComfyUI (Swarm)
 * Lora works in SD.Next 
 * Lora does not work in Forge (depends on Fork?)
 * Masked prior prediction training works.
@@ -25,3 +25,7 @@ Current Tests:
 VRAM usage:
 * FP8 Model weights, batch 2, 512px, 11 to 12 GB
 * 1024px, batch 2, is possible on 16GB cards (without offload) with the use of Prodigy Plus 2, factored and fused back pass but likely provides no real benefit compared to speed reduction.
+* Configs made for various VRAM options - will be updated in wiki when published.
+
+Other Notes:
+* FP8 Finetune "works", but likely requires more research and using various versions of fp8 for forward pass vs. backward pass. Any use of this is considered strictly research.
