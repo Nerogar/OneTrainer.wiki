@@ -13,7 +13,7 @@ OneTrainer Details for Flux:
 * Lora's work in Comfy/Swarm (same key structure as Flux)
 * Sample Settings for OneTrainer - CFG 3, Steps 40 (Sampler is always Euler, no matter what you choose)
 * Token Limit for Chroma: 512
-* Training at 1024px is slow, even compared to Flux
+* Training at 1024px is slow, even compared to Flux. Note: Most training for Chroma was 512px.
 * Use of Dynamic Timestep Shift is not recommended (Chroma was not trained using it)
 
 
