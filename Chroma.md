@@ -5,6 +5,7 @@ Chroma (Chroma1.HD) is a DiT Transformer flowmatching model that is derived from
 OneTrainer Details for Flux:
 * Huggingface Link: lodestones/Chroma1-HD
 * How to use: git clone https://github.com/dxqb/OneTrainer -b chroma
+* PR: https://github.com/Nerogar/OneTrainer/pull/945
 * Do not use FULL layers, as this will include the distilled_guidance_layer, which is not recommended to train
 * Does not currently work with DEBUG enabled (known bug)
 * Lora's work in Comfy/Swarm (same key structure as Flux)
