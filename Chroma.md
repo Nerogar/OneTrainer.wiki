@@ -1,5 +1,7 @@
 This page is a work in progress as information as the Chroma fork is tested and Chroma continues to be developed.
 
+Until merged, please do not ask for help or support. The PR should be merged soon after the code is considered stable and bugs found are fixed.
+
 Chroma (Chroma1.HD) is a DiT Transformer flowmatching model that is derived from Flux Schnell.  It is not just a finetune, however. CLIP has been removed and the model now uses CFG.
 
 OneTrainer Details for Flux:
