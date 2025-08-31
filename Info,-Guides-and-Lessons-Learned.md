@@ -10,6 +10,7 @@ pixart (alpha/sigma): 120, sana: 300. May change in the future.
 # Diffusion Models
 * [Diffusion Models Overview](https://github.com/Nerogar/OneTrainer/wiki/Diffusion-Models-Overview)
 * [Info on Flux](https://github.com/Nerogar/OneTrainer/wiki/Flux)
+* [Info on Chroma]https://github.com/Nerogar/OneTrainer/wiki/Chroma
 
 # Guides
 * [OneTrainer March 2024 Guide (WIP)](https://github.com/Nerogar/OneTrainer/wiki/OneTrainer-March-2024-Guide)
