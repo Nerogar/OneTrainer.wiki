@@ -31,4 +31,4 @@ VRAM usage:
 * Configs made for various VRAM options - will be updated in wiki when published.
 
 Other Notes:
-* FP8 Finetune "works", but likely requires more research and using various versions of fp8 for forward pass vs. backward pass. Any use of this is considered strictly research.
+* ~~FP8 Finetune "works", but likely requires more research and using various versions of fp8 for forward pass vs. backward pass. Any use of this is considered strictly research.~~ Recommended to use 8GB or 16GB templates with BF16
