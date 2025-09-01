@@ -1,6 +1,6 @@
 In the general tab, you define the directories used by OneTrainer.
-![image](https://github.com/Nerogar/OneTrainer/assets/132208482/8e059014-6b15-48cd-98e2-81db535218ec)
 
+<img width="801" height="557" alt="general" src="https://github.com/user-attachments/assets/1a736b6d-088b-4bd7-922c-d04e3907367b" />
 
 * Workspace Directory (default - workspace/run): required, this directory will contain the samples generated during a training, the training settings, the backups and tensorboard logs. You can use a single folder or create a folder per project. The second option might be useful if you work on several projects/tries.
 * Cache Directory (default - workspace-cache/run): required, used during runtime to store your cached images and text.
@@ -11,6 +11,7 @@ In the general tab, you define the directories used by OneTrainer.
 * Debug Directory (default - debug): optional, only required if you switch on the Debug mode. 
 * Tensorboard (default - on): Whether to start Tensorboard when training is started. Tensorboard is used to see statistics of your training runs.  All Tensorbaord runs in a current workspace will be available for viewing.
 * Expose Tensorboard (default - off): This will move Tensorboard from the localhost to be exposed to the rest of the network.
+* Always-On Tensorboard: This starts the Tensorboard and allow you to open it for a finished training (Tensorboard logs from the Workspace Directory).
 * Validation (default - off): This will enable validation steps and add a card in the tensorboard if you are using it
 * Validate after: A free text field to input a number for how often you would like to validate.  Units are selected using the accompanying dropdown. 
 * Train device (default - cuda): A free text field for choosing the GPU to train on. Multi-GPU training is not possible, but it is possible to choose which GPU to use (example: cuda:1)
