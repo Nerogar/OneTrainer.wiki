@@ -46,7 +46,7 @@
 [Infos, Guides and Lessons Learnt](https://github.com/Nerogar/OneTrainer/wiki/Info,-Guides-and-Lessons-Learned)
 > [Misc Info](https://github.com/Nerogar/OneTrainer/wiki/Info,-Guides-and-Lessons-Learned#info)
 
-> [Diffusion Models](https://github.com/Nerogar/OneTrainer/wiki/Info,-Guides-and-Lessons-Learned#diffusion-models)
+> [Model Support](https://github.com/Nerogar/OneTrainer/wiki/Info,-Guides-and-Lessons-Learned#model-support)
 
 > [Guides](https://github.com/Nerogar/OneTrainer/wiki/Info,-Guides-and-Lessons-Learned#guides)
 
