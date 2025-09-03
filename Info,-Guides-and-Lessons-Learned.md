@@ -7,10 +7,10 @@ pixart (alpha/sigma): 120, sana: 300. May change in the future.
 * [Common Mistakes Coming From Kohya](https://github.com/Nerogar/OneTrainer/wiki/Common-Mistakes-Coming-From-Kohya) If you're failing to get similar results that you could get in Kohya.
 * [Validation explained by its author](https://github.com/Nerogar/OneTrainer/wiki/How-Validation-works)
 
-# Diffusion Models
-* [Diffusion Models Overview](https://github.com/Nerogar/OneTrainer/wiki/Diffusion-Models-Overview)
-* [Info on Flux](https://github.com/Nerogar/OneTrainer/wiki/Flux)
-* [Info on Chroma](https://github.com/Nerogar/OneTrainer/wiki/Chroma)
+# Model Support
+* [Diffusion Models](https://github.com/Nerogar/OneTrainer/wiki/Diffusion-Models-Overview)
+* [Flux.1-Dev](https://github.com/Nerogar/OneTrainer/wiki/Flux)
+* [Chroma](https://github.com/Nerogar/OneTrainer/wiki/Chroma)
 
 # Guides
 * [OneTrainer March 2024 Guide (WIP)](https://github.com/Nerogar/OneTrainer/wiki/OneTrainer-March-2024-Guide)
