@@ -12,6 +12,9 @@ Validation helps you clearly understand how well your training is progressing, d
     -   Add a new concept.
         
     -   Set its type explicitly to **VALIDATION**.
+
+***
+
         
 -   Crucially, **do not** enable:
     
@@ -54,7 +57,7 @@ Validation helps you clearly understand how well your training is progressing, d
 
 ### 1. **Image Uniqueness**
 
--   Every validation image **must be unique** and **cannot be present in your training dataset**. [^1] [^2]
+-   Every validation image **must be unique**, cannot be present in your training dataset and must be **captioned**. [^1] [^2]
     
 -   Minor modifications like cropping **do NOT count as new images**.
     
