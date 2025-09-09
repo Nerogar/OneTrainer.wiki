@@ -52,7 +52,7 @@ Notes:
 
 ### Joy Caption Beta One
 
-* [Hunggig Face Space](https://huggingface.co/spaces/fancyfeast/joy-caption-beta-one)
+* [Hungging Face Space](https://huggingface.co/spaces/fancyfeast/joy-caption-beta-one)
 
 ## Image Manipulation
 
