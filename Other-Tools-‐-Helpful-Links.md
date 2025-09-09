@@ -35,7 +35,7 @@ Features:
 Caption tools using Joy Caption.
 
 * [Unofficial GUI mod by D3voz](https://github.com/D3voz/joy-caption-alpha-two-gui-mod)
-* [Hugging Face Spaces](https://huggingface.co/spaces/fancyfeast/joy-caption-pre-alpha)
+* [Hugging Face Space](https://huggingface.co/spaces/fancyfeast/joy-caption-pre-alpha)
 * [Authors Discord Thread](https://discord.com/channels/1010980909568245801/1268005663955484702)
 * [OT Discord Thread](https://discord.com/channels/1102003518203756564/1291333024356630658)
 
@@ -49,6 +49,10 @@ Notes:
 * Do not support webp format by default (D3voz) but you can enable it in gui_updated.py (load_images class, image_extensions constant).
 * I've maded some modifications on it to support webp format, exclude masked images from the image selection and add an option to generate captions as new lines. You can get the files [here (discord)](https://discord.com/channels/1102003518203756564/1291333024356630658/1333717333549518930).
 * The requirements file uses an old version of transformers (4.44) that will give a bitsandbytes error. Update transformers (confirmed working with 4.49).
+
+### Joy Caption Beta One
+
+* [Hunggig Face Space](https://huggingface.co/spaces/fancyfeast/joy-caption-beta-one)
 
 ## Image Manipulation
 
