@@ -52,7 +52,7 @@ Notes:
 
 ### Joy Caption Beta One
 
-* [Hungging Face Space](https://huggingface.co/spaces/fancyfeast/joy-caption-beta-one)
+* [Hugging Face Space](https://huggingface.co/spaces/fancyfeast/joy-caption-beta-one)
 * Taggui supports it in 4 bits or full version.
 * Comfy has nodes for full, 8bit or 4bit.
 
