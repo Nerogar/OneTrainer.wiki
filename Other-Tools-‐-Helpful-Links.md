@@ -18,7 +18,7 @@ Features:
 * Integrated Stable Diffusion token counter
 * Batch tag operations for renaming, deleting, and sorting tags
 * Advanced image list filtering
-* Automatic caption generation with models including CogVLM, LLaVA, moondream, and more
+* Automatic caption generation with models including CogVLM, LLaVA, moondream, Joy Caption and more.
 * Option to load auto-captioning models in 4-bit for reduced VRAM usage
 
 ### [Dataset Helpers](https://github.com/Particle1904/DatasetHelpers)
