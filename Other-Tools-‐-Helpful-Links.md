@@ -32,7 +32,7 @@ Features:
 
 ### [JoyCaption Alpha Two](https://github.com/fpgaminer/joycaption)
 
-Caption tools using Joy Caption.
+Caption tools using Joy Caption. Note a newer version exists (Beta one).
 
 * [Unofficial GUI mod by D3voz](https://github.com/D3voz/joy-caption-alpha-two-gui-mod)
 * [Hugging Face Space](https://huggingface.co/spaces/fancyfeast/joy-caption-pre-alpha)
@@ -53,6 +53,8 @@ Notes:
 ### Joy Caption Beta One
 
 * [Hungging Face Space](https://huggingface.co/spaces/fancyfeast/joy-caption-beta-one)
+* Taggui supports it in 4 bits or full version.
+* Comfy has nodes for full, 8bit or 4bit.
 
 ## Image Manipulation
 
