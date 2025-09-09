@@ -66,8 +66,11 @@ Automatically crops images to the closest aspect ratio from a defined list that 
 
 ### Tokenizer
 
-Use this [tool](https://huggingface.co/spaces/takarajordan/DiffusionTokenizer) to understand how texts are tokenized.
- 
+Use these tools to understand how texts are tokenized.
+
+* [Diffusion Tokenizer - Hugging Space made by takarajordan](https://huggingface.co/spaces/takarajordan/DiffusionTokenizer)
+* [Tokenizer by Novel.ai](https://novelai.net/tokenizer) 
+
 # Testing Models - Prompt helpers
 
 [TIPO](https://huggingface.co/KBlueLeaf/TIPO-500M)
