@@ -63,6 +63,11 @@ Automatically crops images to the closest aspect ratio from a defined list that 
 * [Github](https://github.com/dioxic/image-cropper)
 * [Discord Thread](https://discord.com/channels/1102003518203756564/1277207050157293618)
 
+
+### Tokenizer
+
+Use this [tool](https://huggingface.co/spaces/takarajordan/DiffusionTokenizer) to understand how texts are tokenized.
+ 
 # Testing Models - Prompt helpers
 
 [TIPO](https://huggingface.co/KBlueLeaf/TIPO-500M)
