@@ -49,3 +49,4 @@ The settings for this are the same as the Sample Prompt Config Window, but are f
 * Samples are put into the sample folder of your workspace directory when created.
 * Samples are put into subfolders, based upon the sample order (0,1,2) followed by first part of your prompt.  Note: Changing the beginning of your prompt will change the folder samples will go into after that step.
 * Manual samples go into their own subfolder.
+* Hunyuan Video sampling note - Prompts over 75 tokens in length, or close to, can cause pixelation and distortion with samples. It is recommended to keep prompts shorter when training this model. 
