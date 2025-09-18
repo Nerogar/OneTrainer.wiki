@@ -8,7 +8,7 @@ pixart (alpha/sigma): 120, sana: 300. May change in the future.
 * [Validation explained by its author](https://github.com/Nerogar/OneTrainer/wiki/How-Validation-works)
 
 # Model Support
-* Overview
+* Overview (WIP)
 * [Diffusion Models](https://github.com/Nerogar/OneTrainer/wiki/Diffusion-Models-Overview)
 * [Flux.1-Dev](https://github.com/Nerogar/OneTrainer/wiki/Flux)
 * [Chroma](https://github.com/Nerogar/OneTrainer/wiki/Chroma)
