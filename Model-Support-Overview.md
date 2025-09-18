@@ -1,4 +1,4 @@
-This overview aims to list the supported models in OT, available training types and token limit. Check their pages for more detailled information.
+This overview aims to list the supported models in OT, available training types and token limit. Check their pages for more detailed information, training resolution and architecture. All come with default presets that are stable.
 
 | Model | Fine Tune | Lora | Embedding | Max Token |
 | ----- | --------- | ---- | --------- | --------- |
