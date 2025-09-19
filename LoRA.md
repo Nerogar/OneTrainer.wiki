@@ -3,7 +3,7 @@ This tab is only visible if you set the mode to LoRA (top right dropdown)
 
 There are a few options on this tab.
 
-![image](https://github.com/user-attachments/assets/ddbf1f6d-bc41-48dd-918f-4c633e6f6fdf)
+![image](https://github.com/user-attachments/assets/db9a7d73-0902-4740-ab5c-f13fa16c66bb)
 
 * Type (default: `LoRA`): Which form of parameter-efficient fine tuning you want to use. Your options are LoRA (conventional) and LoHa (introduced by the Lycoris project).
 * LoRA base model (default: `Blank`): This allows you to load a LoRA to continue working on it (aka Resume). Alternatively, a backup folder can be used, but be warned that when loading a backup folder you are more limited in what can be done.
