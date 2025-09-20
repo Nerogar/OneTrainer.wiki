@@ -201,3 +201,21 @@ Adafactor in constant mode notes: A standard scheduler (constant, cosine, etc.) 
 * Use Triton: Whether Triton optimization should be used. type: bool
 * Warmup Initialization: Whether to warm-up the optimizer initialization. type: bool
 * Weight Decay: Regularization to prevent overfitting. type: float
+
+***
+### Advanced optimizers
+
+These are **optimizers** equipped with the newest, **advanced** techniques and methods from academic research papers.
+
+
+
+| Optimizer | Description | Best For |
+|-----------|-------------|----------|
+| `Adam_Adv` | Advanced Adam implementation | General purpose |
+| `Adopt_Adv` | Adam-variant with independent beta2 | Stable training for small batch size regimes |
+| `Prodigy_Adv` | Prodigy with D-Adaptation | Adam with automatic LR tuning |
+| `Simplified_AdEMAMix` | Adam variant with accumulator momentum | Small/large batch training when tuned correctly |
+| `Lion_Adv` | Advanced Lion implementation | General purpose |
+| `Prodigy_Lion_Adv` | Prodigy + Lion combination | Lion with automatic LR tuning |
+
+As there are many information to cover they are described in detail in a dedicated [page](https://github.com/Nerogar/OneTrainer/wiki/Advanced-Optimizers).
