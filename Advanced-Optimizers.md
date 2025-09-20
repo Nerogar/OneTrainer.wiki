@@ -1,4 +1,4 @@
-**Teaser but should be merged soon.**
+**Teaser, not available yet but should be merged soon.**
 
 These are **optimizers** equipped with the newest, **advanced** techniques and methods from academic research papers.
 
