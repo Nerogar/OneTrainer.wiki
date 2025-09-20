@@ -81,7 +81,7 @@ AdEMAMix deserves more attention for a few reasons:
 
 | Parameter | Default | Tuning Guide |
 |-----------|---------|--------------|
-| `beta3` | 0.9999  | Should be chosen based on training length:<br>• Runs ≤120k steps: keep at **0.9999**<br>• Runs >120k steps: try **0.999**<br>*Note: I keep it at 0.9999 by default, but this guide follows recommendations from the AdEMAMix paper.* |
+| `beta3` | 0.9999  | Should be chosen based on training length:<br>• Runs >120k steps: keep at **0.9999**<br>• Runs ≤120k steps: try **0.999**<br>*Note: I keep it at 0.9999 by default, but this guide follows recommendations from the AdEMAMix paper.* |
 | `alpha` | 5  | Multiplier for AdEMAMix’s EMA contribution.<br>• Value 5 may be high - consider lowering LR.<br>• If training diverges, reduce to **2–3**.<br>• Increase to strengthen AdEMAMix’s effect; decrease to weaken it. |
 
 #### Simplified_AdEMAMix:
@@ -133,9 +133,31 @@ It bounds the update step within the range `[-2, 2]`, effectively acting as buil
   2. **Simplified_AdEMAMix**: Next in line - due to its large updates based on raw, uncompressed gradients, it should yield **identical or very comparable results**.
   3. **Adam / Prodigy / Adopt**: Deliver **comparable results** - and are still worth using for the memory savings (**16x–32x smaller optimizer states**).
 
+- For optimizers (**`Adam_Adv`, `Prodigy_Adv`**): When `beta1` is set to `0` (or left unset/`None`), the optimizer will **skip the first moment (standard EMA)** entirely.  
+  ✅ This is fully compatible with `use_AdEMAMix` option, allowing you to use **only AdEMAMix’s slow EMA** while bypassing Adam’s traditional momentum.  Ideal for small-batch training where standard EMA adds little to no value
+
 - **Lion** is the optimizer most closely related to `AdEMAMix`/`Simplified_AdEMAMix`, due to its typical setting of `beta1 < beta2` (e.g., 0.9 and 0.99). This gives roughly **10x more weight to the raw gradient** compared to historical momentum. Behavior similar to `Simplified_AdEMAMix` with `alpha=10`, but using a *sign operation* instead of adaptive learning rate scaling.
 
 - `Prodigy` expects the optimizer to produce a regular update, typically in the range of ~[1, -1] (like standard `Adam`), while `Simplified_AdEMAMix` produces an update multiplied by `alpha`. This can lead to random explosions in `dlr`. To counteract this, I've implemented an automatic `d_coef` scaling. When the `Simplified_AdEMAMix` option is used with `Prodigy_Adv`, the `d_coef` is scaled to `d_coef / alpha`. This effectively tells Prodigy, "Whatever learning rate you find, you must make it `alpha` times smaller," which should resolve the explosion problem and properly align the two optimizers (tested and validated in Finetune/LoRA/Embedding).
+
+  ⚠️ Manual Tuning Still Required if `beta1` Changes:  
+  As `beta1` increases → momentum becomes “older” → updates become more aggressive (“brute”).  
+  Compensate by reducing `d_coef`:
+
+  <div align="center">
+
+  | `beta1`   | Recommended `d_coef` |
+  |-----------|----------------------|
+  | 0.99      | 1.0 (default)        |
+  | 0.995     | 0.5                  |
+  | 0.999     | 0.1                  |
+  | 0.9999    | 0.01                 |
+
+  </div>
+
+  > 📌 **Why?** Higher `beta1` extends the memory of the accumulator, causing larger cumulative updates, requiring further LR dampening via `d_coef`.
+
+  > ⚠️ **Notice** Lower `d_coef` values require more steps to find LR but it should be more stable and safe.
 
 - **Update Rule Differences Across Optimizers**:
   - `AdEMAMix`:  
