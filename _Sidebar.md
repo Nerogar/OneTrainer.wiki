@@ -26,6 +26,8 @@
 
 >> [Optimizers](https://github.com/Nerogar/OneTrainer/wiki/Optimizers)
 
+>> [Advanced Optimizers](https://github.com/Nerogar/OneTrainer/wiki/Advanced-Optimizers)
+
 >> [Custom Scheduler](https://github.com/Nerogar/OneTrainer/wiki/Custom-Scheduler)
 
 > [Sampling](https://github.com/Nerogar/OneTrainer/wiki/Sampling)
