@@ -194,8 +194,7 @@ settings:
   - initial_d: 
       • LoRA: 1e-8
       • Full fine-tune: 1e-10
-      • Input embeddings: 1e-6
-      • Output embeddings: 1e-5
+      • Embedding: 1e-7
   - d_coef: 1
   - factored: False # Can be true or false, quality should not degrade due to Simplified_AdEMAMix’s high tolerance to 1-bit factorization.
 ```
