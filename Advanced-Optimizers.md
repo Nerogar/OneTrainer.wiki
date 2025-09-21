@@ -91,10 +91,11 @@ Since Adam’s EMA has been shown to benefit large batch sizes, and AdEMAMix’s
 That’s exactly what the paper proposes: it replaces Adam’s first moment (EMA) with a **gradient accumulator**, capturing the strengths of both methods. The paper demonstrates - theoretically and empirically - that this single modified accumulator can match or even exceed the efficiency of both Adam and AdEMAMix when properly tuned.
 
 > 📌 **Key Insight from the Paper**:  
-> Classical momentum methods (e.g., Adam’s EMA) **do not accelerate the optimizer** in noisy regimes (small BS). Instead, they *accumulate and amplify gradient noise*, which can destabilize training and hinder convergence.
-> The **accumulator + `Grad α`** design in Simplified_AdEMAMix directly addresses this:
-> - The accumulator avoids exponential decay, preventing noise amplification.  
+> Classical momentum methods (e.g., Adam’s EMA) **do not accelerate the optimizer** in noisy regimes (small BS).  
+> The **accumulator + `Grad α`** design in Simplified_AdEMAMix directly addresses this:  
+> - The accumulator accelerates the optimizer by accumulating the gradients through steps.  
 > - `Grad α` scales the raw gradient, allowing controlled emphasis on recent updates, ideal for cutting through noise in small-batch training.
+
 
 ⚠️ **Important Compatibility Notes**:  
 Due to its fundamental modification of the first moment:
