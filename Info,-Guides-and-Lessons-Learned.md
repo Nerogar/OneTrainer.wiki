@@ -14,8 +14,8 @@ pixart (alpha/sigma): 120, sana: 300. May change in the future.
 * [Chroma](https://github.com/Nerogar/OneTrainer/wiki/Chroma)
 
 # Guides
-* [OneTrainer March 2024 Guide (WIP)](https://github.com/Nerogar/OneTrainer/wiki/OneTrainer-March-2024-Guide)
-A more exhaustive guide on OneTrainer built as a checklist.
+* [OneTrainer March 2024 Guide](https://github.com/Nerogar/OneTrainer/wiki/OneTrainer-March-2024-Guide)
+A more exhaustive guide on OneTrainer built as a checklist. Now outdated but still relevant in some points.
 * [Cloud Training](https://github.com/Nerogar/OneTrainer/wiki/Cloud-Training) The OT native and supported way of running on Runpod or any remote Linux server to train.
 * [Manually setup OneTrainer in Runpod](https://github.com/Nerogar/OneTrainer/wiki/Manually-setup-OneTrainer-in-Runpod) Outdated since we now natively support it in the UI, but still an option.
 
