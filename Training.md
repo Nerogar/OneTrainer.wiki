@@ -145,7 +145,7 @@ Internally, this sets the mixed precision data type when doing the forward pass 
 
 ### Layer Filter 
 
-Select which layers to train. You can choose "custom" and specify your own, comma separated. A blank value will train all layers. We recommend sticking to the default value coming with the preset.
+Select which layers to train. Possible values are attn-mlp, attn-only, blocks, full, custom. You can choose "custom" and specify your own, comma separated. A blank value will train all layers. We recommend sticking to the default value coming with the preset.
 
 ### Loss Weight Function
 
