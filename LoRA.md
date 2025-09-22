@@ -13,7 +13,7 @@ There are a few options on this tab.
 * Dropout probability (default - 0.0): A technique to help with overfitting by randomly ignoring a percentage of the training nodes at each training step. One guide (the one linked below) recommends values between .1 and .5.  Check that guide if you want to learn more.
 * LoRA weight data type (default: `float32`): What precision is used when loading the LoRA into memory. You should almost never change this
 * Bundle Embeddings (default: on): If you train additional embeddings, this will bundle them into the LoRA file. This option is only supported in Automatic1111 and SD.Next; ComfyUI does not read these.
-* Layer Preset: Selects which model layers to train. You can choose "custom" and specify your own, comma separated. But we recommend sticking with either attention only or attention+MLP.
+
 
 ## Lora Alpha Values
 Lora Alpha values and Ranks have created many conversations on the Discord, and the Discord is a good place to get more info and also search for info not in the wiki!
