@@ -205,11 +205,7 @@ Adafactor in constant mode notes: A standard scheduler (constant, cosine, etc.) 
 ***
 ### Advanced optimizers
 
-**Teaser, not available yet but should be merged soon.**
-
 These are **optimizers** equipped with the newest, **advanced** techniques and methods from academic research papers.
-
-
 
 | Optimizer | Description | Best For |
 |-----------|-------------|----------|
