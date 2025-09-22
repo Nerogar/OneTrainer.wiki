@@ -143,7 +143,9 @@ Internally, this sets the mixed precision data type when doing the forward pass 
 * Batch size: number of images sent to the GPU for processing.
 * Accumulation steps: multiplier of the batch size. Ex: if you want a batch of 16 but are limited to batch 4, set the accumulation step to 4.
 
-### Layer Filter: Selects which layers to train. You can choose "custom" and specify your own, comma separated. But we recommend sticking to the default.
+### Layer Filter 
+
+Select which layers to train. You can choose "custom" and specify your own, comma separated. A blank value will train all layers. We recommend sticking to the default value coming with the preset.
 
 ### Loss Weight Function
 
