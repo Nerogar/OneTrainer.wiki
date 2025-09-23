@@ -2,7 +2,7 @@ This overview aims to list the supported models in OT, available training types 
 
 | Model | Fine Tune | Lora | Embedding | Max Token | Inference Support (1) |
 | ----- | --------- | ---- | --------- | --------- | ----------------- |
-| SD 1.5 to 3.5 | X | X | X | 75 | All |
+| SD (1.5 to 3.5, SDXL) | X | X | X | 75 | All |
 | Flux.1-Dev | - | X | (2) | 75 | All |
 | Chroma | X | X | - |512 | Comfy |
 | Qwen | X | X | - | | Comfy |
