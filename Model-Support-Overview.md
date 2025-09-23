@@ -5,6 +5,7 @@ This overview aims to list the supported models in OT, available training types 
 | SD 1.5 to 3.5 | X | X | X | 75 |
 | Flux.1-Dev | - | X | (*) | 75 |
 | Chroma | X | X | - |512 |
+| Qwen | X | X | - | |
 | Hidream | - | X | - | |
 | Hunyuan video | - | X | - | |
 | Pixart alpha | X | - | - | |
