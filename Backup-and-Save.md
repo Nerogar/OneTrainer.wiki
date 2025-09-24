@@ -3,8 +3,8 @@
 
 Its important to clarify between a backup and a save:
 
-* `Backup` - This is a backup intended for internal use (resuming training) only.
-* `Save` - If you want to test your work during intermediate training epochs/steps, then these are the settings you want to focus on.
+* `Backup` - A Backup is for resuming training only, it will not work in inference front-ends.
+* `Save` - If you want to test intermediate training epochs/steps, then saves are what you load into inference UI's (or the final output model).
 
 NOTE: Backups and saves are located in the `workspace` directory.
 
