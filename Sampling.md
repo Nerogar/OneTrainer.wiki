@@ -45,7 +45,7 @@ The settings for this are the same as the Sample Prompt Config Window, but are f
 
 ## Notes and Comments
 * This tab can be updated during training and will update your samples and frequency when you make changes. This can lead to unattended consequences if you start to setup your next runs samples, and your current training starts a sample generation run.
-* Samples for embeddings must use the `<embedding>` placeholder to function.
+* Samples for embeddings must use the embedding placeholder to function.
 * Samples are put into the sample folder of your workspace directory when created.
 * Samples are put into subfolders, based upon the sample order (0,1,2) followed by first part of your prompt.  Note: Changing the beginning of your prompt will change the folder samples will go into after that step.
 * Manual samples go into their own subfolder.
