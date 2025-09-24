@@ -1,4 +1,4 @@
-This overview aims to list the supported models in OT, available training types and token limit. Check their pages for more detailed information, training resolution and architecture. Almost all come with default presets.
+This overview aims to list the supported models in OT, available training types and token limit. Check their pages for more detailed information, training resolution and architecture. Almost all combinations has a default preset.
 
 Inference support means the support for models trained with OT, considered inferences are Comfy/Swarm, Forge and OT sampling tool.
 
