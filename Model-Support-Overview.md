@@ -18,5 +18,6 @@ Inference support means the support for models trained with OT, considered infer
 
 Notes:
 
-*  HiDream Token limit are according to the code 120 for all four text encoders. As CLIP doesn't support 120, it might be a bug.
+* HiDream Token limit are according to the code 120 for all four text encoders. As CLIP doesn't support 120, it might be a bug.
 * There might be some exceptions on the old models like Cascade
+
