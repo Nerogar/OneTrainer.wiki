@@ -10,6 +10,7 @@ Here you define the base model you use for training, data types and the desired 
 * Output Format (default: safetensors): Here you can choose between the default safetensors and the optional checkpoint format.
 * Data Types: several options are available. The default presets (#SD1.5 LoRA, #SD1.5 Embedding, ...) will set up defaults values, you can stick to it, they work fine. Dont touch unless you have a reason.
 
+Note: To restore a specific backup (and not the latest), select the specific backup epoch **folder** you care about as the base model path.
 
 
 
