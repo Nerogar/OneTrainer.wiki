@@ -17,4 +17,5 @@ Inference support means the support for models trained with OT, considered infer
 | wuerstchen 2.0 | X | X | X | 75 | All |
 
 (1) Check the model page for more info.
+
 (2) Should work, might be exception.
