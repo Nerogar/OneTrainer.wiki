@@ -1,6 +1,6 @@
 This overview aims to list the supported models in OT, available training types and token limit. Check their pages for more detailed information, training resolution and architecture. Almost all come with default presets.
 
-Inference support means the support for models trained with OT, considered inferences are Comfy/SwarmUI, Forge and OT sampling tool.
+Inference support means the support for models trained with OT, considered inferences are Comfy/Swarm, Forge and OT sampling tool.
 
 | Model | Fine Tune | Lora | Embedding | Max Token | Inference Support |
 | ----- | --------- | ---- | --------- | --------- | ----------------- |
