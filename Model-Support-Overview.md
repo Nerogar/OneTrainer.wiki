@@ -13,7 +13,10 @@ Inference support means the support for models trained with OT, considered infer
 | Pixart alpha | X | X | X | 120 | All |
 | Pixart sigma | X | X | X | 120 | All |
 | Sana 1.6b | X | X | X | 300 | All |
-| Stable Cascade | X | (1) | (1) | 75 | All |
+| Stable Cascade | X | X | X | 75 | All |
 | wuerstchen 2.0 | X | X | X | 75 | All |
 
-(1) Should work, might be exception.
+Notes:
+
+*  HiDream Token limit are according to the code 120 for all four text encoders. As CLIP doesn't support 120, it might be a bug.
+* There might be some exceptions on the old models like Cascade
