@@ -34,4 +34,4 @@ In the general tab, you define common settings for OneTrainer and some specific 
 * When `Multi-GPU` is enabled `Train device` is not used, but only `Device Indexes`.
 * `Sequential model setup`: when enabled it will load and setup the base model in each GPU sequentially, slower but save RAM.
 * `Gradient Reduce Precision`, `Fused gradient Reduce`, `Async Gradient Reduce`, `Buffer Size (MB)` : Default values are for maximum precision but use the max of VRAM and seconds per operation. If you want to reduce the VRAM usage and accelerate operation, read their tooltips and play around with these parameters.
-* Note for Windows users: Windows is less efficient than Linux to deal with several GPU. For Lora and embedding it's not much noticiable but it will suffer a lot for fine tuning. It is highly recommended to use the Gradient Reduce settings for multi-GPU fine tuning on Windows.
+* Note for Windows users: Windows is less efficient than Linux to deal with several GPU. For Lora and embedding it's not much noticiable but it will suffer a lot with fine tuning. It is highly recommended to use the Gradient Reduce settings for multi-GPU fine tuning on Windows.
