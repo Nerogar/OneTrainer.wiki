@@ -17,7 +17,7 @@ In the general tab, you define common settings for OneTrainer and some specific 
 * `Expose Tensorboard` (default - off): This will move Tensorboard from the localhost to be exposed to the rest of the network.
 * `Always-On Tensorboard`: This starts the Tensorboard and allow you to open it for a finished training (Tensorboard logs from the current Workspace Directory).
 * `Dataloader Threads` (Default 2):  Used during caching. Increase it if your GPU can handle it, it will increase the caching time.
-* `Train device` (default - cuda): A free text field for choosing the GPU to train on, leave by default of define the GPU tou want to use, example: cuda:1
+* `Train device` (default - cuda): A free text field for choosing the GPU to train on, leave it by default of define the GPU you want to use, example: cuda:1
 * `Temp device` (default - cpu): A free text field for choosing where models will reside when not in use.  The default is CPU memory (RAM). To disable this option, the train device can be used (i.e. cuda).  
 
 ----------
