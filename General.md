@@ -23,7 +23,7 @@ In the general tab, you define common settings for OneTrainer and some specific 
 ----------
 ### Validation
 
-* These settings are optional, check [Validation Datasets](https://github.com/Nerogar/OneTrainer/wiki/How-to-setup-and-evaluate-validation-datasets) to make the best use of this feature.
+* Optional, check [Validation Datasets](https://github.com/Nerogar/OneTrainer/wiki/How-to-setup-and-evaluate-validation-datasets) to make the best use of this feature.
 * `Validation` (default - off): This will enable validation steps and add a card in the tensorboard if you are using it
 * `Validate after`: A free text field to input a number for how often you would like to validate.  Units are selected using the accompanying dropdown.
 
