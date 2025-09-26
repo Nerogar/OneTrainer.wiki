@@ -206,7 +206,7 @@ settings:
   - factored: False # Can be true or false, quality should not degrade due to Simplified_AdEMAMix’s high tolerance to 1-bit factorization.
 ```
 
- > ⚠️ **Note:** If `PRODIGY_Adv` is too slow in raising LR at the start of the training, you can try increasing `initial_d` from 1e-8 to 1e-7 for LoRAs, and from 1e-10 to 1e-9 for fine-tuning.
+ > ⚠️ **Note:**  For this preset, if `PRODIGY_Adv` is too slow in raising LR at the start of the training, you can try increasing `initial_d` from 1e-8 to 1e-7 for LoRAs, and from 1e-10 to 1e-9 for fine-tuning.
 
 ✅ **Why this works well**:
 - `beta1=beta2=0.99` stabilizes momentum while allowing `Simplified_AdEMAMix` to dominate the update direction via raw gradients.
