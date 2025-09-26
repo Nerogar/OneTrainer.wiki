@@ -176,6 +176,14 @@ It bounds the update step within the range `[-2, 2]`, effectively acting as buil
   `update = first_moment_EMA`  
   → Standard exponential moving average of gradients.
 
+- **Note for skippable hyperparameters**:  
+  - When `AdEMAMix EMA` is `False`, the `beta3 EMA` and `alpha` parameters will be skipped and have no effect.  
+  - When `Simplified_AdEMAMix` is `False`, the `grad α` parameter will be skipped and have no effect.
+
+- **Note for `PRODIGY_Adv` hyperparametes**:
+  - `beta3` = `beta3` for Prodigy's calculations; leave empty, it won’t hurt.  
+  - `beta3 EMA` = `beta3` for AdEMAMix's EMA, which you tune depending on your run length. It will only take effect when `AdEMAMix EMA` is true.
+
 #### 🧙‍♂️ Magical Preset
 
 This is the preset that worked best for me and delivered the strongest/fastest results across my tests (Finetunes/LoRAs/Embeddings):
@@ -197,6 +205,8 @@ settings:
   - d_coef: 1
   - factored: False # Can be true or false, quality should not degrade due to Simplified_AdEMAMix’s high tolerance to 1-bit factorization.
 ```
+
+ > ⚠️ **Note:** If `PRODIGY_Adv` is too slow in raising LR at the start of the training, you can try increasing `initial_d` from 1e-8 to 1e-7 for LoRAs, and from 1e-10 to 1e-9 for fine-tuning.
 
 ✅ **Why this works well**:
 - `beta1=beta2=0.99` stabilizes momentum while allowing `Simplified_AdEMAMix` to dominate the update direction via raw gradients.
