@@ -8,7 +8,7 @@ Inference support means the support for models trained with OT, considered infer
 | Flux.1-Dev | X | X | X | 75 | Lora and FT: All, Embedding: OT only |
 | Chroma | X | X | X |512 | Lora and FT: All, Embedding: OT only |
 | Qwen | X | X | - | 512 | Comfy/swarm, OT |
-| Hidream | X | X | X | 120 | All |
+| Hidream | X | X | X | 120 | OT only |
 | Hunyuan video | X | X | X | 75 | OT only |
 | Pixart alpha | X | X | X | 120 | All |
 | Pixart sigma | X | X | X | 120 | All |
