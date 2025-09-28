@@ -27,6 +27,9 @@ Before training you may want to set the `Model Output Destination`. This will be
 ## 3. Data Tab
 Navigate to the `data` tab, and ensure everything is toggled on (these should be on by default). As a beginner, you want all of these options enabled.
 
+<img width="289" height="190" alt="image" src="https://github.com/user-attachments/assets/8ef6a300-a7f8-4b8a-ae18-0605d92883a9" />
+
+
 ## 4. Concepts Tab (aka Dataset)
 Prepare your dataset with images and captions, either as separate text files or in the image names. While captions are optional, they are recommended. 90% of the work is gathering quality, diverse images and creating high quality (and varied) captions.
 
