@@ -31,11 +31,11 @@ Navigate to the `data` tab, and ensure everything is toggled on (these should be
 
 
 ## 4. Concepts Tab (aka Dataset)
-Prepare your dataset with images and captions, either as separate text files or in the image names. While captions are optional, they are recommended. 90% of the work is gathering quality, diverse images and creating high quality (and varied) captions.
+Navigate to the `concept` tab. This is where you would configure your dataset, either as separate text files or in the image names. While captions are optional, they are recommended. 90% of the work is gathering quality, diverse images and creating high quality (and varied) captions.
 
 You can also use the Tools tab to open your dataset and generate captions using auto captioners/taggers, but this is beyond the scope of this guide.
 
-Once your dataset is ready, navigate to the `concepts` tab. Click on `add concept`, then click on the newly added item. This will open a new modal (window).
+Click on `add concept`, then click on the newly added item. This will open a new modal (window).
 
 ![image](https://github.com/Nerogar/OneTrainer/assets/18110006/90e1bfec-2683-4f57-8bd3-129d8224790c)
 
@@ -60,10 +60,15 @@ Next click on the `LoRA` tab
 
 Leave the `LoRA alpha` at whatever the default value of 1.0, it only multiplies the weights of the model. Whenever you modify it, you must also modify the Learning Rate.
 
-## 8. Start Training !
-Hit the big `Start Training` button, you can see the training progression bottom left or monitor it via the CLI or more indepth via clicking on the big `Tensorboard` button.
+## 8. Training
+There is a big `Start Training` in the bottom right of the UI
+<img width="153" height="48" alt="image" src="https://github.com/user-attachments/assets/ed036ab7-8ef3-459b-8236-3401218bbbef" />
+
+When you begin training you would monitor training via training progression bar in bottom left of the UI, in the CLI or by clicking `Tensorboard` button.
 
 ## 9. Test the LoRA in inference software 
-Finally test the LoRA with inference software. Does it perform as you expect? Congraluations! If not, welcome to the world of diffusion. Its an interative process. Whilst extensive testing is beyond the scope of this guide here is a keyword to search for:
+Finally in the future when you have your LoRA trained, you would want to test it. Does it perform as you expect? Congraluations! If not, welcome to the world of diffusion. Its an interative process. Whilst extensive testing is beyond the scope of this guide here is a keyword to search for:
 
 XYZ grid extension (generates grids of images for eval) [A111](https://github.com/AUTOMATIC1111/stable-diffusion-webui) or [SwarmUI](https://github.com/mcmonkeyprojects/SwarmUI)
+
+This concludes the extremely high level overview of OneTrainer. You are now expected to read the individual tab wiki pages to learn more.
