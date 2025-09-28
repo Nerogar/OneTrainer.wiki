@@ -77,7 +77,7 @@ Validation loss helps you clearly understand how well your training is progressi
     
     -   **3-5 images**: minimal but sufficient to identify basic trends and training trajectory.
         
-    -   **10-15 images**: ideal range, providing smoother and more reliable validation graphs while remaining manageable.
+    -   **10-20% of your images**: ideal range, providing smoother and more reliable validation graphs while remaining manageable.
         
 -   Select images representing diverse yet clear aspects of your target concept to effectively gauge generalization and concept reproduction.
     
