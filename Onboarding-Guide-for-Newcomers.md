@@ -20,9 +20,9 @@ Below that, there's a tab bar with the active tab highlighted in blue. Click on 
 Define the filepath for the Workspace Directory like `workspace/mymodelTry1`, you can keep everything else by default. If you have an RTX 4090, consider increasing the dataloader threads to 8 (be cautious, as setting this too high can cause VRAM issues).
 
 ## 2. Model tab
-Navigate to the `model` tab, leave it as default. If you want to use a custom model set the `Base model` with its path to HF link or a local directory.
+Navigate to the `model` tab and observe what is within, for now we will leave it default. If you want to use a custom model set the `Base model` with its path to HF link or a local directory.
 
-Next, set the `Model Output Destination`. This will be the filename of your trained output, for example: models/ModelMyTry1.safetensors
+Before training you may want to set the `Model Output Destination`. This will be the filename of your trained output, for example: `models/ModelMyTry1.safetensors`
 
 ## 3. Data Tab
 Navigate to the `data` tab, and ensure everything is toggled on (these should be on by default). As a beginner, you want all of these options enabled.
