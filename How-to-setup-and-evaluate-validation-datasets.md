@@ -5,7 +5,8 @@ Validation loss helps you clearly understand how well your training is progressi
 
 ### 1. **Create a Dedicated Validation Concept**
 
-<img align="right" src="https://private-user-images.githubusercontent.com/16308256/447514122-da5d473f-6d65-4275-82a6-346ecbd600e2.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NDgyNTM5MjMsIm5iZiI6MTc0ODI1MzYyMywicGF0aCI6Ii8xNjMwODI1Ni80NDc1MTQxMjItZGE1ZDQ3M2YtNmQ2NS00Mjc1LTgyYTYtMzQ2ZWNiZDYwMGUyLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNTA1MjYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjUwNTI2VDEwMDAyM1omWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWZhODhkZDAwMDhmMGZhZTBmMjhkMjBmNjcyNTRmYzI3ZTE0NGZmYTJkMzljYmMyZTM1YWYxZTYyOWJlZDc0MDkmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0In0.MpXEbwPSHQxjTtGp7RspRKIffxA3NHbwu1__Wani5JI" width="400">
+<img align="right" width="364" height="366" alt="image" src="https://github.com/user-attachments/assets/d9be2849-1320-43fb-8ace-413440224064" />
+
 
 -   On your "concept" page (in your training UI):
     
