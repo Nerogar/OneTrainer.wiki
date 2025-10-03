@@ -2,8 +2,6 @@ Welcome to OneTrainer!
 
 OneTrainer (OT) is your all-in-one solution for training [diffusion models](https://en.wikipedia.org/wiki/Diffusion_model).
 
-While OT's user interface may look simple, the key to training a LoRA model involves understanding how its settings are organized and how they interact. This rudimentary guide aims to quickly assist beginners in navigating OT and training their first LoRA.
-
 This lora is a targeted introduction for beginners. It is *not* a walkthrough. You still need to read the tab explainers and label tooltips in the GUI.
 
 ## 1. Getting Started
