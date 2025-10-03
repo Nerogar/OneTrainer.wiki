@@ -4,7 +4,7 @@ OneTrainer (OT) is your all-in-one solution for training [diffusion models](http
 
 This lora is a targeted introduction for beginners. It is *not* a walkthrough. You still need to read the tab explainers and label tooltips in the GUI.
 
-## 1. Getting Started
+## 1. What am I looking at?
 
 In the top left, next to the "OneTrainer" logo, you'll find a blank dropdown list for 'configs' (presets). As a beginner, select the one you want to train.
 
