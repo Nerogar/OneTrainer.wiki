@@ -46,29 +46,29 @@ For more information on concept options, check the dedicated [Concept](https://g
 For detailed information on aspect ratios and bucketing, check the [AR Buckets](https://github.com/Nerogar/OneTrainer/wiki/Aspect-Ratio-Bucketing) page.
 
 ## 5. Training
-You may click on the `training` tab but we recommend sticking with the default values for now. Check this [page](https://github.com/Nerogar/OneTrainer/wiki/Training) for more information
+The training tab is where you would adjust your training settings. Later on when you have your dataset defined we recommend sticking with the default values for your initial run. Check this [page](https://github.com/Nerogar/OneTrainer/wiki/Training) for more information
 
-## 6. Samples and backup
-Optional but useful. Sampling generates images using your currently-being-trained model, allowing you to visually observe its progress. As a beginner, you might not know what to look for yet.
+## 6. Sampling tab
+Sampling generates images using your currently-being-trained model, allowing you to visually observe its progress. As a beginner, you might not know what to look for yet but it’s important to utilise.
 
-For more information, check these pages: [Backup and Save](https://github.com/Nerogar/OneTrainer/wiki/Backup-and-Save), [Sampling](https://github.com/Nerogar/OneTrainer/wiki/Sampling)
+See [Sampling](https://github.com/Nerogar/OneTrainer/wiki/Sampling) for more info
 
 ## 7. Lora tab
-Next click on the `LoRA` tab
+Moving onto the `LoRA` tab
 
 `LoRA rank`: Leave it at the default value of 16 for SD1.5, for SDXL try 8 or 16, **bigger does not equal better**, larger ranks more easily overtrain.
 
-Leave the `LoRA alpha` at whatever the default value of 1.0, it only multiplies the weights of the model. Whenever you modify it, you must also modify the Learning Rate.
+Leave the `LoRA alpha` at the default value of 1.0, it only multiplies the weights of the model. Whenever you modify it, you must also modify the Learning Rate.
 
 ## 8. Training
 There is a big `Start Training` in the bottom right of the UI
 <img width="153" height="48" alt="image" src="https://github.com/user-attachments/assets/ed036ab7-8ef3-459b-8236-3401218bbbef" />
 
-When you begin training you would monitor training via training progression bar in bottom left of the UI, in the CLI or by clicking `Tensorboard` button.
+When you have your concepts defined and are ready to begin training you would first click it and then monitor training via training progression bar in bottom left of the UI, in the CLI or by clicking `Tensorboard` button.
 
 ## 9. Test the LoRA in inference software 
-Finally in the future when you have your LoRA trained, you would want to test it. Does it perform as you expect? Congraluations! If not, welcome to the world of diffusion. Its an interative process. Whilst extensive testing is beyond the scope of this guide here is a keyword to search for:
+Lastly let’s imagine you have a trained LoRA, you would want to test it. Does it perform as you expect? Congraluations! If not, welcome to the world of machine learning. Its an interative process. Whilst extensive testing is beyond the scope of this guide here is a keyword to search for:
 
 XYZ grid extension (generates grids of images for eval) [A111](https://github.com/AUTOMATIC1111/stable-diffusion-webui) or [SwarmUI](https://github.com/mcmonkeyprojects/SwarmUI)
 
-This concludes the extremely high level overview of OneTrainer. You are now expected to read the individual tab wiki pages to learn more.
+This concludes the very high level overview of OneTrainer. You are now expected to read the individual tab wiki pages to learn more.
