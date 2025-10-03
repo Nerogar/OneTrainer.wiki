@@ -15,7 +15,7 @@ Below that, there's a tab bar with the active tab highlighted in blue. Click on 
 ![image](https://github.com/Nerogar/OneTrainer/assets/18110006/816303ac-b6ed-42e2-b941-3f0699b18ea7)
 
 
-Define the filepath for the Workspace Directory like `workspace/mymodelTry1`, you can keep everything else by default. 
+The Workspace Directory is where your backups, intermediate saves and other things go, final output goes into `models` 
 
 If you have an RTX 4090, consider increasing the dataloader threads to 8 (be cautious, as setting this too high can cause VRAM issues).
 
