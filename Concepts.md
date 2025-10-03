@@ -1,6 +1,6 @@
 # Concepts Tab Overview
 
-The Concepts tab configures where OneTrainer finds your training data. Concepts include training data, regularization data, or any other data you want to use during training, thus its not unexpected to have multiple concepts.
+The Concepts tab your dataset(s) for OneTrainer. Concepts are arbitrary buckets + define augmentations, they can contain training data, ‘reg’ data, or validation data. It’s not unexpected to have multiple concepts.
 
 ## Concepts Tab UI
 
