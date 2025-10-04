@@ -25,7 +25,7 @@ Every feature should work independently, but using multiple features simultaneou
 |----------------------|------------------------------------------------------------------------------------------------------|------------------------------------------|----------------------------------|--------------------------------------------------------|-------------------|
 | **Fused Back Pass**  | Fuses backward pass; gradients are used immediately and memory is freed on-the-fly.  | Memory-constrained environments | Reduces peak memory | memory optimization | All optimizers  |
 | **Stochastic Rounding** | Replaces nearest rounding with stochastic rounding to preserve small gradient updates in BF16. | BF16 training  | Minimal overhead (<5%)  | [Revisiting BFloat16 Training](https://arxiv.org/abs/2010.06192) | All optimizers  |
-| **OrthoGrad** | Removes gradient component parallel to weights to reduce overfitting.  | Full fine-tuning without weight decay  | +33% time overhead | [Grokking at Edge](https://github.com/LucasPrietoAl/grokking-at-the-edge-of-numerical-stability) | All optimizers  |
+| **OrthoGrad** | Removes gradient component parallel to weights to reduce overfitting.  | Full fine-tuning without weight decay  | +33% time overhead for effective BS=4. Larger EBS = less overhead | [Grokking at Edge](https://github.com/LucasPrietoAl/grokking-at-the-edge-of-numerical-stability) | All optimizers  |
 | **Factored**  | Memory-efficient optimization via rank-1 1-bit factorization of optimizer states. | Large models / memory-limited hardware | Adds compression overhead | [SMMF](https://arxiv.org/abs/2412.08894) | All optimizers  |
 
 
