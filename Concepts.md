@@ -72,7 +72,7 @@ This section covers basic information, balancing, and caching settings.
     Multiplies the count of source images by the defined value per epoch.
   - **Sample:**  
     Uses an exact number of randomly selected images per epoch regardless of the total available.
-  - **Note on the image selection method when using Balancing:**  
+  - **Note on the image selection method:**  
     The image selection is deterministic with a random flavor. Ex: with a concept of 100 images, repeat 0.2 or 20 samples will select randomly 20 image at first epoch, then 20 still randomly out of the 80 remaining images etc. Meaning all images will get used after 5 epochs.
 
 
