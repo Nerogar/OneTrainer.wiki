@@ -64,7 +64,7 @@ This section covers basic information, balancing, and caching settings.
   Controls how many images will be cached using augmentation variables. This is required when using image augmentations and latent caching.
 
 - **Text Variations (Default: 1):**  
-  Defines how many prompt variations are cached for each image. (Note: When training the text encoder (TE) or embeddings, prompts aren’t cached, so this setting is unnecessary. However if you cache and dont train TE or embeddings, you must increase the number of variations or it will always be the same)
+  Defines how many prompt variations are cached for each image. This is required when using text augmentation or multi lines captions. (Note: When training the text encoder (TE) or embeddings, prompts aren’t cached, so this setting is unnecessary. However if you cache and dont train TE or embeddings, you must increase the number of variations or it will always be the same)
 
 - **Balancing (Default: 1 Repeats):**  
   Balances the contribution of each concept. This is useful when you have, for example, 10,000 regularization images alongside 100 source images. There are two modes:
