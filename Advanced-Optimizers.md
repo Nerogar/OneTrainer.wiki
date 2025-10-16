@@ -39,7 +39,7 @@ Every feature should work independently, but using multiple features simultaneou
 | **AdEMAMix**  | Dual EMA system that retains relevance of gradients over tens of thousands of steps, accelerating convergence and reducing forgetting | Long training runs, especially where model forgetting is a concern | +1 state memory | [AdEMAMix](https://arxiv.org/abs/2409.03137)  | Adam/Adopt/Prodigy |
 | **Simplified_AdEMAMix** | Accumulator-based momentum, single EMA variant of AdEMAMix | All scenarios when tuned correctly | No overhead | [Connections](https://arxiv.org/abs/2502.02431) | Adam/Adopt/Prodigy  |
 | **atan2** | Robust epsilon replacement with built-in gradient clipping  | Use for stable bounded updates (or for Adopt as it needs that) | No overhead | [Adam-atan2](https://github.com/lucidrains/adam-atan2-pytorch) | Adam/Adopt/Prodigy |
-| **Kourkoutas-β** | Layer-wise adaptive β₂ based on gradient “sunspike” ratio | Noisy/small-BS/high-LR training | No overhead | [Kourkoutas-β](https://arxiv.org/abs/2508.12996) | Adam/Adopt/Prodigy/Simplified_AdEMAMix |
+| **Kourkoutas-β** | Layer-wise adaptive β₂ based on gradient “sunspike” ratio | Noisy/small-BS/high-LR training | Minimal overhead | [Kourkoutas-β](https://arxiv.org/abs/2508.12996) | Adam/Adopt/Prodigy/Simplified_AdEMAMix |
 
 ### Details of the Features
 
