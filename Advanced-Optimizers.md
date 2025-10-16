@@ -130,7 +130,34 @@ It bounds the update step within the range `[-2, 2]`, effectively acting as buil
 
 ---
 
-#### Other Notes:
+#### **Kourkoutas-β**
+
+**[Kourkoutas-β](https://arxiv.org/abs/2508.12996)** introduces a **sunspike-driven, layer-wise adaptive second-moment decay (β₂)** as an optional enhancement for `Adam_Adv`, `Adopt_Adv`, `Prodigy_Adv`, and `Simplified_AdEMAMix`.
+
+Instead of using a fixed β₂ (e.g., 0.999 or 0.95), it **dynamically modulates β₂ per layer** based on a bounded *sunspike ratio*:
+
+- **During gradient bursts** → β₂ ↓ toward `Lower β₂` → faster reaction  
+- **During calm phases** → β₂ ↑ toward `The Selected β₂` → stronger smoothing  
+
+This is especially effective for **noisy training, small batch sizes, and high learning rates**, where gradient norms shift abruptly due to noise or aggressive LR schedules.
+
+##### Pros/Cons
+
+| **Category** | **Details** |
+|--------------|-------------|
+| ✅ **Pros** | • **Layer-wise adaptation** blends benefits of high β₂ (strong smoothing) and low β₂ (fast reaction).<br>• **Robust to sudden loss landscape shifts**, reacts quickly during gradient bursts, smooths during calm phases.<br>• **High tolerance to aggressive learning rates**. |
+| ⚠️ **Cons** | • **Potentially unstable at the start of training** due to unreliable early gradient norms; mitigated by using `K-β Warmup Steps`. |
+
+> 💡 **Best Practice**: Set `K_warmup_steps` equal to your standard LR warmup steps. During warmup, the optimizer uses the static `beta2`; adaptation begins only after warmup ends.
+
+##### Usage
+
+- Enable `Kourkoutas Beta`  
+- Set `beta2 = 0.999` and let it adapt.
+
+---
+
+#### `Factored` Notes:
 
 - When `Factored` is enabled (`True`), it will factor **all optimizer states**. Regardless of whether they belong to AdEMAMix’s slow EMA, Simplified_AdEMAMix’s accumulator, or Lion’s momentum.
 
@@ -139,12 +166,22 @@ It bounds the update step within the range `[-2, 2]`, effectively acting as buil
   2. **Simplified_AdEMAMix**: Next in line - due to its large updates based on raw, uncompressed gradients, it should yield **identical or very comparable results**.
   3. **Adam / Prodigy / Adopt**: Deliver **comparable results** - and are still worth using for the memory savings (**16x–32x smaller optimizer states**).
 
-- For optimizers (**`Adam_Adv`, `Prodigy_Adv`**): When `beta1` is set to `0` (or left unset/`None`), the optimizer will **skip the first moment (standard EMA)** entirely.  
-  ✅ This is fully compatible with `use_AdEMAMix` option, allowing you to use **only AdEMAMix’s slow EMA** while bypassing Adam’s traditional momentum.  Ideal for small-batch training where standard EMA adds little to no value
+---
 
-- **Lion** is the optimizer most closely related to `AdEMAMix`/`Simplified_AdEMAMix`, due to its typical setting of `beta1 < beta2` (e.g., 0.9 and 0.99). This gives roughly **10x more weight to the raw gradient** compared to historical momentum. Behavior similar to `Simplified_AdEMAMix` with `alpha=10`, but using a *sign operation* instead of adaptive learning rate scaling.
+#### `Prodigy_Adv` Notes:
 
-- `Prodigy` expects the optimizer to produce a regular update, typically in the range of ~[1, -1] (like standard `Adam`), while `Simplified_AdEMAMix` produces an update multiplied by `alpha`. This can lead to random explosions in `dlr`. To counteract this, I've implemented an automatic `d_coef` scaling. When the `Simplified_AdEMAMix` option is used with `Prodigy_Adv`, the `d_coef` is scaled to `d_coef / alpha`. This effectively tells Prodigy, "Whatever learning rate you find, you must make it `alpha` times smaller," which should resolve the explosion problem and properly align the two optimizers (tested and validated in Finetune/LoRA/Embedding).
+- **Note for `PRODIGY_Adv` hyperparametes**:
+  - `beta3` = `beta3` for Prodigy's calculations; leave empty, it won’t hurt.  
+  - `beta3 EMA` = `beta3` for AdEMAMix's EMA, which you tune depending on your run length. It will only take effect when `AdEMAMix EMA` is true.
+
+- `Prodigy` expects the optimizer to produce a regular update, typically in the range of ~[1, -1] (like standard `Adam`), while `Simplified_AdEMAMix` produces an update multiplied by `alpha`. This can lead to random explosions in `dlr`. To counteract this, I've implemented an automatic `d_coef` scaling. To counter this it's recommended to enable `d_limiter`.
+> - Since `Simplified_AdEMAMix` requires a **100x smaller learning rate**, set `initial d` in `Prodigy_Adv` to:
+>   - `1e-8` for LoRA
+>   - `1e-10` for full fine-tuning
+
+- ❗ Below is old info, that only applies when `d_limiter=False` and `Simplified_AdEMAMix=True`
+
+When the `Simplified_AdEMAMix` option is used with `Prodigy_Adv`, the `d_coef` is scaled to `d_coef / alpha`. This effectively tells Prodigy, "Whatever learning rate you find, you must make it `alpha` times smaller," which should resolve the explosion problem and properly align the two optimizers (tested and validated in Finetune/LoRA/Embedding).
 
   ⚠️ Manual Tuning Still Required if `beta1` Changes:  
   As `beta1` increases → momentum becomes “older” → updates become more aggressive (“brute”).  
@@ -165,6 +202,21 @@ It bounds the update step within the range `[-2, 2]`, effectively acting as buil
 
   > ⚠️ **Notice** Lower `d_coef` values require more steps to find LR but it should be more stable and safe.
 
+---
+
+#### `Lion_Prodigy_Adv` Notes:
+
+- Lion is a sign-based optimizer that produces large updates per step. This can also destabilize Prodigy calculations, leading to an overestimated LR. In newer versions, we added the option `d_limiter` to it. This is `True` by default and should remain True, as it forces Prodigy to behave well with Lion, resulting in a suitable LR.
+
+---
+
+#### Other Notes:
+
+- For optimizers (**`Adam_Adv`, `ADOPT_Adv`, `Prodigy_Adv`**): When `beta1` is set to `0` (or left unset/`None`), the optimizer will **skip the first moment (standard EMA)** entirely.  
+  ✅ This is fully compatible with `use_AdEMAMix` option, allowing you to use **only AdEMAMix’s slow EMA** while bypassing Adam’s traditional momentum.  Ideal for small-batch training where standard EMA adds little to no value
+
+- **Lion** is the optimizer most closely related to `AdEMAMix`/`Simplified_AdEMAMix`, due to its typical setting of `beta1 < beta2` (e.g., 0.9 and 0.99). This gives roughly **10x more weight to the raw gradient** compared to historical momentum. Behavior similar to `Simplified_AdEMAMix` with `alpha=10`, but using a *sign operation* instead of adaptive learning rate scaling.
+
 - **Update Rule Differences Across Optimizers**:
   - `AdEMAMix`:  
   `update = fast_EMA + (α * slow_EMA)`  
@@ -180,11 +232,7 @@ It bounds the update step within the range `[-2, 2]`, effectively acting as buil
   - When `AdEMAMix EMA` is `False`, the `beta3 EMA` and `alpha` parameters will be skipped and have no effect.  
   - When `Simplified_AdEMAMix` is `False`, the `grad α` parameter will be skipped and have no effect.
 
-- **Note for `PRODIGY_Adv` hyperparametes**:
-  - `beta3` = `beta3` for Prodigy's calculations; leave empty, it won’t hurt.  
-  - `beta3 EMA` = `beta3` for AdEMAMix's EMA, which you tune depending on your run length. It will only take effect when `AdEMAMix EMA` is true.
-
-#### 🧙‍♂️ Magical Preset
+#### 🧙‍♂️ Updated Magical Preset (2.0)
 
 This is the preset that worked best for me and delivered the strongest/fastest results across my tests (Finetunes/LoRAs/Embeddings):
 
@@ -193,7 +241,7 @@ Learning Rate: 1
 optimizer: PRODIGY_Adv
 settings:
   - beta1: 0.99 # Controls momentum decay, ~100-step effective memory. Adjust to 0.999 (1000 steps) or 0.9999 (10000 steps) based on training length and stability needs.
-  - beta2: 0.99
+  - beta2: 0.999 # Since we will use k-b.
   - Simplified_AdEMAMix: True
   - Grad α: 100 # Controls weighting of raw gradient in update
   - OrthoGrad: True
@@ -203,13 +251,17 @@ settings:
       • Full fine-tune: 1e-10
       • Embedding: 1e-7
   - d_coef: 1
+  - d_limiter: True
+  - Kourkoutas Beta: True
+  - K-β Warmup Steps: 20 # in range of 20-200 or the number of warm-up steps you usually use for LR.
   - factored: False # Can be true or false, quality should not degrade due to Simplified_AdEMAMix’s high tolerance to 1-bit factorization.
 ```
 
  > ⚠️ **Note:**  For this preset, if `PRODIGY_Adv` is too slow in raising LR at the start of the training, you can try increasing `initial_d` from 1e-8 to 1e-7 for LoRAs, and from 1e-10 to 1e-9 for fine-tuning.
 
 ✅ **Why this works well**:
-- `beta1=beta2=0.99` stabilizes momentum while allowing `Simplified_AdEMAMix` to dominate the update direction via raw gradients.
+- `beta1=0.99` stabilizes momentum while allowing `Simplified_AdEMAMix` to dominate the update direction via raw gradients.
+- `beta2=0.999` and `Kourkoutas Beta` stabilize the optimizer while adapting `beta2` per layer.
 - `Grad α=100` emphasizes recent gradients - ideal for small-batch, noisy regimes.
 - `OrthoGrad` prevents overfitting without weight decay (set `weight_decay=0.0`). Or you can use weight_decay for LoRA and embeddings as it's safe for them.
 - `factored=True` enables 1-bit factorization of optimizer states, offering **16x–32x memory reduction** with minimal accuracy loss. thanks to `Simplified_AdEMAMix`’s inherent tolerance to state compression (as its updates rely heavily on raw, uncompressed gradients).
