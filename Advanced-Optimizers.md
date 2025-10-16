@@ -175,7 +175,7 @@ This is especially effective for **noisy training, small batch sizes, and high l
   - `beta3` = `beta3` for Prodigy's calculations; leave empty, it won’t hurt.  
   - `beta3 EMA` = `beta3` for AdEMAMix's EMA, which you tune depending on your run length. It will only take effect when `AdEMAMix EMA` is true.
 
-- `Prodigy` expects the optimizer to produce a regular update, typically in the range of ~[1, -1] (like standard `Adam`), while `Simplified_AdEMAMix` produces an update multiplied by `alpha`. This can lead to random explosions in `dlr`. To counteract this, I've implemented an automatic `d_coef` scaling. To counter this it's recommended to enable `d_limiter`.
+- `Prodigy` expects the optimizer to produce a regular update, typically in the range of ~[1, -1] (like standard `Adam`), while `Simplified_AdEMAMix` produces an update multiplied by `alpha`. This can lead to random explosions in `dlr`. To counteract this, it's recommended to enable `d_limiter`.
 > - Since `Simplified_AdEMAMix` requires a **100x smaller learning rate**, set `initial d` in `Prodigy_Adv` to:
 >   - `1e-8` for LoRA
 >   - `1e-10` for full fine-tuning
