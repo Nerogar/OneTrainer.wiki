@@ -251,13 +251,11 @@ settings:
       • Full fine-tune: 1e-10
       • Embedding: 1e-7
   - d_coef: 1
-  - d_limiter: True
+  - d_limiter: True # To stabilize Prodigy with Simplified_AdEMAMix
   - Kourkoutas Beta: True
   - K-β Warmup Steps: 20 # in range of 20-200 or the number of warm-up steps you usually use for LR.
   - factored: False # Can be true or false, quality should not degrade due to Simplified_AdEMAMix’s high tolerance to 1-bit factorization.
 ```
-
- > ⚠️ **Note:**  For this preset, if `PRODIGY_Adv` is too slow in raising LR at the start of the training, you can try increasing `initial_d` from 1e-8 to 1e-7 for LoRAs, and from 1e-10 to 1e-9 for fine-tuning.
 
 ✅ **Why this works well**:
 - `beta1=0.99` stabilizes momentum while allowing `Simplified_AdEMAMix` to dominate the update direction via raw gradients.
