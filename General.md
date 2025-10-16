@@ -31,7 +31,6 @@ In the general tab, you define common settings for OneTrainer and some specific 
 ### Multi-GPU
 
 * It's possible to train on several GPU, for this enable `Multi-GPU` and define the GPU you want to use in `Device Indexes` separated by a comma, if empty it will use all available GPU. The order is important in `Device Indexes`, it will use the first GPU as master, example 0,1 or 1,0.
-* When `Multi-GPU` is enabled `Train device` is not used, but only `Device Indexes`.
 * `Sequential model setup`: when enabled it will load and setup the base model in each GPU sequentially, slower but save RAM.
 * `Gradient Reduce Precision`, `Fused gradient Reduce`, `Async Gradient Reduce`, `Buffer Size (MB)` : Default values are for maximum precision but use the max of VRAM and seconds per operation. If you want to reduce the VRAM usage and accelerate operation, read their tooltips and play around with these parameters.
 * Note about batch size: The field in the training tab has been renamed to local batch size. When using several GPU, local batches are executed in each GPU then accumulated. So if you plan to train at BS8 with 2 GPU, set the local batch to 4.
