@@ -83,6 +83,7 @@ AdEMAMix deserves more attention for a few reasons:
 |-----------|---------|--------------|
 | `beta3` | 0.9999  | Should be chosen based on training length:<br>• Runs >120k steps: keep at **0.9999**<br>• Runs ≤120k steps: try **0.999**<br>*Note: I keep it at 0.9999 by default, but this guide follows recommendations from the AdEMAMix paper.* |
 | `alpha` | 5  | Multiplier for AdEMAMix’s EMA contribution.<br>• Value 5 may be high - consider lowering LR.<br>• If training diverges, reduce to **2–3**.<br>• Increase to strengthen AdEMAMix’s effect; decrease to weaken it. |
+  > ⚠️ **Notice** AdEMAMix requires 2–4× lower learning rate than Adam to remain stable, as its update steps are larger.
 
 #### Simplified_AdEMAMix:
 
@@ -175,14 +176,8 @@ This is especially effective for **noisy training, small batch sizes, and high l
   - `beta3` = `beta3` for Prodigy's calculations; leave empty, it won’t hurt.  
   - `beta3 EMA` = `beta3` for AdEMAMix's EMA, which you tune depending on your run length. It will only take effect when `AdEMAMix EMA` is true.
 
-- `Prodigy` expects the optimizer to produce a regular update, typically in the range of ~[1, -1] (like standard `Adam`), while `Simplified_AdEMAMix` produces an update multiplied by `alpha`. This can lead to random explosions in `dlr`. To counteract this, it's recommended to enable `d_limiter`.
-> - Since `Simplified_AdEMAMix` requires a **100x smaller learning rate**, set `initial d` in `Prodigy_Adv` to:
->   - `1e-8` for LoRA
->   - `1e-10` for full fine-tuning
-
-- ❗ Below is old info, that only applies when `d_limiter=False` and `Simplified_AdEMAMix=True`
-
-When the `Simplified_AdEMAMix` option is used with `Prodigy_Adv`, the `d_coef` is scaled to `d_coef / alpha`. This effectively tells Prodigy, "Whatever learning rate you find, you must make it `alpha` times smaller," which should resolve the explosion problem and properly align the two optimizers (tested and validated in Finetune/LoRA/Embedding).
+- When the `Simplified_AdEMAMix` option is used with `Prodigy_Adv`, the `d_coef` is scaled to `d_coef / alpha`. This effectively tells Prodigy, "Whatever learning rate you find, you must make it `alpha` times smaller," which should properly align the two optimizers (tested and validated in Finetune/LoRA/Embedding).
+You can also use (d_limiter) instead but some users reported bad results with it.
 
   ⚠️ Manual Tuning Still Required if `beta1` Changes:  
   As `beta1` increases → momentum becomes “older” → updates become more aggressive (“brute”).  
@@ -252,11 +247,13 @@ settings:
       • Full fine-tune: 1e-10
       • Embedding: 1e-7
   - d_coef: 1
-  - d_limiter: True # To stabilize Prodigy with Simplified_AdEMAMix
   - Kourkoutas Beta: True
   - K-β Warmup Steps: 20 # in range of 20-200 or the number of warm-up steps you usually use for LR.
   - factored: False # Can be true or false, quality should not degrade due to Simplified_AdEMAMix’s high tolerance to 1-bit factorization.
 ```
+ > ⚠️ **Note:**  For this preset, if `PRODIGY_Adv` is too slow in raising LR at the start of the training, you can try increasing `initial_d` from 1e-8 to 1e-7 for LoRAs, and from 1e-10 to 1e-9 for fine-tuning.
+ 
+> ⚠️ Removed `d_limiter`, as it was a poor addition for some users.
 
 ✅ **Why this works well**:
 - `beta1=0.99` stabilizes momentum while allowing `Simplified_AdEMAMix` to dominate the update direction via raw gradients.
