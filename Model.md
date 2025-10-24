@@ -18,7 +18,7 @@ Note about GGUF support for Lora (Flux/Chroma/Qwen only):
 * If you use GGUF during inference, you can more accurately train to that checkpoint by using the same model during training.
 * By using a high-quality GGUF such as Q8: train in higher quality than using float8.
 * By using a mid-quality GGUF such as Q4_K_S: train in a higher quality than nfloat4. nfloat4 has shown issues on several models. GGUF models of similar size might be better.
-* By using a low-quality GGUF such as Q2 or Q3: Extremely low VRAM training. Qwen is only 3.4 GB at Q2. Using the same GGUF during inference as during training is recommended.
+* By using a low-quality GGUF such as Q2 or Q3: Extremely low VRAM training. Using the same GGUF during inference as during training is recommended.
 
 Usage:
 * Pick a GGUF file ([Flux.-dev-GGUF](https://huggingface.co/city96/FLUX.1-dev-gguf), [Chroma1-HD-GGUF](https://huggingface.co/silveroxides/Chroma1-HD-GGUF), [Qwen-image-GGUF](https://huggingface.co/city96/Qwen-Image-gguf)) and put it in `Override transformer / GGUF`, can be a link or a local file.
