@@ -5,7 +5,7 @@ Inference support means the support for models trained with OT, considered infer
 | Model | Fine Tune | Lora | Embedding | Max Token | Inference Support |
 | ----- | --------- | ---- | --------- | --------- | ----------------- |
 | SD (1.5 to 3.5, SDXL) | X | X | X | 75 | All |
-| Flux.1-Dev | X | X | X | 75 | Lora and FT: All, Embedding: OT only |
+| Flux.1-Dev | X | X | X | 512 | Lora and FT: All, Embedding: OT only |
 | Chroma | X | X | X |512 | Lora and FT: All, Embedding: OT only |
 | Qwen | X | X | - | 512 | All |
 | Hidream | X | X | X | 120 | OT only |
