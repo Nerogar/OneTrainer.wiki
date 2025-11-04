@@ -6,7 +6,7 @@ This lora is a targeted introduction for new users. It is *not* a walkthrough. Y
 
 ## 1. What am I looking at?
 
-In the top left, next to the "OneTrainer" logo, you'll find a blank dropdown list for 'configs' (presets). As a beginner, select the one you want to train.
+In the top left, next to the "OneTrainer" logo, you'll find a blank dropdown list for 'configs' (presets). Presets act as a save file for all your training presets. They are **not** your model name. As a beginner, select one of the defaults for the model you want to train.
 
 ![image](https://github.com/Nerogar/OneTrainer/assets/18110006/cb7e81a4-2316-492a-bd79-a3a9c957694a)
 
