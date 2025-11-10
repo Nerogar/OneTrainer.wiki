@@ -22,6 +22,19 @@ Flux is a DiT Transformer flowmatching model that has high learning potential bu
 * The standard Flux safetensors file on the Black Forest Labs Hugging Face repo is just the transformer and the VAE, and does not include the text encoders.
 * BFL (Black Forest Labs) has not given all of the details for the model, so some items are still a black box. However, it is important to note that higher resolutions required a time shift. OneTrainer has an option to automatically shift the time step based upon training resolution specifically for Flux.
 
+### Token limit:
+
+* Flux now supports up to 512 tokens for training (originally 77) but you have to decide yourself how many tokens you want to use. There is no correct value unfortunately, but here is what we know:
+* The model was likely trained at 512 tokens, but we don't know for sure. It might have been a mix.
+* Default training tokens is still 77, maybe not the best choice.
+* ComfyUI/Swarm samples Flux at 256 tokens. If you train for use in ComfyUI/Swarm, 256 is probably a good choice.
+* Where to set the token limit:
+
+![TE2](https://github.com/user-attachments/assets/d3a82036-12c8-47af-83fb-45f5f939d7cf)
+
+
+
+
 ### Limitations:
 * ~~Embeddings do not likely work, due to the nature of T5.~~ 
 	* Update, Nero has refactored embeddings and output embeddings will now work with Flux.
