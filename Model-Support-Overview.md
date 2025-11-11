@@ -18,6 +18,7 @@ Inference support means the support for models trained with OT, considered infer
 
 Notes:
 
+* Flux Token Limit: see [Token limit](https://github.com/Nerogar/OneTrainer/wiki/Flux#token-limit)
 * HiDream Token limit are according to the code 120 for all four text encoders. As CLIP doesn't support 120, it might be a bug.
 * There might be some exceptions on the old models like Cascade
 * Forge is a surviving project, abandonned by his author but maintained by supporters and has several forks. Its support is just indicative and depends on the fork.
