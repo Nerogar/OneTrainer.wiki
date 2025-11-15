@@ -47,7 +47,7 @@ Flux is a DiT Transformer flowmatching model that has high learning potential bu
 * Lora is currently the only recommended training. A finetune will require you to eventually train through the distillation of the model.
 * FP8 is the minimum recommended precision to not have artifacts.
 * NF4 precision allows Flux to be used with lower VRAM cards, but it should be noted that a grid pattern can be very visible at this precision level.
-* The OneTrianer Lora can be used in Comfy in the standard Lora Loader.
+* The OneTrainer Lora can be used in Comfy in the standard Lora Loader.
 * Flux has a robust architecture. It is possible to train a LoRa at 512 or 768 and generate at 1024 with minimal loss in quality.
 * It is possible to train a Flux Lora on 12GB.  8GB cards are likely too close to the limit, and would require windows to be using a different GPU for VRAM usage as Windows can quite a bit of VRAM.
 
