@@ -49,7 +49,8 @@ Flux is a DiT Transformer flowmatching model that has high learning potential bu
 * NF4 precision allows Flux to be used with lower VRAM cards, but it should be noted that a grid pattern can be very visible at this precision level.
 * The OneTrainer Lora can be used in Comfy in the standard Lora Loader.
 * Flux has a robust architecture. It is possible to train a LoRa at 512 or 768 and generate at 1024 with minimal loss in quality.
-* It is possible to train a Flux Lora on 12GB.  8GB cards are likely too close to the limit, and would require windows to be using a different GPU for VRAM usage as Windows can quite a bit of VRAM.
+* It is possible to train a Flux Lora on 12GB.  
+* 8GB cards could work with the addition of GGUF support. As basic windows features can take 1GB or more of VRAM, it can be beneficial to use an integrated GPU (iGPU) to run the Windows desktop if using an 8GB graphics card. 
 
 ### Flux Krea:
 * Black Forest Labs has released the model weights for Flux Krea
