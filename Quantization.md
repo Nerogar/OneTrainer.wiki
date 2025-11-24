@@ -35,7 +35,8 @@ Technical: Tensor-wise quantization of weights in float8 e4m3. Activations are q
 `RTX40xx`+ required.
 
 ### int W8A8
-Even faster than `float W8A8`. Less accurate than `float W8A8` with visible artifacts using Qwen. Artifacts can be removed using `SVDQuant` with very little performance impact (still faster than `float W8A8`). Similar training behaviour otherwise.
+Even faster than `float W8A8`.
+No issues on some models, but visible artifacts using Qwen. Artifacts can be removed using `SVDQuant` with very little performance impact (still faster than `float W8A8`). Similar training behaviour otherwise.
 
 Technical: Tensor-wise quantization of weights in int8. Activations are quantized token-wise during training and Linear layer matrix multiplications are performed in int8.
 
