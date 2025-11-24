@@ -24,7 +24,7 @@ Lora Alpha values and Ranks have created many conversations on the Discord, and 
 ## OFTv2
 OFT (Orthogonal Fine Tuning) is way to try to solve some of the challenges a Lora creates, namely overfitting and loss of original model knowledge.
 
-OFTv2 is a signfigant memory and speed increase over the original version.
+OFTv2 is a signficant memory and speed increase over the original version.
 
 In order to use the OFTv2 safetensor output from OneTrainer in ComfyUI, you need to use a custom node to patch ComfyUI until it has native support. The custom node can be found [here](https://github.com/Koratahiu/ComfyUI-OFTv2).
 
