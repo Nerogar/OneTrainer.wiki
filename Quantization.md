@@ -22,7 +22,7 @@ Use a `Quantization Layer Filter` with preset `blocks` for most models. Some mod
 
 ** statements based on limited tests / more tests required
 
-## Data Types
+## Data Types (A technical description)
 
 ### float8 (W8)
 Baseline.
