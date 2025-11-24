@@ -51,7 +51,7 @@ Technical: Weights quantization according to the GGUF file, dequantized to `Trai
 ### GGUF A8 int
 
 Loads a quantized model as-is from a GGUF file. Much faster at similar accuracy.
-The `Quantization Layer Filter` only affects which layers activation quantization is used, not which layers are quantized at all - this is still according to the GGUF file.
+The `Quantization Layer Filter` only affects for which layers activation quantization is used, not which layers are quantized at all - this is still according to the GGUF file.
 
 Technical: Weights quantization according to the GGUF file. Weights are re-quantized from GGUF to int8 axis-wise. Activations are also quantized axis-wise (token-wise) during training and Linear layer matrix multiplications are performed in int8.
 
