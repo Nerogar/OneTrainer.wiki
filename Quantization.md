@@ -63,7 +63,8 @@ Technical: Weights quantization according to the GGUF file. Weights are re-quant
 
 ## SVDQuant
 
-SVDQuant according to https://arxiv.org/abs/2411.05007 is used to reduce the quantization difficulty, and therefore improve the quantization quality. Can be combined with all quantized data types except GGUF. Recommended for use with `int W8A8` and Qwen, or other models and data types if you see visible artifacts in samples.
-
+Improves quantization quality. Can be be combined with all quantized data types except GGUF. Recommended for use with `int W8A8` and Qwen, or other models and data types if you see visible artifacts in samples.
 `SVDQuant` data type `bfloat16` and `Rank` 16 seems to be enough.
+
+Technical: SVDQuant implementation according to https://arxiv.org/abs/2411.05007
 
