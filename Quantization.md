@@ -1,13 +1,18 @@
 # LoRa training
 
 ## Recommendations
-For best accuracy, `bfloat16` or `GGUF` with a Q8 `.gguf` file is recommended. All other types are a trade-off between quality and speed, but they can be very close to the original and accurate enough.
+These recommendations are constantly evolving as techniques evolve and testing is done, check back often or in the Discord for what is happening now.
 
-For best speed, either `int W8A8` or `GGUF A8 int` is recommended. `int W8A8` is faster than `GGUF A8 int`, but if you use a mid-range GGUF like `Q4_K_S` of a large model, `GGUF A8 int` can be faster overall, if this reduces CPU offloading.
+### Goal: Accuracy
+For the best accuracy, `bfloat16` or `GGUF` with a Q8 `.gguf` file is recommended. Everything else has a trade-off between quality and speed.
 
+### Goal: Speed
+For the best train speed, use either `int W8A8` or `GGUF A8 int`. `int W8A8` is faster than `GGUF A8 int`. However if you use a smaller GGUF, like `Q4_K_S` of a larger model, `GGUF A8 int` can be faster overall if this reduces CPU offloading.
+
+### Artifacts (Lines, Grids and more)
 Some models have visible artifacts in samples using `int W8A8`. This does not seem to impact training performance**, but it can be fixed by enabling `SVDQuant`, or by using `float W8A8` instead. `float W8A8` is more accurate but slower than `int W8A8`, but `int W8A8` with `SVDQuant` is still faster than `float W8A8`.
 
-All `A8` types are faster only if `Compile transformer blocks` is enabled. `RTX 40xx`+ is required to use one of the float `A8` types. The int `A8` types also work on `RTX 30xx`.
+All options with `A8` are faster only if `Compile transformer blocks` is ALSO enabled. A Nvidia `RTX 40xx` or higher card is required to use one of the float `A8` types. The int `A8` types require a `RTX 30xx` or higher card.
 
 Use a `Quantization Layer Filter` with preset `blocks` for most models. Some models might not suffer from `full` quantization, but others do.
 
@@ -28,17 +33,19 @@ Not accurate enough for most models. Accuracy can be improved with `SVDQuant` an
 Technical: Block-wise quantization of weights. Dequantized to `Train Data Type` during training.
 
 ### float W8A8
-Much faster. Less accurate in theory than float8, but tests show similar training behaviour.
+Much faster. Less accurate in theory than float8, but tests show similar training behavior.
 
 Technical: Tensor-wise quantization of weights in float8 e4m3. Activations are quantized token-wise during training and Linear layer matrix multiplications are performed in float8.
 
-`RTX40xx`+ required.
+Nvidia `RTX40xx` card or newer required.
 
 ### int W8A8
 Even faster than `float W8A8`.
-No issues on some models, but visible artifacts using Qwen. Artifacts can be removed using `SVDQuant` with very little performance impact (still faster than `float W8A8`). Similar training behaviour otherwise.
+No issues on some models, but visible artifacts using Qwen. Artifacts can be removed using `SVDQuant` with very little performance impact (still faster than `float W8A8`). Similar training behavior otherwise.
 
 Technical: Tensor-wise quantization of weights in int8. Activations are quantized token-wise during training and Linear layer matrix multiplications are performed in int8.
+
+Nvidia `RTX30xx` card or newer required.
 
 ### GGUF
 
@@ -57,7 +64,7 @@ Technical: Weights quantization according to the GGUF file. Weights are re-quant
 
 ### GGUF A8 float
 
-Like `GGUF A8 int` but slower and worse training behaviour**. Generally not recommended, but it could be useful for some models.
+Like `GGUF A8 int` but slower and worse training behavior**. Generally not recommended, but it could be useful for some models.
 
 Technical: Weights quantization according to the GGUF file. Weights are re-quantized from GGUF to float8 e4m3 axis-wise. Activations are also quantized axis-wise(token-wise) during training and Linear layer matrix multiplications are performed in float8.
 
