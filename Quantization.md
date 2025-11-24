@@ -1,4 +1,7 @@
-# LoRa training
+# LoRa training using Quants and Compile
+
+<img width="1060" height="186" alt="image" src="https://github.com/user-attachments/assets/dda74b57-9e49-4640-8d73-cc45756b170d" />
+
 
 ## Recommendations
 These recommendations are constantly evolving as techniques evolve and testing is done, check back often or in the Discord for what is happening now.
@@ -12,6 +15,7 @@ For the best train speed, use either `int W8A8` or `GGUF A8 int`. `int W8A8` is 
 ### Artifacts (Lines, Grids and more)
 Some models have visible artifacts in samples using `int W8A8`. This does not seem to impact training performance**, but it can be fixed by enabling `SVDQuant`, or by using `float W8A8` instead. `float W8A8` is more accurate but slower than `int W8A8`, but `int W8A8` with `SVDQuant` is still faster than `float W8A8`.
 
+### Other Notes
 All options with `A8` are faster only if `Compile transformer blocks` is ALSO enabled. A Nvidia `RTX 40xx` or higher card is required to use one of the float `A8` types. The int `A8` types require a `RTX 30xx` or higher card.
 
 Use a `Quantization Layer Filter` with preset `blocks` for most models. Some models might not suffer from `full` quantization, but others do.
