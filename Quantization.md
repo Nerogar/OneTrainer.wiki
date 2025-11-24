@@ -42,7 +42,7 @@ Technical: Tensor-wise quantization of weights in int8. Activations are quantize
 
 ### GGUF
 
-Loads the quantization as-is from a GGUF file. Slower than `bfloat16` but with `Compile transformer blocks` it runs at a similar speed.
+Loads a quantized model as-is from a GGUF file. Slower than `bfloat16` but with `Compile transformer blocks` it runs at a similar speed.
 `Quantization Layer Filter` has no effect: The GGUF file decides which layers are quantized. `SVDQuant` cannot be used.
 
 Technical: Weights quantization according to the GGUF file, dequantized to `Train Data Type` during training.
