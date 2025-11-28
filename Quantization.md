@@ -12,7 +12,7 @@ For the best accuracy, `bfloat16` or `GGUF` with a Q8 `.gguf` file is recommende
 ### Goal: Speed
 For the best train speed, use either `int W8A8` or `GGUF A8 int`. `int W8A8` is faster than `GGUF A8 int`. However if you use a smaller GGUF, like `Q4_K_S` of a larger model, `GGUF A8 int` can be faster overall if this reduces CPU offloading.
 
-### Artifacts (Lines, Grids and more)
+### Artifacts
 Some models have visible artifacts in samples using `int W8A8`. This does not seem to impact training performance**, but it can be fixed by enabling `SVDQuant`, or by using `float W8A8` instead. `float W8A8` is more accurate but slower than `int W8A8`, but `int W8A8` with `SVDQuant` is still faster than `float W8A8`.
 
 ### Other Notes
