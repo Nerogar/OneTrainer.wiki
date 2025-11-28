@@ -145,7 +145,7 @@ Internally, this sets the mixed precision data type when doing the forward pass 
 
 ### Layer Filter 
 
-Select which layers to train, this apply to full finetuning and Lora. Possible values depends on the training type (Lora or full finetuning) and on the base model. We recommend to stick to the default value coming with the preset but you always can choose another value or even "custom" and specify your own, comma separated, a blank value will train all layers.
+Select which layers to train, this apply to full finetuning and Lora. Possible values depends on the training type (Lora or full finetuning) and on the base model. The default is simple sub-string matching or regex if enabled. We recommend to stick to the default value coming with the preset but you always can choose another value or even "custom" and specify your own, comma separated, a blank value will train all layers.
 
 This can  improve full finetuning for newer models, because some layers are probably not meant to be trained. For some models, there is new a preset called "blocks" that trains almost the entire model, but except a few layers that could be problematic.
 
