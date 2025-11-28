@@ -15,6 +15,10 @@ For the best train speed, use either `int W8A8` or `GGUF A8 int`. `int W8A8` is 
 ### Artifacts
 Some models have visible artifacts in samples using `int W8A8`. This does not seem to impact training performance**, but it can be fixed by enabling `SVDQuant`, or by using `float W8A8` instead. `float W8A8` is more accurate but slower than `int W8A8`, but `int W8A8` with `SVDQuant` is still faster than `float W8A8`.
 
+<img width="969" height="331" alt="image" src="https://github.com/user-attachments/assets/834c289d-ae7a-43d3-a4b0-034750ae413f" />
+
+INT 8 vs INT 8 SVDQuant vs BF16
+
 ### Other Notes
 All options with `A8` are faster only if `Compile transformer blocks` is ALSO enabled. A Nvidia `RTX 40xx` or higher card is required to use one of the float `A8` types. The int `A8` types require a `RTX 30xx` or higher card.
 
