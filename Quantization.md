@@ -17,7 +17,7 @@ Some models might have visible artifacts in samples using `int W8A8`. Of the tes
 
 <img width="969" height="331" alt="image" src="https://github.com/user-attachments/assets/834c289d-ae7a-43d3-a4b0-034750ae413f" />
 
-INT 8 vs INT 8 SVDQuant vs BF16
+Qwen INT 8 vs INT 8 SVDQuant vs BF16
 
 ### Other Notes
 All options with `A8` are faster only if `Compile transformer blocks` is ALSO enabled. A Nvidia `RTX 40xx` or higher card is required to use one of the float `A8` types. The int `A8` types require a `RTX 30xx` or higher card.
