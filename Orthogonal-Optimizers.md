@@ -102,6 +102,7 @@ AdaMuon needs to store a "Momentum Buffer" + "Variance Buffer" (double the cost 
 - OrthoGrad is experimental for Muon variants; its effectiveness is still to be proven.
 - I don't recommend touching beta2 of AdaMuon/NorMuon; 0.95 is carefully tuned for Muon and shouldn't be changed.
 - Original Muon uses a simple version of RMS rescaling by default.
+- Original Muon uses Nesterov momentum by default.
 
 ---
 
