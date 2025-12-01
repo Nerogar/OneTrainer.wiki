@@ -2,9 +2,6 @@
 
 Orthogonal optimizers are a new family of optimizers that train neural networks differently than traditional optimizers like AdamW or SGD.
 
-Standard optimizers like SGD and Adam are coordinate-wise: they update each parameter independently based on its individual gradient history. While effective, this ignores the structural correlation between parameters, particularly in the large 2D weight matrices of linear and convolutional layers.
-Orthogonal Optimizers (Matrix-wise optimizers) take a different approach. They view the weights of a layer as a matrix and adjust the update steps to ensure the spectral structure of the weights remains well-conditioned. They typically use an orthogonalization process (making singular values uniform) to allow the optimizer to take larger steps along high-curvature directions without diverging.
-
 **The Simple Explanation:**
 Traditional optimizers (e.g., Adam, Prodigy, SGD) look at every single number (parameter) individually. They ask, "Should this specific number go up or down?"
 **Orthogonal Optimizers** look at the parameters of a layer as a whole group (a matrix). They force the update to be "balanced" across the whole layer. This prevents the model from getting obsessed with one easy pattern and ignoring other important details, often leading to better quality training in less time.
