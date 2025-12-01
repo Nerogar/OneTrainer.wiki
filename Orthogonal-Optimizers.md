@@ -87,9 +87,9 @@ Muon needs to store a "Momentum Buffer" (history of past updates), which takes u
 AdaMuon needs to store a "Momentum Buffer" + "Variance Buffer" (double the cost of Muon).
 
 *   **`Factored Optimizer`**
-    *   **What it does:** Uses **Factorization** to compress the history. Instead of storing a huge square matrix, it stores two tiny vectors that *describe* the matrix.
-    *   **Benefit:** Massive VRAM savings.
-    *   **Trade-off:** Slightly less precise, but usually negligible for fine-tuning.
+    *   **What it does:** Uses **Factorization** to compress the states. Instead of storing a huge matrix, it stores two tiny vectors that *describe* the matrix.
+    *   **Benefit:** Massive VRAM savings (1-bit cost).
+    *   **Trade-off:** Slightly less precise, but usually negligible for finetuning.
 
 *   **`NorMuon Variant` for AdaMuon**
     *   **What it does:** For AdaMuon, it replaces AdaMuon's large state with a scalar one (potentially from a few gigabytes to a few KBs), while retaining the same performance/quality.
