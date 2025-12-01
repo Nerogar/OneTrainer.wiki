@@ -57,12 +57,12 @@ Standard Muon is slow on massive matrices (e.g., full finetuning) because it has
     *   **Benefit:** Significantly faster step times on very large matrices (e.g., full finetuning) and increased robustness to noise.
     *   **Advice:** Use for full finetuning, disable for LoRAs/OFTs.
 
-#### Simplified_AdEMAMix (Muon):
+## Momentum theories
 
-I adapted Simplified AdEMAMix theory to Muon variants by incorporating long-term momentum with an emphasis on recent gradients.
-Unlike Adam variants, Simplified AdEMAMix in Muon retains the same LR as without it, due to the normalization of Muon.
+*   **`Nesterov`** (Default: True)
 
 *   **`Simplified AdEMAMix`** (Default: Disabled)
+    *   **What it does:** I adapted Simplified AdEMAMix theory to Muon variants by incorporating long-term momentum with an emphasis on recent gradients. Unlike Adam variants, Simplified AdEMAMix in Muon retains the same LR as without it, due to the normalization of Muon.
     *   **Benefit:** Performs better in small batch sizes with the right tuning. Less optimizer "forgetting" with long-term momentum.
     *   **Advice:** Use it with AdaMuon_adv, as it uses the sign of the update and ignores the magnitude of large Simplified_AdEMAMix updates.
 
