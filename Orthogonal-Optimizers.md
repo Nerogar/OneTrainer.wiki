@@ -54,7 +54,6 @@ These are advanced variants of Muon with more improvements and settings.
 
 ### Other notes:
 
-- OrthoGrad is experimental for Muon variants; its effectiveness is still to be proven.
 - I don't recommend touching beta2 of AdaMuon/NorMuon; 0.95 is carefully tuned for Muon and shouldn't be changed.
 - Original Muon uses a simple version of RMS rescaling by default.
 - Original Muon uses Nesterov momentum by default.
