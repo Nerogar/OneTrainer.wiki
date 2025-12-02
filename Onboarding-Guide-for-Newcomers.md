@@ -2,7 +2,7 @@ Welcome to OneTrainer!
 
 OneTrainer (OT) is your all-in-one solution for training [diffusion models](https://en.wikipedia.org/wiki/Diffusion_model).
 
-This lora is a targeted introduction for new users. It is *not* a walkthrough. You still need to read the tab explainers and label tooltips in the GUI.
+This is a targeted introduction for new users. It is *not* a walkthrough. You still need to read the tab explainers and label tooltips in the GUI.
 
 ## 1. What am I looking at?
 
