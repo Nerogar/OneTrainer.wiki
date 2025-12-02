@@ -39,6 +39,22 @@ These are advanced variants of Muon with more improvements and settings.
 
 ### Configuration Options
 
+* NOTE: [Universal Safe Features](https://github.com/Nerogar/OneTrainer/wiki/Advanced-Optimizers/#a-universal-safe-features) from adavanced optimizers page also applies here
+
+| Feature | Description | Recommended Usage | Performance Impact | Theoretical Basis | Compatibility |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Newton-Schulz Iterations** | The "Newton-Schulz" step is the heart of Muon; it balances the update matrix. This controls how hard the optimizer tries to make the update "perfect". | **Default: 5.** Leave at 5. | Lowering it (3-4) saves a tiny bit of speed but reduces quality. Raising it (6+) is usually wasted effort. | Newton-Schulz | All |
+| **Accelerated Newton-Schulz** | Enables **C**hebyshev-**A**ccelerated **N**ewton-**S**chulz (**CANS**). Instead of using static math, it calculates the optimal formula dynamically at every step. | **Default: Disabled.** If used, set Newton-Schulz Iterations to 7. | Makes the "cleaning" process much faster and more accurate. Reaches better orthogonality in fewer steps. | Chebyshev Acceleration | Advanced Variants |
+| **Low-Rank Orthogonalization** | Instead of orthogonalizing the full matrix, sketches the matrix to a smaller size (`Ortho Rank`), orthogonalizes that, and projects back. | **Default: Disabled.** Use for full finetuning, disable for LoRAs/OFTs. | Significantly faster step times on very large matrices (e.g., full finetuning) and increased robustness to noise. | Matrix Sketching | Advanced Variants |
+| **Simplified AdEMAMix** | Incorporates long-term momentum with an emphasis on recent gradients. Retains the same LR as without it due to Muon normalization. | **Default: Disabled.** Use it with **AdaMuon_adv** (uses sign of update, ignores magnitude). | Performs better in small batch sizes with the right tuning. Less optimizer "forgetting" with long-term momentum. | Simplified AdEMAMix | Advanced Variants |
+| **RMS Rescaling** | Scales the internal updates to match AdamW. | **Default: True. Keep ON.** Allows you to use standard Learning Rates you are used to. | Enables usage of standard Learning Rates. | RMS Normalization | Advanced Variants |
+| **NorMuon Variant** | Adds a "Normalization" step to the neurons to keep orthogonal updates consistent and prevent magnitude drift. | **Default: True.** Recommended for all cases of **Muon_adv** and **AdaMuon_adv**. | **Makes Muon have the same variance as Adam** (lower variance). **Massive VRAM savings for AdaMuon** (converts to scalar state). | NorMuon | Advanced Variants |
+
+---
+
+
+### Configuration Options
+
 These settings allow you to tune the optimizer for speed, VRAM usage, or accuracy.
 
 #### Newton-Schulz Settings (The "Cleaning" Process)
