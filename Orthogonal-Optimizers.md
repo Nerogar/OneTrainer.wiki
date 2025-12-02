@@ -1,22 +1,32 @@
-# Orthogonal Optimizers
-
 Orthogonal optimizers are a new family of optimizers that train neural networks differently than traditional optimizers like AdamW or SGD.
 
-**The Simple Explanation:**
+---
+
+### **The Simple Explanation:**
 Traditional optimizers (e.g., Adam, Prodigy, SGD) look at every single number (parameter) individually. They ask, "Should this specific number go up or down?"
 **Orthogonal Optimizers** look at the parameters of a layer as a whole group (a matrix). They force the update to be "balanced" across the whole layer. This prevents the model from getting obsessed with one easy pattern and ignoring other important details, often leading to better quality training in less time.
 
 *   **Note:** Muon cannot handle 1D parameters (biases, normalization scales, embeddings, etc.). Therefore, Muon must be paired with an auxiliary optimizer (AdamW) to handle these tensors.
     OneTrainer handles all the complexity for you. You do not need to separate your layers manually; these optimizers automatically detect which layers should use Muon and which should use a standard optimizer (AdamW) when using `MuonWithAuxAdam`.
 
-## Muon Optimizer
+---
+
+### Included Optimizers:
+
+| Optimizer | Description |
+|-----------|-------------|
+| `MUON` | The original Muon with a basic Auxiliary AdamW |
+| `MUON_ADV` | Advanced Muon implementation with Auxiliary ADAMW_ADV | 
+| `ADAMUON_ADV` | Sign-based orthogonalization with adaptive second-estimation scaling |
+
+
+#### Muon Optimizer
 **Muon** (MomentUm Orthogonalized by Newton-Schulz) was introduced by [Keller Jordan](https://github.com/KellerJordan/Muon). It is designed specifically for the internal 2D (matrix) transformations of a neural network (e.g., Linear layers, reshaped Conv2D).
 
 It combines the basic Muon optimizer with a basic Auxiliary Adam.
 
----
 
-# Advanced Variants
+#### Advanced Variants
 
 These are advanced variants of Muon with more improvements and settings.
 
@@ -29,11 +39,11 @@ These are advanced variants of Muon with more improvements and settings.
 
 ---
 
-# Configuration Options
+### Configuration Options
 
 These settings allow you to tune the optimizer for speed, VRAM usage, or accuracy.
 
-## Newton-Schulz Settings (The "Cleaning" Process)
+#### Newton-Schulz Settings (The "Cleaning" Process)
 The "Newton-Schulz" step is the heart of Muon. It's the math that balances the update matrix.
 
 *   **`Newton-Schulz Iterations`** (Default: 5)
@@ -45,7 +55,7 @@ The "Newton-Schulz" step is the heart of Muon. It's the math that balances the u
     *   **Benefit:** It makes the "cleaning" process much faster and more accurate.
     *   **Advice:** This allows the optimizer to reach better orthogonality in fewer steps. If you want to use it, you can set the Newton-Schulz Iterations to 7; this will make it maintain the same speed/matmuls as the original while being more accurate.
 
-## Low-Rank Orthogonalization
+#### Low-Rank Orthogonalization
 Standard Muon is slow on massive matrices (e.g., full finetuning) because it has to calculate on larger matrices.
 
 *   **`Low-Rank Orthogonalization`** (Default: Disabled)
@@ -64,7 +74,7 @@ Standard Muon is slow on massive matrices (e.g., full finetuning) because it has
     *   **Advice:** Use it with AdaMuon_adv, as it uses the sign of the update and ignores the magnitude of large Simplified_AdEMAMix updates.
 
 
-## Stabilization & Scaling
+#### Stabilization & Scaling
 
 *   **`rms_rescaling`** (Default: True)
     *   **What it does:** The original Muon requires very unusual Learning Rates (like x10 to x100 of Adam's LR). This setting scales the internal updates to match AdamW.
@@ -79,7 +89,7 @@ Standard Muon is slow on massive matrices (e.g., full finetuning) because it has
 *   **Note:** The NorMuon Variant reduces the VRAM usage of AdaMuon as explained below (converts it to a 1-state optimizer instead of 2-states).
 
 
-## VRAM Saving Options
+#### VRAM Saving Options
 Muon needs to store a "Momentum Buffer" (history of past updates), which takes up VRAM.
 AdaMuon needs to store a "Momentum Buffer" + "Variance Buffer" (double the cost of Muon).
 
@@ -94,7 +104,7 @@ AdaMuon needs to store a "Momentum Buffer" + "Variance Buffer" (double the cost 
 
 ---
 
-# Other notes:
+### Other notes:
 
 - OrthoGrad is experimental for Muon variants; its effectiveness is still to be proven.
 - I don't recommend touching beta2 of AdaMuon/NorMuon; 0.95 is carefully tuned for Muon and shouldn't be changed.
@@ -103,13 +113,13 @@ AdaMuon needs to store a "Momentum Buffer" + "Variance Buffer" (double the cost 
 
 ---
 
-# Quick Usage Configs
+### Quick Usage Configs
 
-### The "I just want it to work" Config:
+#### The "I just want it to work" Config:
 *   **Optimizer:** `Muon`
 *   **Learning Rate:** (Same as you use for AdamW)
 
-### The "I have low VRAM" Config:
+#### The "I have low VRAM" Config:
 *   **Optimizer:** `AdaMuon_adv` (More accurate than normal Muon with the factored option (less focus on the factored magnitude, due to sign-based update)).
 *   **Fused Backpass:** `True` (Saves gradients memory footprint).
 *   **Factored Optimizer:** `True` (Compresses state).
@@ -117,7 +127,7 @@ AdaMuon needs to store a "Momentum Buffer" + "Variance Buffer" (double the cost 
 *   **NorMuon Variant:** `True` (Converts it to a 1-state optimizer instead of 2-states).
 *   **Others:** The same as you usually use or the recommended settings.
 
-### The "My Batch Size is Small (1-16)" Config:
+#### The "My Batch Size is Small (1-16)" Config:
 *   **Optimizer:** `AdaMuon_adv` (As explained above, AdaMuon is very friendly with Simplified AdEMAMix).
 *   **Simplified AdEMAMix:** `True`
 *   **a Grad:** `100.0` (High responsiveness).
