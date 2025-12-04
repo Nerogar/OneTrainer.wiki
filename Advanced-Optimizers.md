@@ -32,7 +32,7 @@ Every feature should work independently, but using multiple features simultaneou
 | **Stochastic Rounding** | Replaces nearest rounding with stochastic rounding to preserve small gradient updates in BF16. | BF16 training  | Minimal overhead (<5%)  | [Revisiting BFloat16 Training](https://arxiv.org/abs/2010.06192) | All optimizers  |
 | **OrthoGrad** | Removes gradient component parallel to weights to reduce overfitting.  | Full fine-tuning without weight decay  | +33% time overhead for effective BS=4. Larger EBS = less overhead. | [Grokking at Edge](https://github.com/LucasPrietoAl/grokking-at-the-edge-of-numerical-stability) | All optimizers  |
 | **Factored**  | Memory-efficient optimization via rank-1 1-bit factorization of optimizer states. | Large models / memory-limited hardware | Adds compression overhead | [SMMF](https://arxiv.org/abs/2412.08894) | All optimizers  |
-| **Cautious Weight Decay** | Modifications to weight decay that only applies it when the update direction aligns with the parameter sign. | General purpose (requires `weight_decay > 0`) | No overhead | [Cautious Weight Decay](https://arxiv.org/abs/2510.12402) | All optimizers |
+| **Cautious Weight Decay** | Modifications to weight decay that only applies it when the update direction aligns with the parameter sign. | General purpose (requires `Weight Decay > 0`) | No overhead | [Cautious Weight Decay](https://arxiv.org/abs/2510.12402) | All optimizers |
 
 ---
 
@@ -181,8 +181,8 @@ Do not confuse **Cautious** with **Cautious Weight Decay**:
 *   *Can you use both?* **Yes.** They operate on different parts of the step function.
 
 ##### Usage
-*   Simply enable it and set your `weight_decay` to a value `> 0`.
-*   **No tuning required:** It uses the exact same `weight_decay` value you would normally use.
+*   Simply enable it and set your `Weight Decay` to a value `> 0`.
+*   **No tuning required:** It uses the exact same `Weight Decay` value you would normally use.
 *   **Performance:** The paper demonstrates consistently lower final loss and better generalization on both Vision and LLM tasks.
 
 ---
