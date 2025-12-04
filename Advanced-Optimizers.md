@@ -3,6 +3,12 @@ These are **optimizers** equipped with the newest, **advanced** techniques and m
 
 Every feature should work independently, but using multiple features simultaneously is **experimental**, as they may interact in beneficial or detrimental ways.
 
+### 🔥 What's New
+
+- Added **advanced variants** of Muon optimizer with **features** and **settings** from recent papers, refer to: [Orthogonal Optimizers](https://github.com/Nerogar/OneTrainer/wiki/Orthogonal-Optimizers) page
+- Added Cautious Weight Decay for all adv optimizers, refer to: 
+
+
 ---
 
 ### Included Optimizers:
@@ -27,7 +33,7 @@ Every feature should work independently, but using multiple features simultaneou
 | **Stochastic Rounding** | Replaces nearest rounding with stochastic rounding to preserve small gradient updates in BF16. | BF16 training  | Minimal overhead (<5%)  | [Revisiting BFloat16 Training](https://arxiv.org/abs/2010.06192) | All optimizers  |
 | **OrthoGrad** | Removes gradient component parallel to weights to reduce overfitting.  | Full fine-tuning without weight decay  | +33% time overhead for effective BS=4. Larger EBS = less overhead. | [Grokking at Edge](https://github.com/LucasPrietoAl/grokking-at-the-edge-of-numerical-stability) | All optimizers  |
 | **Factored**  | Memory-efficient optimization via rank-1 1-bit factorization of optimizer states. | Large models / memory-limited hardware | Adds compression overhead | [SMMF](https://arxiv.org/abs/2412.08894) | All optimizers  |
-
+| **Cautious Weight Decay** | Modifications to weight decay that only applies it when the update direction aligns with the parameter sign. | General purpose (requires `weight_decay > 0`) | No overhead | [Cautious Weight Decay](https://arxiv.org/abs/2510.12402) | All optimizers |
 
 ---
 
@@ -156,6 +162,29 @@ This is especially effective for **noisy training, small batch sizes, and high l
 
 - Enable `Kourkoutas Beta`  
 - Set `beta2 = 0.999` and let it adapt.
+
+---
+
+#### Cautious Weight Decay (CWD):
+
+This is a brand new technique (October 2025) that refines how **Weight Decay** is applied.
+
+In standard optimization (like AdamW or Lion), Weight Decay *always* pulls parameters toward zero, regardless of what the loss function wants. This often creates a conflict where the optimizer wants to increase a value, but weight decay fights it by trying to decrease it.
+
+**CWD** solves this by applying a simple logic mask:
+*   **If the optimizer update and the parameter sign align (agree):** Apply weight decay to help shrink the value.
+*   **If they disagree (conflict):** Turn off weight decay for that specific parameter and let the optimizer do its job.
+
+##### Comparison to "Cautious Variant" (C-Optim)
+Do not confuse **Cautious** with **Cautious Weight Decay**:
+*   **Cautious (C-Optim):** Masks the *optimizer update* based on momentum alignment.
+*   **Cautious Weight Decay (CWD):** Masks the *weight decay* based on parameter alignment.
+*   *Can you use both?* **Yes.** They operate on different parts of the step function.
+
+##### Usage
+*   Simply enable it and set your `weight_decay` to a value `> 0`.
+*   **No tuning required:** It uses the exact same `weight_decay` value you would normally use.
+*   **Performance:** The paper demonstrates consistently lower final loss and better generalization on both Vision and LLM tasks.
 
 ---
 
