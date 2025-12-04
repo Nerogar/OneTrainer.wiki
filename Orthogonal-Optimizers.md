@@ -55,7 +55,6 @@ These are advanced variants of Muon with more improvements and settings.
 ### Other notes:
 
 - I don't recommend touching beta2 of AdaMuon/NorMuon; 0.95 is carefully tuned for Muon and shouldn't be changed.
-- Original Muon uses a simple version of RMS rescaling by default.
 - Original Muon uses Nesterov momentum by default.
 
 ---
@@ -63,8 +62,9 @@ These are advanced variants of Muon with more improvements and settings.
 ### Quick Usage Configs
 
 #### The "I just want it to work" Config:
-*   **Optimizer:** `Muon`
+*   **Optimizer:** Default `Muon_adv
 *   **Learning Rate:** (Same as you use for AdamW)
+* ⚠️ NOTE: You can use the original Muon, but it lacks the RMS rescaling option, leading to a different LR than you’d typically use for AdamW, this results in roughly 10× higher LR and 10× smaller weight decay.
 
 #### The "I have low VRAM" Config:
 *   **Optimizer:** `AdaMuon_adv` (More accurate than normal Muon with the factored option (less focus on the factored magnitude, due to sign-based update)).
