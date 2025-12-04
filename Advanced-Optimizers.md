@@ -3,7 +3,7 @@ These are **optimizers** equipped with the newest, **advanced** techniques and m
 
 Every feature should work independently, but using multiple features simultaneously is **experimental**, as they may interact in beneficial or detrimental ways.
 
-### 🔥 What's New
+### 🔥 What's New (For AdvOptm 1.2.x)
 
 - Added **advanced variants** of Muon optimizer with **features** and **settings** from recent papers, refer to: [Orthogonal Optimizers](https://github.com/Nerogar/OneTrainer/wiki/Orthogonal-Optimizers) page
 - Added Cautious Weight Decay for all adv optimizers, refer to: [Cautious Weight Decay](https://github.com/Nerogar/OneTrainer/wiki/Advanced-Optimizers#cautious-weight-decay-cwd) section
