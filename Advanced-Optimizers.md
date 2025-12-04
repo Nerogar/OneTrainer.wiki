@@ -166,7 +166,7 @@ This is especially effective for **noisy training, small batch sizes, and high l
 
 #### Cautious Weight Decay (CWD):
 
-This is a brand new technique (October 2025) that refines how **Weight Decay** is applied.
+This is [a new technique](https://arxiv.org/abs/2510.12402) that refines how **Weight Decay** is applied.
 
 In standard optimization (like AdamW or Lion), Weight Decay *always* pulls parameters toward zero, regardless of what the loss function wants. This often creates a conflict where the optimizer wants to increase a value, but weight decay fights it by trying to decrease it.
 
