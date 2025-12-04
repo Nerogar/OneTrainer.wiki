@@ -62,7 +62,7 @@ These are advanced variants of Muon with more improvements and settings.
 ### Quick Usage Configs
 
 #### The "I just want it to work" Config:
-*   **Optimizer:** Default `Muon_adv
+*   **Optimizer:** Default `Muon_adv`
 *   **Learning Rate:** (Same as you use for AdamW)
 * ⚠️ NOTE: You can use the original Muon, but it lacks the RMS rescaling option, leading to a different LR than you’d typically use for AdamW, this results in roughly 10× higher LR and 10× smaller weight decay.
 
