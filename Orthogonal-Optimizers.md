@@ -66,6 +66,14 @@ For a rough example: if you have a batch size of **1** and **800 images** (with 
 
 ---
 
+### $\mathbf{Muon}$ and Weight Decay (Regularization)
+
+$\mathbf{Muon}$ is fast to train; however, **without weight decay or regularization, it might overfit**, fail to reach the optimal result, or **achieve poor generalization**. Therefore, you should consider one of the following:
+
+* **Use weight decay**, with typical values ranging from $0.01$ to $0.5$.
+* **Use OrthoGrad instead**. OrthoGrad introduces some overhead but achieves the same benefits of weight decay **without the need for tuning** (you just turn it on).
+
+---
 
 ### Quick Usage Configs
 
