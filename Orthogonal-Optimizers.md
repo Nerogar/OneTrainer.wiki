@@ -59,6 +59,7 @@ According to a **[recent paper](https://arxiv.org/abs/2507.01598)**, $\mathbf{Mu
 
 ![image](https://github.com/user-attachments/assets/f30dec98-e36a-4356-a11d-f5f02486c31a)
 
+
 This means you need a **higher $\beta_1$** when your **batch size is smaller** and your **dataset is larger**.
 
 For a rough example: if you have a batch size of **1** and **800 images** (with $\text{repeat}=1$), then it's beneficial to have a $\beta_1$ of around **0.999**, as the momentum will effectively **cover your dataset** (roughly a 1000-step memory). You could even increase it further to cover **2-4 epochs**, but finding the optimal $\beta_1$ requires experimentation. These are approximate values intended to give an idea of how to tune the parameter.
