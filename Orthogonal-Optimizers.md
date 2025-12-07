@@ -57,7 +57,7 @@ These are advanced variants of $\mathbf{Muon}$ with more improvements and settin
 
 According to a **[recent paper](https://arxiv.org/abs/2507.01598)**, $\mathbf{Muon}$ shows a **decrease in the optimal batch size** by **increasing $\beta_1$** (the lifespan of momentum).
 
-<img width="1283" height="410" alt="image" src="https://github.com/user-attachments/assets/f30dec98-e36a-4356-a11d-f5f02486c31a" />
+![image](https://github.com/user-attachments/assets/f30dec98-e36a-4356-a11d-f5f02486c31a)
 
 This means you need a **higher $\beta_1$** when your **batch size is smaller** and your **dataset is larger**.
 
