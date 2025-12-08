@@ -1,6 +1,6 @@
 Orthogonal optimizers are a new family of optimizers that train neural networks differently than traditional optimizers like AdamW or SGD.
 
-### 💡 **The Simple Explanation**
+### **The Simple Explanation**
 Traditional optimizers (e.g., Adam, Prodigy, SGD) look at every single number (parameter) individually. They ask, "Should this specific number go up or down?"
 **Orthogonal Optimizers** look at the parameters of a layer as a whole group (a matrix). They force the update to be "balanced" across the whole layer. This prevents the model from fixating on one easy pattern while ignoring other important details, often leading to better quality training in less time.
 
