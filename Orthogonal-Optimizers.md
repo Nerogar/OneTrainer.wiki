@@ -64,6 +64,20 @@ This means you need a **higher $\beta_1$** when your **batch size is smaller** a
 
 For a rough example: if you have a batch size of **1** and **800 images** (with $\text{repeat}=1$), then it's beneficial to have a $\beta_1$ of around **0.999**, as the momentum will effectively **cover your dataset** (roughly a 1000-step memory). You could even increase it further to cover **2-4 epochs**, but finding the optimal $\beta_1$ requires experimentation. These are approximate values intended to give an idea of how to tune the parameter.
 
+#### 📉 The Downside of $\beta_1$ and **Approx MARS-M**
+
+The main downside of tuning $\beta_1$ is the **inherent trade-off** it creates:
+
+* **Low $\beta_1$** (e.g., 0.95) $\rightarrow$ **High Responsiveness** (quick adaptation to recent gradients).
+* **High $\beta_1$** (e.g., 0.999) $\rightarrow$ **High Smoothing** (effective reduction of gradient noise, or longer memory).
+
+Optimally small batch sizes (e.g., $\mathbf{<512}$) require both **responsiveness** (to adapt to the limited information) and **smoothing** (to mitigate the higher relative noise from the small sample size) to work well.
+
+* **NOTE:** This trade-off is the core idea addressed by **Simplified AdEMAMix**, which mixes the **long-term momentum** (for noise smoothing) with the **raw current gradients** (for responsiveness).
+
+**`Approx MARS-M`** is designed to balance and combine these two desirable characteristics. It achieves this by modifying the momentum update: it effectively incorporates the **difference between the current gradient step and the previous gradient step** into the momentum. This mechanism makes the momentum **reactive** to sudden changes in the gradient landscape while simultaneously **retaining its long-term memory**. 
+**Trade-off:** The main downside is that **`Approx MARS-M`** requires additional state to store the previous step's gradient. However, this is negligible for LoRA training or if spare VRAM is available for full fine-tuning.
+
 
 ---
 
