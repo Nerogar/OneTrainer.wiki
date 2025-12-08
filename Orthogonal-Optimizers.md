@@ -76,6 +76,7 @@ Optimally small batch sizes (e.g., $\mathbf{<512}$) require both **responsivenes
 * **NOTE:** This trade-off is the core idea addressed by **Simplified AdEMAMix**, which mixes the **long-term momentum** (for noise smoothing) with the **raw current gradients** (for responsiveness).
 
 **`Approx MARS-M`** is designed to balance and combine these two desirable characteristics. It achieves this by modifying the momentum update: it effectively incorporates the **difference between the current gradient step and the previous gradient step** into the momentum. This mechanism makes the momentum **reactive** to sudden changes in the gradient landscape while simultaneously **retaining its long-term memory**. 
+
 **Trade-off:** The main downside is that **`Approx MARS-M`** requires additional state to store the previous step's gradient. However, this is negligible for LoRA training or if spare VRAM is available for full fine-tuning.
 
 
