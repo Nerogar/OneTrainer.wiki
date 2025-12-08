@@ -1,16 +1,16 @@
 Orthogonal optimizers are a new family of optimizers that train neural networks differently than traditional optimizers like AdamW or SGD.
 
-### **The Simple Explanation**
+### 💡 **The Simple Explanation**
 Traditional optimizers (e.g., Adam, Prodigy, SGD) look at every single number (parameter) individually. They ask, "Should this specific number go up or down?"
 **Orthogonal Optimizers** look at the parameters of a layer as a whole group (a matrix). They force the update to be "balanced" across the whole layer. This prevents the model from fixating on one easy pattern while ignoring other important details, often leading to better quality training in less time.
 
-> **Note:** $\mathbf{Muon}$ cannot handle 1D parameters (biases, normalization scales, embeddings, etc.). Therefore, $\mathbf{Muon}$ must be paired with an auxiliary optimizer (AdamW) to handle these tensors.
+> ℹ️ **Note:** $\mathbf{Muon}$ cannot handle 1D parameters (biases, normalization scales, embeddings, etc.). Therefore, $\mathbf{Muon}$ must be paired with an auxiliary optimizer (AdamW) to handle these tensors.
 >
 > **OneTrainer handles all this complexity for you.** You do not need to separate your layers manually; these optimizers automatically detect which layers should use $\mathbf{Muon}$ and which should use a standard optimizer (AdamW) when using `MuonWithAuxAdam`.
 
 ---
 
-### Included Optimizers
+### 🛠️ Included Optimizers
 
 | Optimizer | Description |
 |-----------|-------------|
@@ -38,7 +38,7 @@ These are advanced variants of $\mathbf{Muon}$ with additional improvements and 
 
 ---
 
-### Configuration Options
+### ⚙️ Configuration Options
 
 * **NOTE:** [Universal Safe Features](https://github.com/Nerogar/OneTrainer/wiki/Advanced-Optimizers/#a-universal-safe-features) from the advanced optimizers page also apply here.
 
@@ -54,7 +54,7 @@ These are advanced variants of $\mathbf{Muon}$ with additional improvements and 
 
 ---
 
-### $\mathbf{Muon}$ and Optimal Batch Size
+### 📊 $\mathbf{Muon}$ and Optimal Batch Size
 
 According to a **[recent paper](https://arxiv.org/abs/2507.01598)**, $\mathbf{Muon}$ demonstrates a relationship where **decreasing the batch size requires increasing $\beta_1$** (the lifespan of momentum).
 
@@ -91,7 +91,7 @@ $\mathbf{Muon}$ trains fast; however, **without weight decay or regularization, 
 
 ---
 
-### Quick Usage Configs
+### ✅ Quick Usage Configs
 
 #### The "I just want it to work" Config:
 *   **Optimizer:** Default `Muon_adv`
