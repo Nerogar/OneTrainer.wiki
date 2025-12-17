@@ -256,36 +256,6 @@ You can also use (d_limiter) instead but some users reported bad results with it
   - When `AdEMAMix EMA` is `False`, the `beta3 EMA` and `alpha` parameters will be skipped and have no effect.  
   - When `Simplified_AdEMAMix` is `False`, the `grad α` parameter will be skipped and have no effect.
 
-#### 🧙‍♂️ Updated Magical Preset (2.0)
+#### Config Guide
 
-This is the preset that worked best for me and delivered the strongest/fastest results across my tests (Finetunes/LoRAs/Embeddings):
-
-```yaml
-Learning Rate: 1
-optimizer: PRODIGY_Adv
-settings:
-  - beta1: 0.99 # Controls momentum decay, ~100-step effective memory. Adjust to 0.999 (1000 steps) or 0.9999 (10000 steps) based on training length and stability needs.
-  - beta2: 0.999 # Since we will use k-b.
-  - Simplified_AdEMAMix: True
-  - Grad α: 100 # Controls weighting of raw gradient in update
-  - OrthoGrad: True
-  - weight_decay: 0.0
-  - initial_d: 
-      • LoRA: 1e-8
-      • Full fine-tune: 1e-10
-      • Embedding: 1e-7
-  - d_coef: 1
-  - Kourkoutas Beta: True
-  - K-β Warmup Steps: 20 # in range of 20-200 or the number of warm-up steps you usually use for LR.
-  - factored: False # Can be true or false, quality should not degrade due to Simplified_AdEMAMix’s high tolerance to 1-bit factorization.
-```
- > ⚠️ **Note:**  For this preset, if `PRODIGY_Adv` is too slow in raising LR at the start of the training, you can try increasing `initial_d` from 1e-8 to 1e-7 for LoRAs, and from 1e-10 to 1e-9 for fine-tuning.
- 
-> ⚠️ Removed `d_limiter`, as it was a poor addition for some users.
-
-✅ **Why this works well**:
-- `beta1=0.99` stabilizes momentum while allowing `Simplified_AdEMAMix` to dominate the update direction via raw gradients.
-- `beta2=0.999` and `Kourkoutas Beta` stabilize the optimizer while adapting `beta2` per layer.
-- `Grad α=100` emphasizes recent gradients - ideal for small-batch, noisy regimes.
-- `OrthoGrad` prevents overfitting without weight decay (set `weight_decay=0.0`). Or you can use weight_decay for LoRA and embeddings as it's safe for them.
-- `factored=True` enables 1-bit factorization of optimizer states, offering **16x–32x memory reduction** with minimal accuracy loss. thanks to `Simplified_AdEMAMix`’s inherent tolerance to state compression (as its updates rely heavily on raw, uncompressed gradients).
+TODO
