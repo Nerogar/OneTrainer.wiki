@@ -1,5 +1,5 @@
 
-These are **optimizers** suffixed with `_adv` in the UI.
+These are **optimizers** suffixed with `_Adv` in the UI.
 
 Every feature should work independently, but using multiple features simultaneously is **experimental**, as they may interact in beneficial or detrimental ways.
 
