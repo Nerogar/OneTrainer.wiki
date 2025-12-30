@@ -1,5 +1,5 @@
 
-These are **optimizers** equipped with the newest, **advanced** techniques and methods from academic research papers.
+These are **optimizers** suffixed with `_adv` in the UI.
 
 Every feature should work independently, but using multiple features simultaneously is **experimental**, as they may interact in beneficial or detrimental ways.
 
