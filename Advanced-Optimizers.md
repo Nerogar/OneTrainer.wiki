@@ -260,7 +260,7 @@ You can also use (d_limiter) instead but some users reported bad results with it
 
 ### ⚙️ Config Guide
 
-#### The "My Batch Size is Smol" Config:
+#### 🤏 The "My Batch Size is Smol" Config:
 *   **Optimizer:** `ADOPT_Adv` (Originally proposed for small BS).
 *   **Simplified AdEMAMix:** `True`
 *   **a Grad:** `100.0` (High responsiveness, beneficial for small BS).
@@ -269,13 +269,13 @@ You can also use (d_limiter) instead but some users reported bad results with it
 *   **Kourkoutas Beta:** `True` (More stability for the noisy/unstable training or/and bad tuning).
 *   **Learning rate:** `x100` to `x1000` lower LR (This is the trickiest hyperparameter to tune here, since ADOPT requires lower LR than ADAM and  Simplified AdEMAMix requires minimal x100 lower LR, tune it until you find the sweet spot).
 
-#### The "I have low VRAM" Config:
+#### 🥔 The "I have low VRAM" Config:
 *   **Optimizer:** Any `_Adv` optimizer
 *   **Factored Optimizer:** `True`
 *   **Fused Back Pass:** `True`
 * To further reduce the VRAM you can set `beta1` to 0 in Adam-based optimizers, however it will skip the momentum entirely.
 
-#### The "Old Magic preset for small BS" Config:
+#### 🧙‍♂️ The "Old Magic preset for small BS" Config:
 This is the preset that (previously) worked the best for me and delivered the strongest/fastest results across my (old) tests (Finetunes/LoRAs/Embeddings):
 
 ```yaml
