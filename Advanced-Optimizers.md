@@ -267,3 +267,4 @@ You can also use (d_limiter) instead but some users reported bad results with it
 *   **beta1:** `0.99` to `0.9999` (Long-term momentum, beneficial for small BS).
 *   **Atan2 Scaling:** `True` (Keep this setting ON for ADOPT, and in ADOPT case it works for Simplified AdEMAMix).
 *   **Kourkoutas Beta:** `True` (More stability for the noisy/unstable training or/and bad tuning).
+*   **Learning rate:** `x100` to `x1000` lower LR (This is the trickiest hyperparameter to tune here, since ADOPT requires lower LR than ADAM and  Simplified AdEMAMix requires minimal x100 lower LR, tune it until you find the sweet spot).
