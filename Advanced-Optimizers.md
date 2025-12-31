@@ -256,7 +256,7 @@ You can also use (d_limiter) instead but some users reported bad results with it
   - When `AdEMAMix EMA` is `False`, the `beta3 EMA` and `alpha` parameters will be skipped and have no effect.  
   - When `Simplified_AdEMAMix` is `False`, the `grad α` parameter will be skipped and have no effect.
 
-#### Config Guide
+### ⚙️ Config Guide
 
 #### The "My Batch Size is Smol" Config:
 *   **Optimizer:** `ADOPT_Adv` (Originally proposed for small BS).
