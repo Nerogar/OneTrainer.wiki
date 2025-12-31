@@ -273,4 +273,34 @@ You can also use (d_limiter) instead but some users reported bad results with it
 *   **Optimizer:** Any `_Adv` optimizer
 *   **Factored Optimizer:** `True`
 *   **Fused Back Pass:** `True`
-* To further reduce the VRAM you can set `beta1` to 0 in Adam-based optimizers, however you will skip the momentum entirely.
+* To further reduce the VRAM you can set `beta1` to 0 in Adam-based optimizers, however it will skip the momentum entirely.
+
+#### The "Old Magic preset for small BS" Config:
+This is the preset that (previously) worked the best for me and delivered the strongest/fastest results across my (old) tests (Finetunes/LoRAs/Embeddings):
+
+```yaml
+Learning Rate: 1
+optimizer: PRODIGY_Adv
+settings:
+  - beta1: 0.99 # Controls momentum decay, ~100-step effective memory. Adjust to 0.999 (1000 steps) or 0.9999 (10000 steps) based on training length and stability needs.
+  - beta2: 0.999 # Since we will use k-b.
+  - Simplified_AdEMAMix: True
+  - Grad α: 100 # Controls weighting of raw gradient in update
+  - OrthoGrad: True
+  - weight_decay: 0.0
+  - initial_d: 
+      • LoRA: 1e-7
+      • Full fine-tune (BF16): 1e-9
+      • Embedding: 1e-6
+  - d_coef: 1
+  - Kourkoutas Beta: True
+  - K-β Warmup Steps: 20 # in range of 20-200 or the number of warm-up steps you usually use for LR.
+  - factored: False # Can be true or false, quality should not degrade due to Simplified_AdEMAMix’s high tolerance to 1-bit factorization.
+```
+
+✅ **Why this works well**:
+- `beta1=0.99` stabilizes momentum while allowing `Simplified_AdEMAMix` to dominate the update direction via raw gradients.
+- `beta2=0.999` and `Kourkoutas Beta` stabilize the optimizer while adapting `beta2` per layer.
+- `Grad α=100` emphasizes recent gradients - ideal for small-batch, noisy regimes.
+- `OrthoGrad` prevents overfitting without weight decay (set `weight_decay=0.0`). Or you can use weight_decay for LoRA and embeddings as it's safe for them.
+- `factored=True` enables 1-bit factorization of optimizer states, offering **16x–32x memory reduction** with minimal accuracy loss. thanks to `Simplified_AdEMAMix`’s inherent tolerance to state compression (as its updates rely heavily on raw, uncompressed gradients).
