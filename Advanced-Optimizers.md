@@ -258,4 +258,10 @@ You can also use (d_limiter) instead but some users reported bad results with it
 
 #### Config Guide
 
-TODO
+#### The "My Batch Size is Smol" Config:
+*   **Optimizer:** `ADOPT_Adv` (Originally proposed for small BS).
+*   **Simplified AdEMAMix:** `True`
+*   **a Grad:** `100.0` (High responsiveness, beneficial for small BS).
+*   **beta1:** `0.99` to `0.9999` (Long-term momentum, beneficial for small BS).
+*   **Atan2 Scaling:** `True` (Keep this setting ON for ADOPT, and in ADOPT case it works for Simplified AdEMAMix).
+*   **Kourkoutas Beta:** `True` (More stability for the noisy/unstable training or/and bad tuning).
