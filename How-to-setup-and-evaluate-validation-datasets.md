@@ -56,6 +56,8 @@ Validation loss helps you clearly understand how well your training is progressi
 
 ## Selecting Validation Images
 
+Validation images must be a portion set aside from your training dataset, typically <=15% in academia
+
 ### 1. **Image Uniqueness**
 
 -   Every validation image **must be unique**, cannot be present in your training dataset and must be **captioned**. [^1] [^2]
