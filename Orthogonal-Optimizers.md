@@ -113,3 +113,4 @@ $\mathbf{Muon}$ trains fast; however, **without weight decay or regularization, 
 *   **a Grad:** `100.0` (High responsiveness).
 *   **beta1:** `0.99` to `0.9999` (Long-term momentum, depends on training length).
 *   **Others:** Same as your usual/recommended settings.
+*   ⚠️ **NOTE:** This is intended for long runs with a small batch size (noisy training). As an approximation, I would recommend a minimum of 100 effective steps per epoch for this preset (where effective steps = number of images / batch size). For anything less than that, the default values of 0.95 Beta1 and Nesterov will work just fine.
