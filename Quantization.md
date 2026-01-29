@@ -20,7 +20,8 @@ Some models might have visible artifacts in samples using `int W8A8`. Of the tes
 Qwen INT 8 vs INT 8 SVDQuant vs BF16
 
 For Qwen-Image-2512, either `float W8A8` or `GGUF int A8` is recommended. `SVDQuant` does not entirely remove the artifacts for this model.
-For Z-Image Turbo, `int W8A8` seems to work well but not for Z-Image. Z-Image requires SVDQuant with a high rank (for example 128), or use `float W8A8` or simply `bfloat16` due to its small size.
+
+For Z-Image Turbo, `int W8A8` seems to work well, but not for Z-Image non-Turbo. Either use `int W8A8` with a high SVDQuant rank (for example 128), `float W8A8` or simply `bfloat16` due to its small size.
 
 ### Other Notes
 All options with `A8` are faster only if `Compile transformer blocks` is ALSO enabled. A Nvidia `RTX 40xx` or higher card is required to use one of the float `A8` types. The int `A8` types require a `RTX 30xx` or higher card.
