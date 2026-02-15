@@ -3,7 +3,13 @@ These are **optimizers** equipped with the newest, **advanced** techniques and m
 
 Every feature should work independently, but using multiple features simultaneously is **experimental**, as they may interact in beneficial or detrimental ways.
 
-### 🔥 What's New (For AdvOptm 1.2.x)
+### 🔥 What's New
+
+#### (For AdvOptm 2.2.2)
+
+- `Simplified AdEMAMix` now has the same LR as AdamW for all `alpha grad` and `beta1` values!
+
+#### (For AdvOptm 1.2.x)
 
 - Added **advanced variants** of Muon optimizer with **features** and **settings** from recent papers, refer to: [Orthogonal Optimizers](https://github.com/Nerogar/OneTrainer/wiki/Orthogonal-Optimizers) page
 - Added Cautious Weight Decay for all adv optimizers, refer to: [Cautious Weight Decay](https://github.com/Nerogar/OneTrainer/wiki/Advanced-Optimizers#cautious-weight-decay-cwd) section
@@ -109,8 +115,6 @@ That’s exactly what the paper proposes: it replaces Adam’s first moment (EMA
 ⚠️ **Important Compatibility Notes**:  
 Due to its fundamental modification of the first moment:
 - It is **incompatible** with features relying on standard momentum (e.g., **Grams**, **Cautious**).
-- It is **incompatible** with `atan2` or any standard gradient clipping, due to its inherently large update steps.
-- It typically requires a **100x lower learning rate** (also related to the `Grad α` parameter explained below).
 
 ---
 
@@ -120,12 +124,6 @@ Due to its fundamental modification of the first moment:
 |-------------------------|---------|--------------|
 | `beta1` | 0.99  | Now controls the *effective memory length* of the accumulator (previously EMA decay).<br>• `0.9` → ~10-step memory → **too short** for small batches.<br>• For small batch sizes, use **0.99 to 0.9999**, depending on training length and desired stability. |
 | `Grad α Smoothing Factor` | 100 | **Most critical parameter to tune.** Controls the weight of the raw, current gradient in the final update.<br>• Should scale **inversely with batch size** (i.e., reduce linearly as batch size increases).<br>• **High values (10–100)**: Emphasize recent gradients, ideal for small batches to cut through noise and adapt quickly. |
-
-⚠️ **Important Notes**:
-- You **must** set these hyperparameters when enabling `Simplified_AdEMAMix` with `Prodigy_Adv` or `Adopt_Adv`.
-- Since `Simplified_AdEMAMix` requires a **100x smaller learning rate**, set `initial d` in `Prodigy_Adv` to:
-  - `1e-8` for LoRA
-  - `1e-10` for full fine-tuning
 
 ---
 
@@ -207,28 +205,6 @@ Do not confuse **Cautious** with **Cautious Weight Decay**:
   - `beta3` = `beta3` for Prodigy's calculations; leave empty, it won’t hurt.  
   - `beta3 EMA` = `beta3` for AdEMAMix's EMA, which you tune depending on your run length. It will only take effect when `AdEMAMix EMA` is true.
 
-- When the `Simplified_AdEMAMix` option is used with `Prodigy_Adv`, the `d_coef` is scaled to `d_coef / alpha`. This effectively tells Prodigy, "Whatever learning rate you find, you must make it `alpha` times smaller," which should properly align the two optimizers (tested and validated in Finetune/LoRA/Embedding).
-You can also use (d_limiter) instead but some users reported bad results with it.
-
-  ⚠️ Manual Tuning Still Required if `beta1` Changes:  
-  As `beta1` increases → momentum becomes “older” → updates become more aggressive (“brute”).  
-  Compensate by reducing `d_coef`:
-
-  <div align="center">
-
-  | `beta1`   | Recommended `d_coef` |
-  |-----------|----------------------|
-  | 0.99      | 1.0 (default)        |
-  | 0.995     | 0.5                  |
-  | 0.999     | 0.1                  |
-  | 0.9999    | 0.01                 |
-
-  </div>
-
-  > 📌 **Why?** Higher `beta1` extends the memory of the accumulator, causing larger cumulative updates, requiring further LR dampening via `d_coef`.
-
-  > ⚠️ **Notice** Lower `d_coef` values require more steps to find LR but it should be more stable and safe.
-
 ---
 
 #### `Lion_Prodigy_Adv` Notes:
@@ -270,8 +246,8 @@ You can also use (d_limiter) instead but some users reported bad results with it
 *   **beta1:** `0.99` to `0.9999` (Long-term momentum, beneficial for small BS).
 *   **Atan2 Scaling:** `True` (Keep this setting ON for ADOPT, and in ADOPT case it works for Simplified AdEMAMix).
 *   **Kourkoutas Beta:** `True` (More stability for the noisy/unstable training or/and bad tuning).
-*   **Learning rate:** `x100` to `x1000` lower LR (This is the trickiest hyperparameter to tune here, since ADOPT requires lower LR than ADAM and  Simplified AdEMAMix requires minimal x100 lower LR, tune it until you find the sweet spot).
-*   **Weight Decay:** The opposite of the Learning rate (if you tuned the LR x100 lower then the Weight Decay here should be x100 higher, or just use OrthoGrad). 
+*   **Learning rate:** The same as usual.
+*   **Weight Decay:** The same as usual
 
 #### 🥔 The "I have low VRAM" Config:
 *   **Optimizer:** Any `_Adv` optimizer
@@ -292,10 +268,6 @@ settings:
   - Grad α: 100 # Controls weighting of raw gradient in update
   - OrthoGrad: True
   - weight_decay: 0.0
-  - initial_d: 
-      • LoRA: 1e-7
-      • Full fine-tune (BF16): 1e-9
-      • Embedding: 1e-6
   - d_coef: 1
   - Kourkoutas Beta: True
   - K-β Warmup Steps: 20 # in range of 20-200 or the number of warm-up steps you usually use for LR.
