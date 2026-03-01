@@ -99,6 +99,8 @@ AdEMAMix deserves more attention for a few reasons:
 | `alpha` | 5  | Multiplier for AdEMAMix’s EMA contribution.<br>• Value 5 may be high - consider lowering LR.<br>• If training diverges, reduce to **2–3**.<br>• Increase to strengthen AdEMAMix’s effect; decrease to weaken it. |
   > ⚠️ **Notice** AdEMAMix requires 2–4× lower learning rate than Adam to remain stable, as its update steps are larger.
 
+---
+
 #### Simplified_AdEMAMix:
 
 This is an interesting and unique method introduced in the [*Simplified_AdEMAMix* paper (arXiv:2502.02431)](https://arxiv.org/abs/2502.02431).  
@@ -124,6 +126,32 @@ Due to its fundamental modification of the first moment:
 |-------------------------|---------|--------------|
 | `beta1` | 0.99  | Now controls the *effective memory length* of the accumulator (previously EMA decay).<br>• `0.9` → ~10-step memory → **too short** for small batches.<br>• For small batch sizes, use **0.99 to 0.9999**, depending on training length and desired stability. |
 | `Grad α Smoothing Factor` | 100 | **Most critical parameter to tune.** Controls the weight of the raw, current gradient in the final update.<br>• Should scale **inversely with batch size** (i.e., reduce linearly as batch size increases).<br>• **High values (10–100)**: Emphasize recent gradients, ideal for small batches to cut through noise and adapt quickly. |
+
+##### How to Tune Simplified AdEMAMix
+This is a simple guide for Sim AdEMAMix hyperparameters. Use these rules as an approximation to find your initial starting values.
+
+###### beta1 (Long-term Momentum)
+The goal is to set a long-term momentum with a half-life relative to your dataset size.
+ * Calculate Effective Steps:
+   `effective_steps = total_images / (batch_size * accumulation_steps)`
+
+ * Calculate beta1:
+   `beta1 = 1 - (1 / (effective_steps / 2))`
+
+This ensures beta1 covers half of your dataset per update.
+
+###### Alpha Grad 
+alpha grad can be simplified by assuming it scales linearly with your total batch size. We use a baseline where alpha = 100 for a batch size of 1.
+ * Formula:
+   `alpha_grad = 100 / (batch_size * accumulation_steps)`
+
+Practical Example
+If you have 880 images, a Batch Size of 2, and Accumulation Steps of 4:
+ * Effective Steps: 880 / (2 * 4) = 110
+ * beta1: 1 - (1 / 55) = 0.98
+ * Alpha Grad: 100 / (2 * 4) = 12.5
+
+These values provide a solid baseline.
 
 ---
 
