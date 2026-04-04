@@ -1,2 +1,2 @@
 * If you need assistance, the best place is the [Discord](https://discord.gg/KwgcQd5scF)
-* If you have found a bug, problem or have a feature request, search for existing issues first before creating an issue: https://github.com/Nerogar/OneTrainer/issues
+* If you have found a bug, problem or have a feature request, [search for existing issues](https://github.com/Nerogar/OneTrainer/issues) first before creating an issue
