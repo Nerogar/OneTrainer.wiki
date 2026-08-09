@@ -14,6 +14,6 @@ Welcome to the OneTrainer wiki! OneTrainer is a customtkinter-based GUI designed
 * Roughly 7GB free space to install. Training will use more as model files/backups are saved.
 * For users looking to do CPU offloading we strongly recommend `64GB`, you can get by on `32GB` but likely will OOM due to garbage collection.
 
-# Further assistance
-* If you need assistance, the best place is the [Discord](https://discord.gg/KwgcQd5scF) 
-* If you have found a bug, problem or have a feature request, search for existing issues first before creating an issue: https://github.com/Nerogar/OneTrainer/issues
+# Assistance
+* Best place ever to get assistance is our [Discord server](https://discord.gg/KwgcQd5scF). Our gentle bot extra will guide you.
+* Github is used for bug and PR tracking.
