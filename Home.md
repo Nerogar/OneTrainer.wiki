@@ -16,4 +16,4 @@ Welcome to the OneTrainer wiki! OneTrainer is a customtkinter-based GUI designed
 
 # Assistance
 * Best place ever to get assistance is our [Discord server](https://discord.gg/KwgcQd5scF). Our gentle bot extra will guide you.
-* Github is used for bug and PR tracking.
+* Github is used mostly for issue and improvment tracking.
