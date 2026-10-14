@@ -113,7 +113,7 @@ Nesterov momentum looks ahead before applying the update, often improving conver
        - Note that some reports suggest higher coefficients require a lower learning rate, so tune accordingly.
 
 * **Usage:** Start with these baseline values and tune as needed.
-
+* **For Krea 2:** Setting `Nesterov coef = 0` yields significantly better results than any > 0 value.
 * Theoretical paper expanding on this: "[Nesterov acceleration despite very noisy gradients](https://arxiv.org/abs/2302.05515)"
 
 ---
