@@ -293,13 +293,9 @@ Available on: `SignSGD_adv`, `SinkSGD_adv`.
 
 ---
 
-#### Variance-Normalized Momentum:
+#### Normalize Before Momentum:
 
-Normalize Before Momentum applies the adaptive normalization *before* computing momentum. This can improve stability, especially with sign-based or sinkhorn-normalized updates.
-
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `Normalize Before Momentum` | `False` | Enables NtM. |
+Normalize Before Momentum applies the adaptive normalization *before* computing momentum. This can improve stability in noisy regimes (small batch sizes).
 
 * Available on `SignSGD_adv`, and `SinkSGD_adv`.
 * ADOPT is already bundled with it by design.
