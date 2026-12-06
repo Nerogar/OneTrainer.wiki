@@ -242,7 +242,7 @@ Keeps the first moment in `state_precision` precision while compressing only the
 | `Orthogonal Sinkhorn` | `False` | Uses orthogonal Sinkhorn variant for rank-2 orthogonal projection. |
 
 * Paper: [Gradient Multi-Normalization for Stateless and Scalable LLM Training](https://arxiv.org/abs/2502.06742)
-* Orthogonal Sinkhorn is the same as intertive orthograd for other optimizers but it's integrated as a part of sinkhorn iterations, leading to a state where the update is both conditioned and orthogonalized to the weight.
+* Orthogonal Sinkhorn is the same as `iterative` OrthoGrad for other optimizers but it's integrated as a part of sinkhorn iterations, leading to a state where the update is both conditioned and orthogonalized to the weight.
 * It's mostly fine to reduce Sinkhorn iterations to 3 for performance gain.
 
 ---
