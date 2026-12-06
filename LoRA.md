@@ -16,7 +16,7 @@ There are a few options on this tab.
 
 
 ## Lora Alpha Values
-Lora Alpha values and Ranks have created many conversations on the Discord, and the Discord is a good place to get more info and also search for info not in the wiki!
+We strongly recommend leaving it at 1. There are other views such as half of rank or squareroot of rank.
 
 ## OFTv2
 OFT (Orthogonal Fine Tuning) is way to try to solve some of the challenges a Lora creates, namely overfitting and loss of original model knowledge.
