@@ -1,4 +1,6 @@
 # LoRA Options Tab
+
+## LoRA
 This tab is only visible if you set the mode to LoRA (top right dropdown)
 
 There are a few options on this tab.
@@ -22,7 +24,7 @@ There are a few options on this tab.
 * Bundle Embeddings (default: on): If you train additional embeddings, this will bundle them into the LoRA file. This option is only supported in Automatic1111 and SD.Next; ComfyUI does not read these.
 
 
-## Lora Alpha Values
+### Lora Alpha Values
 We strongly recommend leaving it at 1. There are other views such as half of rank or squareroot of rank.
 
 ## OFTv2
