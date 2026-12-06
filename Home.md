@@ -10,7 +10,8 @@ Welcome to the OneTrainer wiki! OneTrainer is a customtkinter-based GUI designed
 * [Dev Corner](https://github.com/Nerogar/OneTrainer/wiki/Dev-Corner)
 
 # OneTrainer Requirements
-* We require a system that supports `PyTorch 2.7.1` or later and a Python version >= `3.10` and < `3.13`. For CUDA this means a cuda version of 11.8 or higher, for ROCM, 6.2.4 or higher.
+* If you do the automated installation we handle everything for you via Pixi install
+* If you wish to do manual refer to the README for steps. Officially we only provide support Pixi installs.
 * Roughly 7GB free space to install. Training will use more as model files/backups are saved.
 * For users looking to do CPU offloading we strongly recommend `64GB`, you can get by on `32GB` but likely will OOM due to garbage collection.
 
