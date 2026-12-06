@@ -130,7 +130,7 @@ OrthoGrad orthogonalizes the gradient before applying the update, improving trai
 * Recommended modes:
    * `'iterative'`: Optimal for LoRA and full finetuing.
    * `'pre_row'`: Optimal for OFT and embedding training.
-   * `'iterative'`: Works with any, fastest.
+   * `'flattened'`: Works with any, fastest.
 
 ---
 
