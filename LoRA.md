@@ -1,5 +1,3 @@
-# LoRA Options Tab
-
 ## LoRA
 This tab is only visible if you set the mode to LoRA (top right dropdown)
 
