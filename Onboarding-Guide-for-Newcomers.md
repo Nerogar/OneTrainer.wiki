@@ -8,11 +8,11 @@ This is a targeted introduction for new users. It is *not* a walkthrough. You st
 
 In the top left, next to the "OneTrainer" logo, you'll find a blank dropdown list for 'configs' (presets). Presets act as a save file for all your training presets. They are **not** your model name. As a beginner, select one of the defaults for the model you want to train.
 
-![image](https://github.com/Nerogar/OneTrainer/assets/18110006/cb7e81a4-2316-492a-bd79-a3a9c957694a)
+<img width="1141" height="93" alt="image" src="https://github.com/user-attachments/assets/eb349bdd-3d03-46a4-a839-dacb169b7792" />
 
 Below that, there's a tab bar with the active tab highlighted in blue. Click on the `general` tab.
 
-![image](https://github.com/Nerogar/OneTrainer/assets/18110006/816303ac-b6ed-42e2-b941-3f0699b18ea7)
+<img width="1143" height="134" alt="image" src="https://github.com/user-attachments/assets/cba1d841-2439-4f8a-ae58-6a36e465dd51" />
 
 
 The Workspace Directory is where your backups, intermediate saves and other things go, final output goes into `models` 
@@ -27,7 +27,7 @@ Before training you may want to set the `Model Output Destination`. This will be
 ## 3. Data Tab
 Navigate to the `data` tab, and ensure everything is toggled on (these should be on by default). As a beginner, you want all of these options enabled.
 
-<img width="289" height="190" alt="image" src="https://github.com/user-attachments/assets/8ef6a300-a7f8-4b8a-ae18-0605d92883a9" />
+<img width="225" height="180" alt="image" src="https://github.com/user-attachments/assets/05b50850-c502-499f-a109-c9e4294f5e13" />
 
 
 ## 4. Concepts Tab (aka Dataset)
@@ -37,7 +37,7 @@ You can also use the Tools tab to open your dataset and generate captions using 
 
 Click on `add concept`, then click on the newly added item. This will open a new modal (window).
 
-![image](https://github.com/Nerogar/OneTrainer/assets/18110006/90e1bfec-2683-4f57-8bd3-129d8224790c)
+<img width="802" height="732" alt="image" src="https://github.com/user-attachments/assets/36b3ee45-2803-4a0e-b1a3-5a0036988ba6" />
 
 In `Path` provide the path to your dataset. In the `Prompt Source`, indicate how you captioned your images. As a beginner you should do img-txt file pairs, which is targeted by setting "From text file per sample" and creating the file pairs i.e `001.jpeg` & `001.txt`
 
@@ -62,7 +62,8 @@ Leave the `LoRA alpha` at the default value of 1.0, it only multiplies the weigh
 
 ## 8. Training
 There is a big `Start Training` in the bottom right of the UI
-<img width="153" height="48" alt="image" src="https://github.com/user-attachments/assets/ed036ab7-8ef3-459b-8236-3401218bbbef" />
+
+<img width="374" height="86" alt="image" src="https://github.com/user-attachments/assets/3153e308-aa4f-49dd-a5a5-d42bd7c756cb" />
 
 When you have your concepts defined and are ready to begin training you would first click it and then monitor training via training progression bar in bottom left of the UI, in the CLI or by clicking `Tensorboard` button.
 
