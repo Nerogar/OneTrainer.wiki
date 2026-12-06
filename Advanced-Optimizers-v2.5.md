@@ -43,7 +43,7 @@ Every feature should work independently, but using multiple features simultaneou
 | **OrthoGrad** | Removes gradient component parallel to weights to reduce overfitting.  | Full fine-tuning without weight decay  | +33% time overhead for effective BS=4. Larger EBS = less overhead. | [Grokking at Edge](https://arxiv.org/abs/2501.04697) | All optimizers  |
 | **State Precision**  | Controls the dtype used to store optimizer state. | Large models / memory-limited hardware | Memory-constrained environments | Reduces peak memory | All optimizers  |
 | **Cautious Weight Decay** | Modifications to weight decay that only applies it when the update direction aligns with the parameter sign. | General purpose (requires `Weight Decay > 0`) | No overhead | [Cautious Weight Decay](https://arxiv.org/abs/2510.12402) | All optimizers |
-| **Spectral Normalization** | Applies explicit spectral normalization via power iteration for width/rank invariant updates. | Stable training across architectures | Minimal overhead | spectral normalization | All optimizers |
+| **Spectral Scaling** | Applies explicit spectral normalization via power iteration for width/rank invariant updates. | Stable training across architectures | Minimal overhead | spectral normalization | All optimizers |
 | **Nesterov Momentum** | Looks ahead before applying the update, often improving convergence. | General purpose with momentum | No overhead | Nesterov's Method | All optimizers |
 
 ---
@@ -103,13 +103,13 @@ Nesterov momentum looks ahead before applying the update, often improving conver
 | Parameter | Default | Description |
 |-----------|---------|--------------|
 | `Nesterov` | `False` | Enables Nesterov momentum. Must be used with non-zero momentum. |
-| `Nesterov coef` | `None` / empty | Optional coefficient for the Nesterov look-ahead. Defaults to the momentum value when None/empty. |
+| `Nesterov Momentum Mix` | `None` / empty | Optional coefficient for the Nesterov look-ahead. Defaults to the momentum value when None/empty. |
 
 * **Starting values:**
-   - **Large enough batch size:** `Momentum = 0.95` | `Nesterov = True` | `Nesterov coef = [empty]`
-   - **Small batch size:** `Momentum = 0.98 – 0.999` | `Nesterov = True` | `Nesterov coef = 0.2`
+   - **Large enough batch size:** `Momentum = 0.95` | `Nesterov = True` | `Nesterov Momentum Mix = [empty]`
+   - **Small batch size:** `Momentum = 0.98 – 0.999` | `Nesterov = True` | `Nesterov Momentum Mix = 0.2`
        - Ensure the momentum duration covers a significant portion of your dataset (e.g., half an epoch). 
-       - For the Nesterov coefficient, start with `0.2` as a safe baseline for long-term momentum. However, momentum values of `0.98` or `0.99` can tolerate higher coefficients. 
+       - For the Nesterov Momentum Mix, start with `0.2` as a safe baseline for long-term momentum. However, momentum values of `0.98` or `0.99` can tolerate higher coefficients. 
        - Note that some reports suggest higher coefficients require a lower learning rate, so tune accordingly.
 
 * **Usage:** Start with these baseline values and tune as needed.
@@ -133,13 +133,13 @@ OrthoGrad orthogonalizes the gradient before applying the update, improving trai
 
 ---
 
-#### Spectral Normalization:
+#### Spectral Scaling:
 
-Applies explicit spectral normalization using power iteration to the update matrix. This achieves width/rank invariant updates, making learning rates more transferable across architectures.
+Applies explicit spectral Scaling using power iteration to the update matrix. This achieves width/rank invariant updates, making learning rates more transferable across architectures.
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
-| `Spectral Normalization` | `False` | Enables spectral normalization via power iteration. |
+| `Spectral Scaling` | `False` | Enables spectral normalization via power iteration. |
 
 * Available on all optimizers.
 * For LoRA set `alpha=rank`, for LoKr set `alpha=dim`
@@ -148,16 +148,17 @@ Applies explicit spectral normalization using power iteration to the update matr
 
 ##### Table for tested working LR:
 
-* These were tested on Muon, SinkSGD, SignSGD with spectral normalization:
-* Adam requires roughly x10 lower LR but it's still have scale-invariant effective LR.
+* These were tested on Muon, SinkSGD, SignSGD with spectral Scaling:
+* Adam requires roughly x10 to 5x lower LR but it's still have scale-invariant effective LR.
 
 | Model | LR-range  |
 |-----------|---------|
 | Krea2 | 1e-3 |
+| Moss | 2e-4 |
 | Anima | 1e-4 |
 | SDXL | 1e-3 |
 
-* In general: 1e-3 to 1e-4 LR. 
+* Rule of thumb: 1e-3 to 1e-4 LR. 
 
 ---
 
@@ -167,8 +168,8 @@ Instead of decaying weights toward zero, centered weight decay pulls them toward
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
-| `centered_wd` | 0.0 | Centered weight decay coefficient. |
-| `centered_wd_mode` | `'full'` | Quantization format for storing anchors to save VRAM. |
+| `Centered Weight Decay` | 0.0 | Centered weight decay coefficient. |
+| `Reference Weight Storage` | `'full'` | Quantization format for storing anchors to save VRAM. |
 
 **Anchor precision options:**
 
@@ -179,9 +180,7 @@ Instead of decaying weights toward zero, centered weight decay pulls them toward
 | `'int8'` | 8-bit block-wise quantization (block size 128). | Low |
 | `'int4'` | 4-bit block-wise quantization (block size 32). | Lowest |
 
-* Available on all optimizers.
 * Intended for full finetuning or training a pre-trained LoRA.
-* int4 is sufficient here, as we only need a rough reference rather than full-precision weights.
 
 ---
 
@@ -199,8 +198,10 @@ This can be achieved by one of the two settings (choose one):
 | Parameter | Default | Description |
 |-----------|---------|-------------|
 | `Atan2 Scaling` | `False` | Enables the atan2 update rule. |
+| `eps=None/empty` | `1e-8 or 1e-6` | Enables a scale invariant eps rule. |
 
 * Available on: `AdamW_adv`, `Prodigy_adv`, `Adopt_adv`
+* I found that when setting `eps=None/empty` and enabling `Spectral Scaling`, Adam's (or Adopt's) LR aligns with other optimziers (e.g. Muon, SinkSGD) when both using the spectral scaling.
 
 ---
 
@@ -221,13 +222,13 @@ In standard optimization (like AdamW or Lion), Weight Decay *always* pulls param
 
 ---
 
-##### Factored Second Moment (`factored_2nd`)
+##### Compress Second-Moment State
 
 Keeps the first moment in `state_precision` precision while compressing only the second moment into a rank-2 factored form.
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
-| `factored_2nd` | `False` | Compresses the second moment with SMMF. Available on all Adam variants. |
+| `Compress Second-Moment State` | `False` | Compresses the second moment with low-rank factorization. Available on all Adam variants. |
 
 * This combination gives you both precision control on the first moment and memory savings on the second moment.
 * Available only on Adam variants
@@ -241,7 +242,7 @@ Keeps the first moment in `state_precision` precision while compressing only the
 
 * Paper: [Gradient Multi-Normalization for Stateless and Scalable LLM Training](https://arxiv.org/abs/2502.06742)
 * Orthogonal Sinkhorn is the same as intertive orthograd for other optimizers but it's integrated as a part of sinkhorn iterations, leading to a state where the update is both conditioned and orthogonalized to the weight.
-* It's fine to reduce Sinkhorn iterations to 3 for performance gain.
+* It's mostly fine to reduce Sinkhorn iterations to 3 for performance gain.
 
 ---
 
@@ -292,13 +293,13 @@ Available on: `SignSGD_adv`, `SinkSGD_adv`.
 
 ---
 
-#### Variance-Normalized Momentum (NtM):
+#### Variance-Normalized Momentum:
 
-Normalization-then-Momentum applies the adaptive normalization *before* computing momentum. This can improve stability, especially with sign-based or sinkhorn-normalized updates.
+Normalize Before Momentum applies the adaptive normalization *before* computing momentum. This can improve stability, especially with sign-based or sinkhorn-normalized updates.
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
-| `Normalization-then-Momentum (NtM)` | `False` | Enables NtM. |
+| `Normalize Before Momentum` | `False` | Enables NtM. |
 
 * Available on `SignSGD_adv`, and `SinkSGD_adv`.
 * ADOPT is already bundled with it by design.
@@ -307,7 +308,8 @@ Normalization-then-Momentum applies the adaptive normalization *before* computin
 
 #### Stochastic Sign (`stochastic_sign`):
 
-Replaces the deterministic sign operator with a stochastic variant preconditioned by the $L_\infty$ norm.
+Replaces the deterministic sign operator with a preconditioned stochastic variant.
+This solves two main issues of signed optimizers: discarding magnitudes and magnifying noise.
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
