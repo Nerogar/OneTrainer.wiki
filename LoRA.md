@@ -18,9 +18,6 @@ There are a few options on this tab.
 ## Lora Alpha Values
 Lora Alpha values and Ranks have created many conversations on the Discord, and the Discord is a good place to get more info and also search for info not in the wiki!
 
-## More Information on LoRAs
-[If you are interested in reading more about LoRA, here is a link you can follow to a guide on CivitAI.](https://civitai.com/articles/3105/essential-to-advanced-guide-to-training-a-lora)
-
 ## OFTv2
 OFT (Orthogonal Fine Tuning) is way to try to solve some of the challenges a Lora creates, namely overfitting and loss of original model knowledge.
 
