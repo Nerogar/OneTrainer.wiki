@@ -3,7 +3,7 @@ This tab is only visible if you set the mode to LoRA (top right dropdown)
 
 There are a few options on this tab.
 
-![image](https://github.com/user-attachments/assets/ddcbd806-ec5c-4423-835d-950badabeb41)
+<img width="523" height="333" alt="image" src="https://github.com/user-attachments/assets/eddcc226-fa23-4fba-90a6-8151f24aaa58" />
 
 * Type (default: `LoRA`): Which form of PEFT you want to use. Your options are LoRA (conventional) and LoHa (introduced by the Lycoris project) and OFTv2 (orthogonal finetuning).
 
