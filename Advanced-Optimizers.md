@@ -123,10 +123,14 @@ OrthoGrad orthogonalizes the gradient before applying the update, improving trai
 | `'disabled'` | Off. |
 | `'flattened'` | Standard vectorized OrthoGrad. Projects flattened parameter vector onto the orthogonal complement of the gradient. |
 | `'iterative'` | Matrix-wise rank-2 OrthoGrad. Operates on the 2D parameter matrix directly. |
+| `'pre_row'` | Row-wise OrthoGrad, each row orthogonalized against its corresponding weight row. |
 
 * Available on all optimizers.
-* Reference Paper: [Grokking at the Edge of Numerical Stability](https://arxiv.org/abs/2501.04697)
-* Iterative mode is more accurate and theoretically suited but slower (x3)
+* Reference Paper (for `'flattened'` mode): [Grokking at the Edge of Numerical Stability](https://arxiv.org/abs/2501.04697)
+* Recommended modes:
+   * 'iterative': Optimal for LoRA and full finetuing.
+   * 'pre_row': Optimal for OFT and embedding training.
+   * 'iterative': Works with any, fastest.
 
 ---
 
