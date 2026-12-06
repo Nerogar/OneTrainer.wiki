@@ -8,11 +8,11 @@ This is a targeted introduction for new users. It is *not* a walkthrough. You st
 
 In the top left, next to the "OneTrainer" logo, you'll find a blank dropdown list for 'configs' (presets). Presets act as a save file for all your training presets. They are **not** your model name. As a beginner, select one of the defaults for the model you want to train.
 
-<img width="auto" height="93" alt="image" src="https://github.com/user-attachments/assets/eb349bdd-3d03-46a4-a839-dacb169b7792" />
+<img width="900px" height="auto" alt="image" src="https://github.com/user-attachments/assets/eb349bdd-3d03-46a4-a839-dacb169b7792" />
 
 Below that, there's a tab bar with the active tab highlighted in blue. Click on the `general` tab.
 
-<img width="auto" height="134" alt="image" src="https://github.com/user-attachments/assets/cba1d841-2439-4f8a-ae58-6a36e465dd51" />
+<img width="900px" height="auto" alt="image" src="https://github.com/user-attachments/assets/cba1d841-2439-4f8a-ae58-6a36e465dd51" />
 
 
 The Workspace Directory is where your backups, intermediate saves and other things go, final output goes into `models` 
