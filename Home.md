@@ -15,5 +15,5 @@ Welcome to the OneTrainer wiki! OneTrainer is a customtkinter-based GUI designed
 * For users looking to do CPU offloading we strongly recommend `64GB`, you can get by on `32GB` but likely will OOM due to garbage collection.
 
 # Assistance
-* Best place ever to get assistance is our [Discord server](https://discord.gg/KwgcQd5scF). 
+* Best place to get assistance is our [Discord server](https://discord.gg/KwgcQd5scF). 
 * Github is used mostly for issue and improvement tracking.
