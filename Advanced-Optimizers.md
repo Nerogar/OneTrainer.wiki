@@ -52,7 +52,7 @@ Every feature should work independently, but using multiple features simultaneou
 | **Kourkoutas-β** | Layer-wise adaptive β₂ based on gradient "sunspike" ratio | Noisy/small-BS/high-LR training | Minimal overhead | [Kourkoutas-β](https://arxiv.org/abs/2508.12996) | AdamW/Prodigy/Adopt/Muon/AdaMuon |
 | **Centered Weight Decay** | Pulls weights toward their pre-train anchor instead of zero. | Fine-tuning / PEFT | Minimal overhead (anchor storage) | [Centered Weight Decay](https://arxiv.org/abs/2510.12402) | All optimizers |
 | **Fisher Weight Decay** | Geometry-aware weight decay. | Geometry-aware regularization | No overhead | [FAdam](https://arxiv.org/abs/2405.12807) | AdamW/Prodigy/Adopt |
-| **Geometric Weight Decay** | Weight decay variant operating on geometric properties of the update direction. | Sign-based / Sinkhorn optimizers | No overhead | [Gradient Multi-Normalization](https://arxiv.org/abs/2502.06742) | SignSGD/SinkSGD |
+| **Geometric Weight Decay** | Weight decay variant operating on geometric properties of the optimizer. | Sign-based / Sinkhorn optimizers | No overhead | [Gradient Multi-Normalization](https://arxiv.org/abs/2502.06742) | SignSGD/SinkSGD |
 | **Factored Second Moment** | Compresses only the second moment into rank-2 form while keeping first moment dense. | Memory savings on Adam variants | Compression overhead | [SMMF](https://arxiv.org/abs/2412.08894) | AdamW/Prodigy/Adopt |
 | **Variance-Normalized Momentum (NtM)** | Applies adaptive normalization *before* computing momentum. | Sign-based / Sinkhorn updates | No overhead | NtM | SignSGD/SinkSGD |
 | **Stochastic Sign** | Replaces deterministic sign with a stochastic variant preconditioned by $L_\infty$. | Escape sharp minima | Minimal overhead | Adaptive Stochastic Sign | SignSGD/Lion |
@@ -279,7 +279,7 @@ Aligns the weight decay with Adam's adaptive scaling for stable, geometry-aware 
 
 #### Geometric Weight Decay:
 
-A weight decay variant designed for sign-based and Sinkhorn-normalized optimizers. It operates on the geometric properties of the update direction:
+Aligns the weight decay with the optimizer adaptive scaling:
 1. Signed-L1 penalty for `SignSGD_adv`
 2. Row and column distribution penalty for `SinkSGD_adv`
 
