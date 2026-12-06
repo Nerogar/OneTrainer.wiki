@@ -1,33 +1,31 @@
-
 These are **optimizers** equipped with the newest, **advanced** techniques and methods from academic research papers.
+* Suffixed with `_adv` in the UI.
 
 Every feature should work independently, but using multiple features simultaneously is **experimental**, as they may interact in beneficial or detrimental ways.
 
-### 🔥 What's New
+### Key new features
 
-#### (For AdvOptm 2.2.2)
-
-- `Simplified AdEMAMix` now has the same LR as AdamW for all `alpha grad` and `beta1` values!
-
-#### (For AdvOptm 1.2.x)
-
-- Added **advanced variants** of Muon optimizer with **features** and **settings** from recent papers, refer to: [Orthogonal Optimizers](https://github.com/Nerogar/OneTrainer/wiki/Orthogonal-Optimizers) page
-- Added Cautious Weight Decay for all adv optimizers, refer to: [Cautious Weight Decay](https://github.com/Nerogar/OneTrainer/wiki/Advanced-Optimizers#cautious-weight-decay-cwd) section
+- **`SinkSGD_adv`:** Added a powerful new optimizer to the lineup, using Sinkhorn iterative normalization for well-conditioned updates ([arxiv: 2502.06742](https://arxiv.org/abs/2502.06742)).
+- **Spectral Scaling:** Now available across *all* optimizers, achieving width/rank invariant updates for highly stable training. Same LR for all LoRA ranks (requires alpha=rank)
+- **Granular State Precision:** Drastically reduce memory overhead with new optimizer state modes: `factored` (Rank-2 factored mode), `fp32` (Full FP32 precision), `bf16_sr` & `int8_sr` (BF16/Int8 with Stochastic Rounding).
+- **Factored Second Moment:** Available for all Adam variants. Works seamlessly alongside any `state_precision` setting to further slash memory usage.
+- **Universal Nesterov Momentum:** Nesterov momentum (`nesterov`) and a dedicated coefficient (`nesterov_coef`) are now available across all optimizers. Replacing Simplified AdEMAMix.
+- **New OrthoGrad modes:** Standard OrthoGrad `flattened` and a new matrix-wise mode `iterative`.
+- **Centered Weight Decay:** Pulls weights toward their pre-train state (anchor). To save memory, anchor precision (`centered_wd_mode`) can be set to full, float8, int8, or int4.
 
 ---
 
 ### Included Optimizers:
 
-* Suffixed with `_ADV` in the UI (Simplified_AdEMAMix is an exception).
-
 | Optimizer | Description | Best For |
 |-----------|-------------|----------|
-| `Adam_Adv` | Advanced Adam implementation | General purpose |
-| `Adopt_Adv` | Adam-variant with independent beta2 | Stable training for small batch size regimes |
-| `Prodigy_Adv` | Prodigy with D-Adaptation | Adam with automatic LR tuning |
-| `Simplified_AdEMAMix` | Adam variant with accumulator momentum | Small/large batch training when tuned correctly |
-| `Lion_Adv` | Advanced Lion implementation | General purpose |
-| `Prodigy_Lion_Adv` | Prodigy + Lion combination | Lion with automatic LR tuning |
+| `AdamW_adv` | Advanced AdamW with a rich set of optional features | General purpose |
+| `Adopt_adv` | ADOPT with previous-step normalization (decorrelation) | Fast convergence in noisy/small batch training |
+| `Prodigy_adv` | Prodigy with self-adaptive d-estimation | No manual LR tuning |
+| `Lion_adv` | Lion with sign-based updates | Memory-efficient sign-based training |
+| `SignSGD_adv` | SignSGD with several advanced variants | Memory-efficient, robust to gradient outliers |
+| `SinkSGD_adv` | Sinkhorn-normalized updates for well-conditioned optimization | Dense updates, fast convergence |
+
 ---
 
 ### Included Features:
@@ -38,158 +36,169 @@ Every feature should work independently, but using multiple features simultaneou
 | Feature  | Description | Recommended Usage | Performance Impact  | Theoretical Basis | Compatibility |
 |----------------------|------------------------------------------------------------------------------------------------------|------------------------------------------|----------------------------------|--------------------------------------------------------|-------------------|
 | **Fused Back Pass**  | Fuses backward pass; gradients are used immediately and memory is freed on-the-fly.  | Memory-constrained environments | Reduces peak memory | memory optimization | All optimizers  |
-| **Stochastic Rounding** | Replaces nearest rounding with stochastic rounding to preserve small gradient updates in BF16. | BF16 training  | Minimal overhead (<5%)  | [Revisiting BFloat16 Training](https://arxiv.org/abs/2010.06192) | All optimizers  |
-| **OrthoGrad** | Removes gradient component parallel to weights to reduce overfitting.  | Full fine-tuning without weight decay  | +33% time overhead for effective BS=4. Larger EBS = less overhead. | [Grokking at Edge](https://github.com/LucasPrietoAl/grokking-at-the-edge-of-numerical-stability) | All optimizers  |
-| **Factored**  | Memory-efficient optimization via rank-1 1-bit factorization of optimizer states. | Large models / memory-limited hardware | Adds compression overhead | [SMMF](https://arxiv.org/abs/2412.08894) | All optimizers  |
+| **Stochastic Rounding** | Accumulates parameter updates and weight decay in float32, rounding once at the end. Reduces quantization noise in BF16. | BF16 training  | Minimal overhead (<5%)  | [Revisiting BFloat16 Training](https://arxiv.org/abs/2010.06192) | All optimizers  |
+| **OrthoGrad** | Removes gradient component parallel to weights to reduce overfitting.  | Full fine-tuning without weight decay  | +33% time overhead for effective BS=4. Larger EBS = less overhead. | [Grokking at Edge](https://arxiv.org/abs/2501.04697) | All optimizers  |
+| **State Precision**  | Controls the dtype used to store optimizer state. | Large models / memory-limited hardware | Memory-constrained environments | Reduces peak memory | All optimizers  |
 | **Cautious Weight Decay** | Modifications to weight decay that only applies it when the update direction aligns with the parameter sign. | General purpose (requires `Weight Decay > 0`) | No overhead | [Cautious Weight Decay](https://arxiv.org/abs/2510.12402) | All optimizers |
+| **Spectral Scaling** | Applies explicit spectral normalization via power iteration for width/rank invariant updates. | Stable training across architectures | Minimal overhead | spectral normalization | All optimizers |
+| **Nesterov Momentum** | Looks ahead before applying the update, often improving convergence. | General purpose with momentum | No overhead | Nesterov's Method | All optimizers |
 
 ---
 
 #### B. Individual Features:
 | Feature  | Description | Recommended Usage | Performance Impact  | Theoretical Basis | Compatibility |
 |----------------------|------------------------------------------------------------------------------------------------------|------------------------------------------|----------------------------------|--------------------------------------------------------|---------------------------|
-| **Cautious**  | Only applies update if gradient direction aligns with momentum direction.  | Accelerating convergence | No overhead | [C-Optim](https://github.com/kyleliang919/C-Optim) | Adam/Adopt/Prodigy/Lion |
-| **Grams** | Update direction derived purely from current gradient. | When Cautious is insufficient | No overhead | [Grams](https://github.com/Gunale0926/Grams)  | Adam/Adopt/Prodigy |
-| **AdEMAMix**  | Dual EMA system that retains relevance of gradients over tens of thousands of steps, accelerating convergence and reducing forgetting | Long training runs, especially where model forgetting is a concern | +1 state memory | [AdEMAMix](https://arxiv.org/abs/2409.03137)  | Adam/Adopt/Prodigy |
-| **Simplified_AdEMAMix** | Accumulator-based momentum, single EMA variant of AdEMAMix | All scenarios when tuned correctly | No overhead | [Connections](https://arxiv.org/abs/2502.02431) | Adam/Adopt/Prodigy  |
-| **atan2** | Robust epsilon replacement with built-in gradient clipping  | Use for stable bounded updates (or for Adopt as it needs that) | No overhead | [Adam-atan2](https://github.com/lucidrains/adam-atan2-pytorch) | Adam/Adopt/Prodigy |
-| **Kourkoutas-β** | Layer-wise adaptive β₂ based on gradient “sunspike” ratio | Noisy/small-BS/high-LR training | Minimal overhead | [Kourkoutas-β](https://arxiv.org/abs/2508.12996) | Adam/Adopt/Prodigy/Simplified_AdEMAMix |
+| **Atan2** | Robust epsilon replacement with built-in update clipping (scale-invariant). | Use for stable bounded updates (or for Adopt as it needs that) | No overhead | [Adam-atan2](https://github.com/lucidrains/adam-atan2-pytorch) | AdamW/Prodigy/Adopt/AdaMuon |
+| **Kourkoutas-β** | Layer-wise adaptive β₂ based on gradient "sunspike" ratio | Noisy/small-BS/high-LR training | Minimal overhead | [Kourkoutas-β](https://arxiv.org/abs/2508.12996) | AdamW/Prodigy/Adopt/Muon/AdaMuon |
+| **Centered Weight Decay** | Pulls weights toward their pre-train anchor instead of zero. | Fine-tuning / PEFT | Minimal overhead (anchor storage) | [Centered Weight Decay](https://arxiv.org/abs/2510.12402) | All optimizers |
+| **Fisher Weight Decay** | Maps decay through the empirical Fisher information matrix and clips its RMS. | Geometry-aware regularization | No overhead | [FAdam](https://arxiv.org/abs/2405.12807) | AdamW/Prodigy/Adopt |
+| **Geometric Weight Decay** | Weight decay variant operating on geometric properties of the update direction. | Sign-based / Sinkhorn optimizers | No overhead | [Gradient Multi-Normalization](https://arxiv.org/abs/2502.06742) | SignSGD/SinkSGD |
+| **Factored Second Moment** | Compresses only the second moment into rank-2 form while keeping first moment dense. | Memory savings on Adam variants | Compression overhead | [SMMF](https://arxiv.org/abs/2412.08894) | AdamW/Prodigy/Adopt |
+| **Variance-Normalized Momentum (NtM)** | Applies adaptive normalization *before* computing momentum. | Sign-based / Sinkhorn updates | No overhead | NtM | SignSGD/SinkSGD |
+| **Stochastic Sign** | Replaces deterministic sign with a stochastic variant preconditioned by $L_\infty$. | Escape sharp minima | Minimal overhead | Adaptive Stochastic Sign | SignSGD/Lion |
+| **Sinkhorn Iterations** | Number of Sinkhorn iterations for well-conditioned updates. | Default setting | +iteration overhead | [Gradient Multi-Normalization](https://arxiv.org/abs/2502.06742) | SinkSGD |
+| **Orthogonal Sinkhorn** | Orthogonal Sinkhorn variant reaching rank-2 orthogonal projection. | Maximum conditioning | +iteration overhead | Iterative OrthoGrad | SinkSGD |
 
-### Details of the Features
-
-* This tutorial is targeted at small batch size regimes (1–64), as this is the largest audience for OT.
-* Large batch size trainings (≥512) should be tuned differently.
-
-#### Cautious and Grams:
-
-These two share the same core idea of modifying the momentum relative to the raw gradient:
-
-- **Cautious** does it softly by masking and waiting for the momentum to align its direction with the raw gradients before updating.
-
-- **Grams** is more aggressive, as it forces the momentum to adopt the sign of the gradients.
-
-Grams is argued to be better in its paper, but you can use **one** of these if you want.  
-* If you enable both, **Grams will be enabled and Cautious will be disabled.**
-
-#### AdEMAMix:
-
-This feature adds a second EMA to the optimizer, which decays very slowly and retains memory over tens of thousands of steps (depending on the `beta3` value).
-
-AdEMAMix deserves more attention for a few reasons:
-
-1. It’s proven - theoretically and empirically in academic research papers - that Adam’s first moment is nearly useless for small batch sizes. You can often use just the second moment and see no difference.
-
-<div align="left">
-  <img src="https://github.com/user-attachments/assets/0d5e8924-3654-454d-9cab-67f358abc0b3" width="400" height="350">
-</div>
-
-*Reference: Check section “Momentum and Batch Size” in the paper:*  
-[AdaMeM: Memory Efficient Momentum for Adafactor](https://openreview.net/forum?id=fZqMVTz7K5)  
-- as it covers most of the papers that stated this.
-
-2. AdEMAMix’s EMA, on the other hand, is proven to be very beneficial for small batch sizes. You can skip Adam’s EMA entirely and use only AdEMAMix’s EMA in these scenarios.
 
 ---
 
-##### Tunable Hyperparameters for AdEMAMix
+### Details of the Features (A- Important)
 
-| Parameter | Default | Tuning Guide |
+---
+
+#### State Precision:
+
+Controls the dtype used to store optimizer states (first moment, second moment, momentum, etc.). Lower precision saves VRAM at the cost of some numerical accuracy.
+
+| Value | Description |
+|-------|-------------|
+| `'auto'` | Uses the parameter's native dtype. |
+| `'fp32'` | Full float32 precision. Highest memory usage. |
+| `'bf16_sr'` | BF16 with stochastic rounding. Good balance of speed and accuracy. |
+| `'int8_sr'` | 8-bit integer with stochastic rounding and per-block scales. Experimental |
+| `'factored'` | Rank-2 factored mode (SMMF). Stores states as two low-rank matrices. Lowest memory, solid accuracy. |
+
+---
+
+#### Compiled Optimizer:
+
+Fully compile the optimizer step function with `torch.compile` for fused, optimized execution.
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `Compiled Optimizer` | `False` | Compiles the core optimizer step with `torch.compile`. |
+
+* This can heavily fuse and optimize the optimizer step path, reducing Python overhead and improving throughput.
+* Recommended for heavy optimizer settings or full finetuning.
+
+---
+
+#### Nesterov Momentum:
+
+Nesterov momentum looks ahead before applying the update, often improving convergence.
+
+| Parameter | Default | Description |
 |-----------|---------|--------------|
-| `beta3` | 0.9999  | Should be chosen based on training length:<br>• Runs >120k steps: keep at **0.9999**<br>• Runs ≤120k steps: try **0.999**<br>*Note: I keep it at 0.9999 by default, but this guide follows recommendations from the AdEMAMix paper.* |
-| `alpha` | 5  | Multiplier for AdEMAMix’s EMA contribution.<br>• Value 5 may be high - consider lowering LR.<br>• If training diverges, reduce to **2–3**.<br>• Increase to strengthen AdEMAMix’s effect; decrease to weaken it. |
-  > ⚠️ **Notice** AdEMAMix requires 2–4× lower learning rate than Adam to remain stable, as its update steps are larger.
+| `Nesterov` | `False` | Enables Nesterov momentum. Must be used with non-zero momentum. |
+| `Nesterov Momentum Mix` | `None` / empty | Optional coefficient for the Nesterov look-ahead. Defaults to the momentum value when None/empty. |
+
+* **Starting values:**
+   - **Large enough batch size:** `Momentum = 0.95` | `Nesterov = True` | `Nesterov Momentum Mix = [empty]`
+   - **Small batch size:** `Momentum = 0.98 – 0.999` | `Nesterov = True` | `Nesterov Momentum Mix = 0.2`
+       - Ensure the momentum duration covers a significant portion of your dataset (e.g., half an epoch). 
+       - For the Nesterov Momentum Mix, start with `0.2` as a safe baseline for long-term momentum. However, momentum values of `0.98` or `0.99` can tolerate higher coefficients. 
+       - Note that some reports suggest higher coefficients require a lower learning rate, so tune accordingly.
+
+* **Usage:** Start with these baseline values and tune as needed.
+* Theoretical paper expanding on this: "[Nesterov acceleration despite very noisy gradients](https://arxiv.org/abs/2302.05515)"
 
 ---
 
-#### Simplified_AdEMAMix:
+#### OrthoGrad:
 
-This is an interesting and unique method introduced in the [*Simplified_AdEMAMix* paper (arXiv:2502.02431)](https://arxiv.org/abs/2502.02431).  
-Since Adam’s EMA has been shown to benefit large batch sizes, and AdEMAMix’s slow EMA benefits small batch sizes, why not align both approaches?  
-That’s exactly what the paper proposes: it replaces Adam’s first moment (EMA) with a **gradient accumulator**, capturing the strengths of both methods. The paper demonstrates - theoretically and empirically - that this single modified accumulator can match or even exceed the efficiency of both Adam and AdEMAMix when properly tuned.
+OrthoGrad orthogonalizes the gradient before applying the update, improving training stability and generalization by removing redundant directional components.
 
-> 📌 **Key Insight from the Paper**:  
-> Classical momentum methods (e.g., Adam’s EMA) **do not accelerate the optimizer** in noisy regimes (small BS).  
-> The **accumulator + `Grad α`** design in Simplified_AdEMAMix directly addresses this:  
-> - The accumulator accelerates the optimizer by accumulating the gradients through steps.  
-> - `Grad α` scales the raw gradient, allowing controlled emphasis on recent updates, ideal for cutting through noise in small-batch training.
+| Value | Description |
+|-------|-------------|
+| `'disabled'` | Off. |
+| `'flattened'` | Standard vectorized OrthoGrad. Projects flattened parameter vector onto the orthogonal complement of the gradient. |
+| `'iterative'` | Matrix-wise rank-2 OrthoGrad. Operates on the 2D parameter matrix directly. |
 
-
-⚠️ **Important Compatibility Notes**:  
-Due to its fundamental modification of the first moment:
-- It is **incompatible** with features relying on standard momentum (e.g., **Grams**, **Cautious**).
+* Available on all optimizers.
+* Reference Paper: [Grokking at the Edge of Numerical Stability](https://arxiv.org/abs/2501.04697)
+* Iterative mode is more accurate and theoretically suited but slower (x3)
 
 ---
 
-##### Tunable Hyperparameters for Simplified_AdEMAMix
+#### Spectral Scaling:
 
-| Parameter | Default | Tuning Guide |
-|-------------------------|---------|--------------|
-| `beta1` | 0.99  | Now controls the *effective memory length* of the accumulator (previously EMA decay).<br>• `0.9` → ~10-step memory → **too short** for small batches.<br>• For small batch sizes, use **0.99 to 0.9999**, depending on training length and desired stability. |
-| `Grad α Smoothing Factor` | 100 | **Most critical parameter to tune.** Controls the weight of the raw, current gradient in the final update.<br>• Should scale **inversely with batch size** (i.e., reduce linearly as batch size increases).<br>• **High values (10–100)**: Emphasize recent gradients, ideal for small batches to cut through noise and adapt quickly. |
+Applies explicit spectral Scaling using power iteration to the update matrix. This achieves width/rank invariant updates, making learning rates more transferable across architectures.
 
-##### How to Tune Simplified AdEMAMix
-This is a simple guide for Sim AdEMAMix hyperparameters. Use these rules as an approximation to find your initial starting values.
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `Spectral Scaling` | `False` | Enables spectral normalization via power iteration. |
 
-###### beta1 (Long-term Momentum)
-The goal is to set a long-term momentum with a half-life relative to your dataset size.
- * Calculate Effective Steps:
-   `effective_steps = total_images / (batch_size * accumulation_steps)`
+* Available on all optimizers.
+* For LoRA set `alpha=rank`, for LoKr set `alpha=dim`
+* This ensures scale-invariant effective LR O(1) across all parameters, ranks, widths.
+* Set `LR scaler` in training tab to `both` to handle batch size changes
 
- * Calculate beta1:
-   `beta1 = 1 - (1 / (effective_steps / 2))`
+##### Table for tested working LR:
 
-This ensures beta1 covers half of your dataset per update.
+* These were tested on Muon, SinkSGD, SignSGD with spectral Scaling:
+* Adam requires roughly x10 to 5x lower LR but it's still have scale-invariant effective LR.
 
-###### Alpha Grad 
-alpha grad can be simplified by assuming it scales linearly with your total batch size. We use a baseline where alpha = 100 for a batch size of 1.
- * Formula:
-   `alpha_grad = 100 / (batch_size * accumulation_steps)`
+| Model | LR-range  |
+|-----------|---------|
+| Krea2 | 1e-3 |
+| Moss | 2e-4 |
+| Anima | 1e-4 |
+| SDXL | 1e-3 |
 
-Practical Example
-If you have 880 images, a Batch Size of 2, and Accumulation Steps of 4:
- * Effective Steps: 880 / (2 * 4) = 110
- * beta1: 1 - (1 / 55) = 0.98
- * Alpha Grad: 100 / (2 * 4) = 12.5
-
-These values provide a solid baseline.
+* Rule of thumb: 1e-3 to 1e-4 LR. 
 
 ---
 
-#### Atan2:
+#### Centered Weight Decay:
+
+Instead of decaying weights toward zero, centered weight decay pulls them toward their initial values (anchors). This preserves the relative structure of pretrained weights while still regularizing.
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `Centered Weight Decay` | 0.0 | Centered weight decay coefficient. |
+| `Reference Weight Storage` | `'full'` | Quantization format for storing anchors to save VRAM. |
+
+**Anchor precision options:**
+
+| Value | Description | Memory |
+|-------|-------------|--------|
+| `'full'` | Stores anchors in the original parameter dtype. | Highest |
+| `'float8'` | Uses `torch.float8_e4m3fn`. | Low |
+| `'int8'` | 8-bit block-wise quantization (block size 128). | Low |
+| `'int4'` | 4-bit block-wise quantization (block size 32). | Lowest |
+
+* Intended for full finetuning or training a pre-trained LoRA.
+
+---
+
+#### Scale invariant eps - Atan2:
 
 A simple yet effective method for Adam-based optimizers that improves upon the `eps` hyperparameter, **completely replacing it** and making the optimizer scale-invariant.
+This can be achieved by one of the two settings (choose one):
+1. Atan2 scaling option: Bounds the update step within the range `[-2, 2]`, effectively acting as built-in **update clipping** to prevent large, destabilizing jumps during optimization.
+2. `eps=None/empty`: Derives a scale invariant eps value that acts as a noise floor.
 
-It bounds the update step within the range `[-2, 2]`, effectively acting as built-in **update clipping** to prevent large, destabilizing jumps during optimization.
 
 > ✅ **Highly Recommended for Unstable Optimizers**:  
-> This is especially beneficial for optimizers like `Adopt_Adv`, which typically require high `eps` values and update clipping to remain stable during training.
+> This is especially beneficial for optimizers like `Adopt_adv`, which typically require high `eps` values and update clipping to remain stable during training.
 
----
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `Atan2 Scaling` | `False` | Enables the atan2 update rule. |
+| `eps=None/empty` | `1e-8 or 1e-6` | Enables a scale invariant eps rule. |
 
-#### **Kourkoutas-β**
-
-**[Kourkoutas-β](https://arxiv.org/abs/2508.12996)** introduces a **sunspike-driven, layer-wise adaptive second-moment decay (β₂)** as an optional enhancement for `Adam_Adv`, `Adopt_Adv`, `Prodigy_Adv`, and `Simplified_AdEMAMix`.
-
-Instead of using a fixed β₂ (e.g., 0.999 or 0.95), it **dynamically modulates β₂ per layer** based on a bounded *sunspike ratio*:
-
-- **During gradient bursts** → β₂ ↓ toward `Lower β₂` → faster reaction  
-- **During calm phases** → β₂ ↑ toward `The Selected β₂` → stronger smoothing  
-
-This is especially effective for **noisy training, small batch sizes, and high learning rates**, where gradient norms shift abruptly due to noise or aggressive LR schedules.
-
-##### Pros/Cons
-
-| **Category** | **Details** |
-|--------------|-------------|
-| ✅ **Pros** | • **Layer-wise adaptation** blends benefits of high β₂ (strong smoothing) and low β₂ (fast reaction).<br>• **Robust to sudden loss landscape shifts**, reacts quickly during gradient bursts, smooths during calm phases.<br>• **High tolerance to aggressive learning rates**. |
-| ⚠️ **Cons** | • **Potentially unstable at the start of training** due to unreliable early gradient norms; mitigated by using `K-β Warmup Steps`. |
-
-> 💡 **Best Practice**: Set `K_warmup_steps` equal to your standard LR warmup steps. During warmup, the optimizer uses the static `beta2`; adaptation begins only after warmup ends.
-
-##### Usage
-
-- Enable `Kourkoutas Beta`  
-- Set `beta2 = 0.999` and let it adapt.
+* Available on: `AdamW_adv`, `Prodigy_adv`, `Adopt_adv`
+* I found that when setting `eps=None/empty` and enabling `Spectral Scaling`, Adam's (or Adopt's) LR aligns with other optimziers (e.g. Muon, SinkSGD) when both using the spectral scaling.
 
 ---
 
@@ -203,12 +212,6 @@ In standard optimization (like AdamW or Lion), Weight Decay *always* pulls param
 *   **If the optimizer update and the parameter sign align (agree):** Apply weight decay to help shrink the value.
 *   **If they disagree (conflict):** Turn off weight decay for that specific parameter and let the optimizer do its job.
 
-##### Comparison to "Cautious Variant" (C-Optim)
-Do not confuse **Cautious** with **Cautious Weight Decay**:
-*   **Cautious (C-Optim):** Masks the *optimizer update* based on momentum alignment.
-*   **Cautious Weight Decay (CWD):** Masks the *weight decay* based on parameter alignment.
-*   *Can you use both?* **Yes.** They operate on different parts of the step function.
-
 ##### Usage
 *   Simply enable it and set your `Weight Decay` to a value `> 0`.
 *   **No tuning required:** It uses the exact same `Weight Decay` value you would normally use.
@@ -216,95 +219,95 @@ Do not confuse **Cautious** with **Cautious Weight Decay**:
 
 ---
 
-#### `Factored` Notes:
+##### Compress Second-Moment State
 
-- When `Factored` is enabled (`True`), it will factor **all optimizer states**. Regardless of whether they belong to AdEMAMix’s slow EMA, Simplified_AdEMAMix’s accumulator, or Lion’s momentum.
+Keeps the first moment in `state_precision` precision while compressing only the second moment into a rank-2 factored form.
 
-- **Ranking of Optimizers by Tolerance to `Factored` 1-bit Factorization**:
-  1. **Lion**: Most tolerant - produced **identical results** in my tests.
-  2. **Simplified_AdEMAMix**: Next in line - due to its large updates based on raw, uncompressed gradients, it should yield **identical or very comparable results**.
-  3. **Adam / Prodigy / Adopt**: Deliver **comparable results** - and are still worth using for the memory savings (**16x–32x smaller optimizer states**).
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `Compress Second-Moment State` | `False` | Compresses the second moment with low-rank factorization. Available on all Adam variants. |
 
----
+* This combination gives you both precision control on the first moment and memory savings on the second moment.
+* Available only on Adam variants
 
-#### `Prodigy_Adv` Notes:
+#### Sinkhorn Settings (SinkSGD)
 
-- **Note for `PRODIGY_Adv` hyperparametes**:
-  - `beta3` = `beta3` for Prodigy's calculations; leave empty, it won’t hurt.  
-  - `beta3 EMA` = `beta3` for AdEMAMix's EMA, which you tune depending on your run length. It will only take effect when `AdEMAMix EMA` is true.
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `Sinkhorn iterations` | 5 | Number of Sinkhorn iterations. |
+| `Orthogonal Sinkhorn` | `False` | Uses orthogonal Sinkhorn variant for rank-2 orthogonal projection. |
 
----
-
-#### `Lion_Prodigy_Adv` Notes:
-
-- Lion is a sign-based optimizer that produces large updates per step. This can also destabilize Prodigy calculations, leading to an overestimated LR. In newer versions, we added the option `d_limiter` to it. This is `True` by default and should remain True, as it forces Prodigy to behave well with Lion, resulting in a suitable LR.
-
----
-
-#### Other Notes:
-
-- For optimizers (**`Adam_Adv`, `ADOPT_Adv`, `Prodigy_Adv`**): When `beta1` is set to `0` (or left unset/`None`), the optimizer will **skip the first moment (standard EMA)** entirely.  
-  ✅ This is fully compatible with `use_AdEMAMix` option, allowing you to use **only AdEMAMix’s slow EMA** while bypassing Adam’s traditional momentum.  Ideal for small-batch training where standard EMA adds little to no value
-
-- **Lion** is the optimizer most closely related to `AdEMAMix`/`Simplified_AdEMAMix`, due to its typical setting of `beta1 < beta2` (e.g., 0.9 and 0.99). This gives roughly **10x more weight to the raw gradient** compared to historical momentum. Behavior similar to `Simplified_AdEMAMix` with `alpha=10`, but using a *sign operation* instead of adaptive learning rate scaling.
-
-- **Update Rule Differences Across Optimizers**:
-  - `AdEMAMix`:  
-  `update = fast_EMA + (α * slow_EMA)`  
-  → Blends short-term EMA with amplified long-term EMA.
-  - `Simplified_AdEMAMix`:  
-  `update = (α * grad) + accumulator`  
-  → Directly scales current gradient and adds it to a decaying accumulator.
-  - `Adam`:  
-  `update = first_moment_EMA`  
-  → Standard exponential moving average of gradients.
-
-- **Note for skippable hyperparameters**:  
-  - When `AdEMAMix EMA` is `False`, the `beta3 EMA` and `alpha` parameters will be skipped and have no effect.  
-  - When `Simplified_AdEMAMix` is `False`, the `grad α` parameter will be skipped and have no effect.
+* Paper: [Gradient Multi-Normalization for Stateless and Scalable LLM Training](https://arxiv.org/abs/2502.06742)
+* Orthogonal Sinkhorn is the same as intertive orthograd for other optimizers but it's integrated as a part of sinkhorn iterations, leading to a state where the update is both conditioned and orthogonalized to the weight.
+* It's mostly fine to reduce Sinkhorn iterations to 3 for performance gain.
 
 ---
 
-### ⚙️ Config Guide
+### Details of the Features (B- Less Important)
 
-#### 🤏 The "My Batch Size is Smol" Config:
-*   **Optimizer:** `ADOPT_Adv` (Originally proposed for small BS).
-*   **Simplified AdEMAMix:** `True`
-*   **a Grad:** `100.0` (High responsiveness, beneficial for small BS).
-*   **beta1:** `0.99` to `0.9999` (Long-term momentum, beneficial for small BS).
-*   **Atan2 Scaling:** `True` (Keep this setting ON for ADOPT, and in ADOPT case it works for Simplified AdEMAMix).
-*   **Kourkoutas Beta:** `True` (More stability for the noisy/unstable training or/and bad tuning).
-*   **Learning rate:** The same as usual.
-*   **Weight Decay:** The same as usual
+---
 
-#### 🥔 The "I have low VRAM" Config:
-*   **Optimizer:** Any `_Adv` optimizer
-*   **Factored Optimizer:** `True`
-*   **Fused Back Pass:** `True`
-* To further reduce the VRAM you can set `beta1` to 0 in Adam-based optimizers, however it will skip the momentum entirely.
+#### Kourkoutas-β (Dynamic β₂):
 
-#### 🧙‍♂️ The "Old Magic preset for small BS" Config:
-This is the preset that (previously) worked the best for me and delivered the strongest/fastest results across my (old) tests (Finetunes/LoRAs/Embeddings):
+**[Kourkoutas-β](https://arxiv.org/abs/2508.12996)** replaces the fixed β₂ with a dynamic schedule that lowers β₂ during periods of high gradient variance ("sunspikes"), then recovers it. This improves both stability and convergence speed.
 
-```yaml
-Learning Rate: 1
-optimizer: PRODIGY_Adv
-settings:
-  - beta1: 0.99 # Controls momentum decay, ~100-step effective memory. Adjust to 0.999 (1000 steps) or 0.9999 (10000 steps) based on training length and stability needs.
-  - beta2: 0.999 # Since we will use k-b.
-  - Simplified_AdEMAMix: True
-  - Grad α: 100 # Controls weighting of raw gradient in update
-  - OrthoGrad: True
-  - weight_decay: 0.0
-  - d_coef: 1
-  - Kourkoutas Beta: True
-  - K-β Warmup Steps: 20 # in range of 20-200 or the number of warm-up steps you usually use for LR.
-  - factored: False # Can be true or false, quality should not degrade due to Simplified_AdEMAMix’s high tolerance to 1-bit factorization.
-```
+Instead of using a fixed β₂ (e.g., 0.999 or 0.95), it **dynamically modulates β₂ per param** based on a bounded *sunspike ratio*.
 
-✅ **Why this works well**:
-- `beta1=0.99` stabilizes momentum while allowing `Simplified_AdEMAMix` to dominate the update direction via raw gradients.
-- `beta2=0.999` and `Kourkoutas Beta` stabilize the optimizer while adapting `beta2` per layer.
-- `Grad α=100` emphasizes recent gradients - ideal for small-batch, noisy regimes.
-- `OrthoGrad` prevents overfitting without weight decay (set `weight_decay=0.0`). Or you can use weight_decay for LoRA and embeddings as it's safe for them.
-- `factored=True` enables 1-bit factorization of optimizer states, offering **16x–32x memory reduction** with minimal accuracy loss. thanks to `Simplified_AdEMAMix`’s inherent tolerance to state compression (as its updates rely heavily on raw, uncompressed gradients).
+- **During gradient bursts** → β₂ ↓ toward `beta2_min` → faster reaction  
+- **During calm phases** → β₂ ↑ toward `betas[1]` → stronger smoothing  
+
+This is especially effective for **noisy training, small batch sizes, and high learning rates**, where gradient norms shift abruptly due to noise or aggressive LR schedules.
+
+---
+
+#### Fisher Weight Decay:
+
+Maps the decay direction through the empirical Fisher information matrix and clips its RMS, as described in the [FAdam paper](https://arxiv.org/abs/2405.12807). Provides geometry-aware regularization.
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `Fisher Weight Decay` | `False` | Enables Fisher weight decay. |
+
+* Available on: `AdamW_adv`, `Prodigy_adv`, `Adopt_adv`.
+* Compatible with `cautious_wd` and `centered_wd`.
+
+---
+
+#### Geometric Weight Decay:
+
+A weight decay variant designed for sign-based and Sinkhorn-normalized optimizers. It operates on the geometric properties of the update direction:
+1. Signed-L1 penalty for `SignSGD_adv`
+2. Row and column distribution penalty for `SinkSGD_adv`
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `geometric_wd` | `False` | Enables geometric weight decay. |
+
+Available on: `SignSGD_adv`, `SinkSGD_adv`.
+
+* Compatible with `centered_wd` and `cautious_wd`.
+* Inspired from Fisher Weight Decay
+
+---
+
+#### Normalize Before Momentum:
+
+Normalize Before Momentum applies the adaptive normalization *before* computing momentum. This can improve stability in noisy regimes (small batch sizes).
+
+* Available on `SignSGD_adv`, and `SinkSGD_adv`.
+* ADOPT is already bundled with it by design.
+
+---
+
+#### Stochastic Sign (`stochastic_sign`):
+
+Replaces the deterministic sign operator with a preconditioned stochastic variant.
+This solves two main issues of signed optimizers: discarding magnitudes and magnifying noise.
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `Stochastic Sign` | `False` | Enables the stochastic sign operator. |
+
+* Available on: `SignSGD_adv`, `Lion_adv`.
+* This adds controlled randomness that can help escape sharp minima
+* In expectation, this leads to well-conditioned optimization (similar to SinkSGD but in different geometry).
