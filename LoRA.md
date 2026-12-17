@@ -26,9 +26,15 @@ There are a few options on this tab.
 We strongly recommend leaving it at 1. There are other views such as half of rank or squareroot of rank.
 
 ## OFTv2
-OFT (Orthogonal Fine Tuning) is way to try to solve some of the challenges a Lora creates, namely overfitting and loss of original model knowledge.
+OFTv2 (Orthogonal Fine Tuning) is way to try to solve some of the challenges a Lora creates, namely overfitting and loss of original model knowledge.
 
-OFTv2 is a significant memory and speed increase over the original version.
+Take the following as rules of thumb
+
+* Start with a blocksize of 32, increase if you need more expressive power for complex or multi-concept training. Anywhere from 32 to 512.
+* For dropout, without DoRA: `0.01` to `0.05`. With DoRA: max `0.01`.
+* For shorter runs less than multiple thousands of steps leave spectral norm clipping disabled (blank). For longer start with 0.95
+* We strongly recommend enabling Scaled OFT. Without it, the behavior is unpredictable, and higher block sizes require smaller LR.
+*  AdamW or ADOPT are the best optimizers for OFT. Matrix-wise optimizers like Muon or SinkSGD are highly not recommended and do not work well with OFT.
 
 In order to use the OFTv2 safetensor output from OneTrainer in ComfyUI, you need to use a custom node to patch ComfyUI until it has native support. The custom node can be found [here](https://github.com/Koratahiu/ComfyUI-OFTv2).
 
